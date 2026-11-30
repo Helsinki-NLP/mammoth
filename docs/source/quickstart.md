@@ -102,9 +102,9 @@ batch_size: 4096
 batch_type: tokens
 normalization: tokens
 valid_batch_size: 1024
+valid_max_length: 256
 src_seq_length_max: 256
 tgt_seq_length_max: 256
-max_length: 256           # required; also the longest translation generated
 
 # ---- Optimization ----
 optim: adam
@@ -132,7 +132,6 @@ The keys worth knowing about:
 - **`src_vocab` / `tgt_vocab`**: one tokenizer per language. The tokenizer for a language must be the same one used at translation time.
 - **`gpu_ranks`, `world_size`, `n_nodes`**: these must describe the same hardware. `gpu_ranks: [0]` means one GPU in this node. An empty `gpu_ranks` with `world_size: 0` selects the CPU, and both training and translation then run on CPU.
 - **`src_seq_length_max` / `tgt_seq_length_max`**: used by the `filtertoolong` transform, which drops training pairs longer than this many tokens.
-- **`max_length`**: required. The maximum number of tokens generated per sentence at translation time.
 
 On a small GPU, lower `batch_size`. To check that everything works before a full run (or when using the CPU), set `train_steps: 200` and `save_checkpoint_steps: 200`. A model trained for so few steps will produce poor or empty translations, which is expected.
 
@@ -198,6 +197,7 @@ beam_size: 5
 seed: 1
 world_size: 1
 gpu_ranks: [0]
+max_length: 256                   # caps the number of generated tokens for one sentence
 ```
 
 ```bash

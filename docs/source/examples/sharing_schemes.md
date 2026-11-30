@@ -168,7 +168,7 @@ src_seq_length_min: 1
 tgt_seq_length_min: 1
 src_seq_length_max: 512
 tgt_seq_length_max: 512
-max_length: 512
+
 
 # Training
 train_steps: 100000
@@ -203,6 +203,7 @@ seed: 42
 
 # Validation decoding
 valid_batch_size: 16
+valid_max_length: 512
 valid_steps: 1500
 valid_metrics: [bleu, chrf]
 beam_size: 1

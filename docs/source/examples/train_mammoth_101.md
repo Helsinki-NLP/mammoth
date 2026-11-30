@@ -215,6 +215,7 @@ warmup_steps: 4000
 max_grad_norm: 1.0
 train_steps: 100000
 valid_steps: 5000
+valid_max_length: 256
 report_every: 100
 early_stopping: 5
 metric_for_best_model: mean_ppl
@@ -224,7 +225,6 @@ seed: 3435
 save_model: models/europarl
 save_checkpoint_steps: 10000
 keep_checkpoint: 3
-max_length: 200
 ```
 </details>
 
@@ -254,37 +254,50 @@ Writing the tasks for 20 languages by hand is 60 entries. Because each language 
 
 The config splits into two kinds of settings. Some are the same whatever languages you train (model, data, optimization, output). The rest depend on the languages and GPUs (`src_vocab`, `tgt_vocab`, `tasks`, `n_nodes`, `world_size`, `gpu_ranks`). Put the first kind in a template, `europarl_base.yaml`, and let a script fill in the second.
 
-`europarl_base.yaml` is the config from Step 3 with the Tokenizers, Tasks and Hardware sections removed:
+### Tune the sequence lengths and the batch size
+
+The length limits and `batch_size` from Step 3 are safe defaults, not values fitted to this data and hardware. Before you copy them into the template, two tools can find better ones. Both need a complete config, so run them on `europarl_2langs.yaml` from Step 3, in the working directory where its data and tokenizer paths exist.
+
+First, pick `src_seq_length_max` and `tgt_seq_length_max` from the token lengths of your data (this tokenizes all the data, so on LUMI or Roihu submit it with `sbatch cpu_job.sh`). See [Choosing Sequence Lengths](../choosing_sequence_lengths.md):
+
+```bash
+python -m mammoth.scripts.optimize_seq_lengths europarl_2langs.yaml
+```
+
+Then find the largest `batch_size` that fits in GPU memory. The second argument is the memory of one GPU in GB (64 for one MI250X GCD on LUMI, 96 for a GH200 on Roihu). See [Estimating GPU Memory](../estimating_memory.md):
+
+```bash
+python -m mammoth.scripts.memory_profiler europarl_2langs.yaml 64
+```
+
+The batch size found here also holds for the 21-language config below, because there every GPU holds the same components as here: one language and English. The length limits come from two languages only, so you can re-run `optimize_seq_lengths` on the generated config to check them for all 21.
+
+### Generate the configs
+
+`europarl_base.yaml` is the config from Step 3 with your tuned values, minus the Tokenizers, Tasks and Hardware sections:
 
 ```yaml
 use_hf_tokenizer: true
-
-# ---- Model ----
 model_dim: 512
-heads: 8
-ff_mult: 4
-enc_layers: [6]
-dec_layers: [6]
+heads: 4
+enc_layers:
+- 6
+dec_layers:
+- 6
 rotary_pos_emb: true
 dropout: 0.1
 label_smoothing: 0.1
-
-# ---- Data ----
 batch_size: 4096
 batch_type: tokens
 normalization: tokens
 valid_batch_size: 4096
 src_seq_length_max: 200
 tgt_seq_length_max: 200
-
-# ---- Denoising (used by the xx-xx autoencoder tasks) ----
 mask_ratio: 0.2
 mask_length: span-poisson
 poisson_lambda: 3.0
 replace_length: 1
 denoising_objective: bart
-
-# ---- Optimization ----
 optim: adam
 adam_beta1: 0.9
 adam_beta2: 0.998
@@ -298,12 +311,9 @@ report_every: 100
 early_stopping: 5
 metric_for_best_model: mean_ppl
 seed: 3435
-
-# ---- Output ----
 save_model: models/europarl
 save_checkpoint_steps: 10000
 keep_checkpoint: 3
-max_length: 200
 ```
 
 Then save this script as `make_config.py`. It reads the template, adds the per-language and hardware keys, and writes a complete config:
@@ -490,6 +500,6 @@ mammoth_translate \
     --beam_size 5
 ```
 
-`--task_id` selects the task's encoder, decoder and tokenizers; it is the key under `tasks`. See the [Quickstart](../quickstart.md) (Step 5) for scoring the output.
+`--task_id` selects the task's encoder, decoder and tokenizers; it is the key under `tasks`. `--max_length` (default 256) caps the number of tokens generated per sentence; it is a translation option, not a training one (see the [translation options](../options/translate.rst)). See the [Quickstart](../quickstart.md) (Step 5) for scoring the output.
 
 Hooray! Take a moment to celebrate the progress you've made. Wait for hours (or days, for the full set) and the model training should be completed soon.

@@ -31,6 +31,8 @@ Contents
       prepare_data.md
       indexed_datasets.md
       training_tips.md
+      choosing_sequence_lengths.md
+      estimating_memory.md
       freezing_components.md
       counting_parameters.md
       exporting_to_huggingface.md

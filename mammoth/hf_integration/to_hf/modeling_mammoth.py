@@ -51,7 +51,7 @@ class MammothEncoder(nn.Module):
             stacks.append(TransformerStack(blocks, final_norm, dim, i, f"enc_{i}"))
         self.stacks = nn.ModuleList(stacks)
 
-        self.rotary_emb = RotaryEmbedding(dim // config.heads) if config.rotary_pos_emb else None
+        self.rotary_emb = RotaryEmbedding(dim // config.heads, base=config.rope_theta) if config.rotary_pos_emb else None
 
     def forward(self, input_ids, attention_mask=None, return_dict=True, **kwargs):
         h = self.emb_dropout(self.post_emb_norm(self.token_emb(input_ids)))
@@ -91,7 +91,7 @@ class MammothDecoder(nn.Module):
             stacks.append(TransformerStack(blocks, final_norm, dim, i, f"dec_{i}"))
         self.stacks = nn.ModuleList(stacks)
 
-        self.rotary_emb = RotaryEmbedding(dim // config.heads) if config.rotary_pos_emb else None
+        self.rotary_emb = RotaryEmbedding(dim // config.heads, base=config.rope_theta) if config.rotary_pos_emb else None
         self.to_logits = nn.Linear(dim, config.tgt_vocab_size, bias=False)
 
     def forward(self, input_ids, context=None, context_mask=None, cache=None, **kwargs):

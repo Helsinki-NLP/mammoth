@@ -101,6 +101,7 @@ def config_from_opts(
         ff_dropout=getattr(opts, 'ff_dropout', 0.0),
         emb_dropout=_first(getattr(opts, 'dropout', 0.0)),
         rotary_pos_emb=getattr(opts, 'rotary_pos_emb', True),
+        rope_theta=getattr(opts, 'rope_theta', None) or 10000.0,
         post_emb_norm=getattr(opts, 'post_emb_norm', True),
         src_vocab_size=src_vocab_size,
         tgt_vocab_size=tgt_vocab_size,

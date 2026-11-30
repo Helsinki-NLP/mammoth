@@ -399,6 +399,12 @@ def model_opts(parser):
         help='Use rotary positional embeddings (RoPE) instead of absolute positional embeddings.',
     )
     group.add(
+        '--rope_theta', '-rope_theta', type=float, default=10000.0,
+        help='RoPE base (theta) of the encoder and decoder rotary embeddings. Saved with the '
+             'model (checkpoint frame and HF config), so inference uses the trained value. '
+             'Decoders with dec_sliding_window > 0 use dec_global/local_rope_theta instead.',
+    )
+    group.add(
         '--post_emb_norm', '-post_emb_norm', action='store_true', default=False,
         help='Apply RMSNorm after the token embedding.',
     )

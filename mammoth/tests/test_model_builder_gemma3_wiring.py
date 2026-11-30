@@ -133,3 +133,26 @@ class TestGemma3StyleDecoderWiring:
             assert block.self_attn.kv_heads == block.self_attn.heads
             assert block.self_attn.qk_norm is False
             assert block.sandwich_norm is False
+
+    def test_rope_theta_without_sliding_window(self):
+        # dec_global/local_rope_theta always have values (opts defaults), but they only
+        # apply with a sliding window: a plain rotary decoder (and the encoder) uses one
+        # shared RotaryEmbedding with base rope_theta, as the HF model does.
+        opts = Namespace()
+        opts.seed = 1
+        opts.dec_layers = [2]
+        opts.enc_layers = [1]
+        opts.dec_model_dim = 16
+        opts.dec_heads = 2
+        opts.rotary_pos_emb = True
+        opts.post_emb_norm = False
+        opts.dec_sliding_window = -1
+        opts.dec_global_rope_theta = 160_000.0
+        opts.dec_local_rope_theta = 10_000.0
+        tqm = _build_tqm(opts)
+        vocabs_dict = {('src', 'a'): VOCABS[('src', 'a')], ('tgt', 'b'): VOCABS[('tgt', 'b')]}
+        for theta in (None, 50_000.0):
+            opts.rope_theta = theta
+            dec = build_xcoder(Side.decoder, opts, vocabs_dict, 'cpu', task_queue_manager=tqm)
+            assert all(block.rotary_emb is None for block in dec.get_attention_layers_by_xcoder_id(0, 'bar').blocks)
+            assert dec.get_pos_emb_by_component(('bar',)).base == (theta or 10_000.0)

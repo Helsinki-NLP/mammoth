@@ -110,6 +110,7 @@ def build_xcoder(
     attn_drop = side_opt('attn_dropout', 0.0)
     ff_drop = side_opt('ff_dropout', 0.0)
     use_rotary = getattr(model_opts, 'rotary_pos_emb', False)
+    rope_theta = getattr(model_opts, 'rope_theta', None) or 10000.0
     use_post_emb_norm = getattr(model_opts, 'post_emb_norm', False)
     # Not a user option: new models use 'language' (one norm per language, saved
     # with that language's embedding); checkpoints that predate per-language norms
@@ -157,9 +158,13 @@ def build_xcoder(
     # never be used in forward -- just dead weight held as a submodule and
     # written into the wrapper checkpoint file. Skip building it whenever
     # blocks own their own rotary.
+    # Only with a sliding window, as the options document: both thetas have defaults,
+    # so without this condition every rotary decoder silently got base
+    # dec_global_rope_theta (160000) instead of rope_theta.
     blocks_own_their_rotary = (
         block_cls is DecoderBlock
         and use_rotary
+        and sliding_window > 0
         and global_rope_theta is not None
         and local_rope_theta is not None
     )
@@ -176,7 +181,7 @@ def build_xcoder(
         is_global_layer = (sliding_window <= 0) or ((layer_idx + 1) % global_attn_every_n_layers == 0)
         layer_sliding_window = None if is_global_layer else sliding_window
         layer_rotary_emb = None
-        if use_rotary and global_rope_theta is not None and local_rope_theta is not None:
+        if blocks_own_their_rotary:
             theta = global_rope_theta if is_global_layer else local_rope_theta
             layer_rotary_emb = RotaryEmbedding(dim_head, base=theta)
 
@@ -262,7 +267,7 @@ def build_xcoder(
             nn.RMSNorm(dim, eps=norm_eps) if use_post_emb_norm and not per_language_norm else nn.Identity()
         )
         per_component_rotary_embs[component_key] = (
-            RotaryEmbedding(dim_head) if (use_rotary and not blocks_own_their_rotary) else None
+            RotaryEmbedding(dim_head, base=rope_theta) if (use_rotary and not blocks_own_their_rotary) else None
         )
         if not return_only_embed:
             per_component_to_logits[component_key] = nn.Linear(dim, vocab_size, bias=False)

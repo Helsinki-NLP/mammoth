@@ -23,6 +23,7 @@ class MammothConfig(PretrainedConfig):
         ff_dropout: float = 0.0,
         emb_dropout: float = 0.0,
         rotary_pos_emb: bool = True,
+        rope_theta: float = 10000.0,
         post_emb_norm: bool = True,
         src_vocab_size: int = 32000,
         tgt_vocab_size: int = 32000,
@@ -63,6 +64,7 @@ class MammothConfig(PretrainedConfig):
         self.ff_dropout = ff_dropout
         self.emb_dropout = emb_dropout
         self.rotary_pos_emb = rotary_pos_emb
+        self.rope_theta = rope_theta
         self.post_emb_norm = post_emb_norm
         self.src_vocab_size = src_vocab_size
         self.tgt_vocab_size = tgt_vocab_size

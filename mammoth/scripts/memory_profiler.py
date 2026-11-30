@@ -35,30 +35,38 @@ def bytes_per_param(model_dtype: str, optim: str) -> int:
     """
     Total bytes per trainable parameter including optimizer state.
 
-    bf16/fp16 + Adam/AdamW:
-      2 (bf16 param) + 4 (fp32 master weight) + 4 (fp32 grad) + 4 (m1) + 4 (m2) = 18
-    fp32 + Adam/AdamW:
-      4 (param) + 4 (grad) + 4 (m1) + 4 (m2) = 16
+    Mammoth trains bf16/fp16 models fully in that dtype: the model is built in it
+    (model_builder sets torch.set_default_dtype), there is no fp32 master copy, and
+    torch.optim.Adam keeps its moment states in the parameter dtype.
+
+    Adam/AdamW:  param + grad + m1 + m2 = 4 × dtype_bytes  (8 for bf16/fp16, 16 for fp32)
+    adafactor:   8  (factored second moments — rough lower bound)
     sgd / adagrad / adadelta:
       dtype_bytes × 2  (param + grad only, no moment states)
     """
-    low_precision = model_dtype in ('bf16', 'fp16')
+    dtype_bytes = 2 if model_dtype in ('bf16', 'fp16') else 4
     if optim in ('adam', 'adamw'):
-        return 18 if low_precision else 16
+        return 4 * dtype_bytes
     elif optim == 'adafactor':
-        return 8  # factored second moments — rough lower bound
+        return 8
     else:
-        dtype_bytes = 2 if low_precision else 4
         return dtype_bytes * 2
 
 
+def _is_gated(ff_activation: str) -> bool:
+    """swiglu / geglu use three FFN matrices (gate, up, down); gelu uses two."""
+    return ff_activation in ('swiglu', 'geglu')
+
+
 def count_params_per_component(
-    model_dim: int, num_layers: int, ff_mult: float, component_type: str
+    model_dim: int, num_layers: int, ff_mult: float, component_type: str,
+    ff_activation: str = 'swiglu',
 ) -> int:
     """
     Number of trainable parameters in one encoder or decoder component.
 
-    Encoder layer  = self-attention (QKVO, 4×d²) + FFN (2×d×d×ff_mult) + 2 LayerNorms
+    Encoder layer  = self-attention (QKVO, 4×d²) + FFN + 2 LayerNorms
+    FFN            = 3×d×d×ff_mult for swiglu/geglu (gate, up, down), 2×d×d×ff_mult for gelu
     Decoder layer  = self-attn (4×d²) + cross-attn (4×d²) + FFN + 3 LayerNorms
     Plus one final LayerNorm per component.
 
@@ -66,15 +74,16 @@ def count_params_per_component(
     """
     d = model_dim
     ff = int(d * ff_mult)
+    n_ffn_mats = 3 if _is_gated(ff_activation) else 2
 
     if component_type == 'encoder':
         attn = 4 * d * d           # Q, K, V, O
-        ffn = 2 * d * ff           # W1, W2
+        ffn = n_ffn_mats * d * ff
         ln = 2 * 2 * d             # 2 LayerNorms × (weight + bias)
     else:  # decoder
         attn = 4 * d * d           # self-attn QKVO
         cross = 4 * d * d          # cross-attn QKVO
-        ffn = 2 * d * ff
+        ffn = n_ffn_mats * d * ff
         ln = 3 * 2 * d             # 3 LayerNorms
         attn = attn + cross
 
@@ -93,6 +102,7 @@ def compute_activation_per_token(
     heads: int,
     dtype_bytes: int,
     vocab_size: int = 0,
+    ff_activation: str = 'swiglu',
 ) -> dict:
     """
     Activation memory per token stored during a forward pass.
@@ -112,6 +122,10 @@ def compute_activation_per_token(
       - FFN intermediate (W1 activation output): 4×ff_mult
       Total: 18 + 4×ff_mult
 
+    With a gated FFN (swiglu/geglu) the intermediate size stores twice as many
+    tensors (gate, act(gate), up, act(gate)×up instead of W1 output and
+    act output), so the FFN term becomes 8×ff_mult.
+
     Decoder layer adds cross-attention (no flash for cross-attn, or flash — same saving):
       Extra tensors: K, V projected from encoder + Q from decoder + LN input + cross-attn output
       ≈ +10 bytes per (seq×batch×hidden) element → use 28 + 4×ff_mult
@@ -122,7 +136,8 @@ def compute_activation_per_token(
     """
     d = model_dim
 
-    enc_hidden = dtype_bytes * d * (18 + 4 * ff_mult)
+    ffn_factor = 8 if _is_gated(ff_activation) else 4
+    enc_hidden = dtype_bytes * d * (18 + ffn_factor * ff_mult)
     attn_matrix = 0 if use_flash else dtype_bytes * heads * seq_len
     enc_per_layer = enc_hidden + attn_matrix
 
@@ -163,6 +178,31 @@ def _infer_vocab_size_from_path(path: str) -> int | None:
     return None
 
 
+def _count_own_tgt_embeddings(
+    src_langs: set, tgt_langs: set, src_vocab_sizes: dict, tgt_vocab_sizes: dict,
+) -> int:
+    """
+    Number of target embeddings a GPU builds itself when share_encoder_decoder_embeddings
+    is on, following model_builder.build_model:
+      - target langs that are also source langs on this GPU reuse the source embedding
+        if the vocab sizes match;
+      - with no overlapping langs, all target langs reuse source embeddings only if
+        every (src, tgt) vocab pair has the same size, otherwise none are shared.
+    An unknown vocab size (tokenizer file not readable) is assumed to match.
+    """
+    def sizes_match(src_lang, tgt_lang):
+        a, b = src_vocab_sizes.get(src_lang), tgt_vocab_sizes.get(tgt_lang)
+        return a is None or b is None or a == b
+
+    overlap = src_langs & tgt_langs
+    if overlap:
+        shared = {lang for lang in overlap if sizes_match(lang, lang)}
+        return len(tgt_langs - shared)
+    if all(sizes_match(s, t) for s in src_langs for t in tgt_langs):
+        return 0
+    return len(tgt_langs)
+
+
 def parse_mammoth_config(config_path: str) -> dict:
     """
     Load a Mammoth YAML config and extract all parameters needed for
@@ -171,8 +211,6 @@ def parse_mammoth_config(config_path: str) -> dict:
     with open(config_path) as f:
         cfg = yaml.safe_load(f)
 
-    xtf = cfg.get('x_transformers_opts', {})
-
     model_dim = cfg.get('model_dim', -1)
     enc_model_dim = cfg.get('enc_model_dim', model_dim)
     dec_model_dim = cfg.get('dec_model_dim', model_dim)
@@ -180,15 +218,22 @@ def parse_mammoth_config(config_path: str) -> dict:
     enc_layers = cfg.get('enc_layers', [6])
     dec_layers = cfg.get('dec_layers', [6])
 
-    heads = xtf.get('heads', cfg.get('heads', 8))
-    ff_mult = float(xtf.get('ff_mult', cfg.get('ff_mult', 4.0)))
-    use_flash = bool(xtf.get('attn_flash', False))
-    tie_embedding = bool(xtf.get('tie_embedding', True))
+    heads = cfg.get('heads', 8)
+    # Same defaults as model_builder.resolve_ff_mult: ff_mult unset → 2.67 for swiglu, 4.0 for gelu
+    ff_activation = cfg.get('ff_activation', 'swiglu')
+    ff_mult = cfg.get('ff_mult')
+    ff_mult_from_config = ff_mult is not None
+    if not ff_mult_from_config:
+        ff_mult = 4.0 if ff_activation == 'gelu' else 2.67
+    ff_mult = float(ff_mult)
+    share_embeddings = bool(cfg.get('share_encoder_decoder_embeddings', False))
 
-    model_dtype = cfg.get('model_dtype', 'bf16')
+    model_dtype = cfg.get('model_dtype', 'bf16')  # same default as opts.py
     optim = cfg.get('optim', 'sgd')
 
-    max_length = cfg.get('max_length', 256)
+    # Longest training pair the filtertoolong transform lets through (default 200, see transforms/filtering.py)
+    src_seq_length_max = cfg.get('src_seq_length_max', 200)
+    tgt_seq_length_max = cfg.get('tgt_seq_length_max', 200)
     batch_size = cfg.get('batch_size', 4096)
     batch_type = cfg.get('batch_type', 'sents')
 
@@ -229,11 +274,13 @@ def parse_mammoth_config(config_path: str) -> dict:
         'dec_layers': dec_layers,
         'heads': heads,
         'ff_mult': ff_mult,
-        'use_flash': use_flash,
-        'tie_embedding': tie_embedding,
+        'ff_mult_from_config': ff_mult_from_config,
+        'ff_activation': ff_activation,
+        'share_embeddings': share_embeddings,
         'model_dtype': model_dtype,
         'optim': optim,
-        'max_length': max_length,
+        'src_seq_length_max': src_seq_length_max,
+        'tgt_seq_length_max': tgt_seq_length_max,
         'batch_size': batch_size,
         'batch_type': batch_type,
         'accum_count': accum_count,
@@ -289,6 +336,7 @@ def report_theoretical_memory(
     vocab_size_override: int | None = None,
     headroom: float = 0.80,
     allocator_overhead: float = 1.50,
+    fused_attn: bool = True,
 ) -> None:
     """
     Print a full memory breakdown and batch-size recommendation table.
@@ -303,6 +351,9 @@ def report_theoretical_memory(
                             PyTorch allocator fragmentation, NCCL/RCCL communication buffers,
                             and DDP gradient buckets (default 1.50, empirically calibrated
                             on LUMI MI250X: actual peak ≈ 1.50× the formula-computed active).
+        fused_attn:         Whether SDPA runs a fused kernel (flash / memory-efficient) that does
+                            not store the heads×seq×seq attention matrix. False adds it, for the
+                            math fallback.
     """
     cfg = parse_mammoth_config(config_path)
 
@@ -316,12 +367,14 @@ def report_theoretical_memory(
     num_dec_layers = sum(dec_layers)
 
     ff_mult = cfg['ff_mult']
+    ff_activation = cfg['ff_activation']
     heads = cfg['heads']
-    use_flash = cfg['use_flash']
-    tie_embedding = cfg['tie_embedding']
+    use_flash = fused_attn
+    share_embeddings = cfg['share_embeddings']
     model_dtype = cfg['model_dtype']
     optim = cfg['optim']
-    max_length = cfg['max_length']
+    # Worst case: the longer of the two filtertoolong limits
+    max_length = max(cfg['src_seq_length_max'], cfg['tgt_seq_length_max'])
     batch_size = cfg['batch_size']
     batch_type = cfg['batch_type']
     accum_count = cfg['accum_count']
@@ -343,19 +396,30 @@ def report_theoretical_memory(
 
     # Worst-case GPU: maximum components any single GPU holds
     gpu_map = cfg['gpu_map']
+    # Encoder-decoder embedding sharing needs equal dims on both sides (see model_builder.build_model)
+    share_embeddings = share_embeddings and cfg['enc_model_dim'] == cfg['dec_model_dim']
+
+    def own_tgt_embeddings(v):
+        if not share_embeddings:
+            return len(v['tgt_langs'])
+        return _count_own_tgt_embeddings(
+            v['src_langs'], v['tgt_langs'], cfg['src_vocab_sizes'], cfg['tgt_vocab_sizes'],
+        )
+
     if gpu_map:
         max_enc_comp = max(len(v['enc_groups']) for v in gpu_map.values())
         max_dec_comp = max(len(v['dec_groups']) for v in gpu_map.values())
         max_src_emb = max(len(v['src_langs']) for v in gpu_map.values())
-        max_tgt_emb = max(len(v['tgt_langs']) for v in gpu_map.values())
+        max_tgt_emb = max(own_tgt_embeddings(v) for v in gpu_map.values())
     else:
-        max_enc_comp = max_dec_comp = max_src_emb = max_tgt_emb = 1
+        max_enc_comp = max_dec_comp = max_src_emb = 1
+        max_tgt_emb = 0 if share_embeddings else 1
 
     # Parameter counts
-    enc_comp_params = count_params_per_component(d, num_enc_layers, ff_mult, 'encoder')
-    dec_comp_params = count_params_per_component(d, num_dec_layers, ff_mult, 'decoder')
-    # When tie_embedding=False, each decoder component has a separate to_logits = LinearNoBias(d, V)
-    to_logits_params = 0 if tie_embedding else vocab_size * d
+    enc_comp_params = count_params_per_component(d, num_enc_layers, ff_mult, 'encoder', ff_activation)
+    dec_comp_params = count_params_per_component(d, num_dec_layers, ff_mult, 'decoder', ff_activation)
+    # Each decoder component has its own to_logits = nn.Linear(d, V), never tied to the embedding
+    to_logits_params = vocab_size * d
     dec_comp_params += to_logits_params
     src_emb_params = vocab_size * d
     tgt_emb_params = vocab_size * d
@@ -372,7 +436,7 @@ def report_theoretical_memory(
     # Activation memory — vocab_size enables logits + log_softmax accounting
     act = compute_activation_per_token(
         d, num_enc_layers, num_dec_layers, ff_mult, use_flash, max_length, heads, dtype_bytes,
-        vocab_size=vocab_size,
+        vocab_size=vocab_size, ff_activation=ff_activation,
     )
     act_per_token = act['total']
 
@@ -412,9 +476,13 @@ def report_theoretical_memory(
     print(f"  encoder layers   : {num_enc_layers}  ({len(enc_layers)} stack(s): {enc_layers})")
     print(f"  decoder layers   : {num_dec_layers}  ({len(dec_layers)} stack(s): {dec_layers})")
     print(f"  attention heads  : {heads}  (head_dim = {d // heads})")
-    print(f"  FFN multiplier   : {ff_mult}  →  FFN hidden = {int(d * ff_mult)}")
-    print(f"  flash attention  : {'yes  (attn weights NOT stored)' if use_flash else 'no   (attn weights stored)'}")
-    print(f"  tie_embedding    : {'yes' if tie_embedding else 'no   (separate to_logits per decoder)'}")
+    ff_mult_source = 'from config' if cfg['ff_mult_from_config'] else f'default for {ff_activation}'
+    print(f"  FFN activation   : {ff_activation}")
+    print(f"  FFN multiplier   : {ff_mult}  ({ff_mult_source})  →  FFN hidden = {int(d * ff_mult)}")
+    print(f"  attention kernel : {'SDPA fused  (attn weights NOT stored)' if use_flash else 'SDPA math  (attn weights stored)'}")
+    print(f"  share enc-dec emb: {'yes' if share_embeddings else 'no'}")
+    print(f"  seq length       : {max_length}  (max of src_seq_length_max={cfg['src_seq_length_max']}, "
+          f"tgt_seq_length_max={cfg['tgt_seq_length_max']})")
     print(f"  dtype            : {model_dtype}  ({dtype_bytes} bytes/activation element)")
     print(f"  optimizer        : {optim}  ({bpp} bytes/param incl. state)")
 
@@ -433,9 +501,8 @@ def report_theoretical_memory(
     dec_base_params = dec_comp_params - to_logits_params
     print(f"  1 encoder ({num_enc_layers} layers)  : {(enc_comp_params) / 1e6:7.1f} M params")
     print(f"  1 decoder ({num_dec_layers} layers)  : {dec_base_params / 1e6:7.1f} M params")
-    if to_logits_params:
-        print(f"    + to_logits (V={vocab_size}×d) : {to_logits_params / 1e6:7.1f} M params")
-        print(f"    decoder total              : {dec_comp_params / 1e6:7.1f} M params")
+    print(f"    + to_logits (V={vocab_size}×d) : {to_logits_params / 1e6:7.1f} M params")
+    print(f"    decoder total              : {dec_comp_params / 1e6:7.1f} M params")
     print(f"  1 src embedding (V={vocab_size}) : {src_emb_params / 1e6:7.1f} M params")
     print(f"  1 tgt embedding (V={vocab_size}) : {tgt_emb_params / 1e6:7.1f} M params")
     print()
@@ -551,6 +618,11 @@ def main():
              'By default, inferred from the config (falls back to 32000).',
     )
     parser.add_argument(
+        '--no_fused_attn', action='store_true',
+        help='Count the heads×seq×seq attention matrix per token, as when SDPA falls back to its '
+             'math kernel. By default a fused kernel (flash / memory-efficient) is assumed.',
+    )
+    parser.add_argument(
         '--headroom', type=float, default=0.80,
         help='Fraction of GPU memory treated as usable (default: 0.80).',
     )
@@ -568,6 +640,7 @@ def main():
         vocab_size_override=args.vocab_size,
         headroom=args.headroom,
         allocator_overhead=args.allocator_overhead,
+        fused_attn=not args.no_fused_attn,
     )
 
 

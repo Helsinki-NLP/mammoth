@@ -270,7 +270,7 @@ Then find the largest `batch_size` that fits in GPU memory. The second argument 
 python -m mammoth.scripts.memory_profiler europarl_2langs.yaml 64
 ```
 
-The batch size found here also holds for the 21-language config below, because there every GPU holds the same components as here: one language and English. The length limits come from two languages only, so you can re-run `optimize_seq_lengths` on the generated config to check them for all 21. That run reads about ten times more data, and the tokenizer uses every CPU the job is given, so on LUMI or Roihu give it more than the 8 CPUs `cpu_job.sh` asks for, e.g. `sbatch --cpus-per-task=32 --mem=64G cpu_job.sh ...`.
+The batch size found here does **not** carry over to the 21-language config below. Every GPU there holds the same components as here (one language and English), but the 21-language tokenizer has 210,000 tokens instead of 32,000, so the embeddings, the output layer and the logits are about 6.5 times larger. For a 64 GB GPU the profiler suggests about 52,000 tokens here and about 22,000 for the 21-language config. Re-run `memory_profiler` on the generated config (it reads the new tokenizer) and use that value. The length limits come from two languages only, so you can re-run `optimize_seq_lengths` on the generated config to check them for all 21. That run reads about ten times more data, and the tokenizer uses every CPU the job is given, so on LUMI or Roihu give it more than the 8 CPUs `cpu_job.sh` asks for, e.g. `sbatch --cpus-per-task=32 --mem=64G cpu_job.sh ...`.
 
 ### Generate the configs
 

@@ -63,6 +63,7 @@ def profile_token_lengths(
     tok_tgt_path: str | None = None,
     max_samples: int | None = None,
     tokenizer_cache: dict | None = None,
+    batch_size: int = 10_000,
 ) -> dict:
     """Tokenize src/tgt files and return raw length arrays.
 
@@ -73,6 +74,7 @@ def profile_token_lengths(
         tok_tgt_path: path to target tokenizer.json (defaults to src)
         max_samples: limit number of sentence pairs
         tokenizer_cache: optional dict of {path: Tokenizer} to reuse
+        batch_size: lines per encode_batch call (multi-threaded tokenization)
 
     Returns:
         {"src_lengths": [int, ...], "tgt_lengths": [int, ...]}
@@ -97,12 +99,23 @@ def profile_token_lengths(
     src_lengths = []
     tgt_lengths = []
 
+    def flush(src_batch, tgt_batch):
+        # encode_batch runs on all cores (Rust/rayon); encode() on one line at a time does not.
+        src_lengths.extend(len(enc.ids) for enc in tok_src.encode_batch(src_batch))
+        tgt_lengths.extend(len(enc.ids) for enc in tok_tgt.encode_batch(tgt_batch))
+
     with src_open(src_path, "rt") as f_src, tgt_open(tgt_path, "rt") as f_tgt:
+        src_batch, tgt_batch = [], []
         for i, (src_line, tgt_line) in enumerate(zip(f_src, f_tgt)):
             if max_samples and i >= max_samples:
                 break
-            src_lengths.append(len(tok_src.encode(src_line.strip()).ids))
-            tgt_lengths.append(len(tok_tgt.encode(tgt_line.strip()).ids))
+            src_batch.append(src_line.strip())
+            tgt_batch.append(tgt_line.strip())
+            if len(src_batch) >= batch_size:
+                flush(src_batch, tgt_batch)
+                src_batch, tgt_batch = [], []
+        if src_batch:
+            flush(src_batch, tgt_batch)
 
     return {"src_lengths": src_lengths, "tgt_lengths": tgt_lengths}
 

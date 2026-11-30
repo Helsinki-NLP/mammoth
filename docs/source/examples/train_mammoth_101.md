@@ -270,7 +270,7 @@ Then find the largest `batch_size` that fits in GPU memory. The second argument 
 python -m mammoth.scripts.memory_profiler europarl_2langs.yaml 64
 ```
 
-The batch size found here also holds for the 21-language config below, because there every GPU holds the same components as here: one language and English. The length limits come from two languages only, so you can re-run `optimize_seq_lengths` on the generated config to check them for all 21.
+The batch size found here also holds for the 21-language config below, because there every GPU holds the same components as here: one language and English. The length limits come from two languages only, so you can re-run `optimize_seq_lengths` on the generated config to check them for all 21. That run reads about ten times more data, and the tokenizer uses every CPU the job is given, so on LUMI or Roihu give it more than the 8 CPUs `cpu_job.sh` asks for, e.g. `sbatch --cpus-per-task=32 --mem=64G cpu_job.sh ...`.
 
 ### Generate the configs
 
@@ -426,7 +426,7 @@ TRAIN_FILES+=(europarl_data/split/bg-en/train.en)
 mammoth_build_vocab \
     --input_file "${TRAIN_FILES[@]}" \
     --output_dir tokenizer \
-    --vocab_size 64000
+    --vocab_size 210000
 ```
 
 This overwrites the two-language `tokenizer/tokenizer.json` from Step 2, which is fine: the 21-language config points at the same path.

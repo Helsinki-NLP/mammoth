@@ -185,7 +185,7 @@ def parse_mammoth_config(config_path: str) -> dict:
     use_flash = bool(xtf.get('attn_flash', False))
     tie_embedding = bool(xtf.get('tie_embedding', True))
 
-    model_dtype = cfg.get('model_dtype', 'fp32')
+    model_dtype = cfg.get('model_dtype', 'bf16')
     optim = cfg.get('optim', 'sgd')
 
     max_length = cfg.get('max_length', 256)

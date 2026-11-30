@@ -140,3 +140,14 @@ def test_multi_stack_decoder_cache():
 
     assert torch.allclose(logits_cached, logits_full, atol=1e-5), \
         f"max diff: {(logits_cached - logits_full).abs().max().item():.2e}"
+
+
+@torch.no_grad()
+def test_full_target_forward_with_cache_is_causal():
+    """Scoring a whole target with use_cache=True must not let positions see later tokens."""
+    model = _tiny_model()
+    src = torch.randint(3, 200, (2, 6))
+    dec = torch.randint(3, 200, (2, 5))
+    cached = model(input_ids=src, decoder_input_ids=dec, use_cache=True).logits
+    uncached = model(input_ids=src, decoder_input_ids=dec, use_cache=False).logits
+    torch.testing.assert_close(cached, uncached)

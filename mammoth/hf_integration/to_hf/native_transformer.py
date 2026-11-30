@@ -189,7 +189,17 @@ class MultiHeadAttention(nn.Module):
                 cache.self_k = k
                 cache.self_v = v
 
-        use_causal = self.causal and cache is None
+        # Causal self-attention needs a mask whenever several queries come in, with or
+        # without a cache (e.g. scoring a whole target with use_cache=True). SDPA's
+        # is_causal aligns the mask top-left, which is only right without past keys; with
+        # them, query i (position past + i) sees every past key and new keys up to itself.
+        use_causal = False
+        q_len, k_len = q.size(2), k.size(2)
+        if self.causal and mask is None and q_len > 1:
+            if q_len == k_len:
+                use_causal = True
+            else:
+                mask = torch.ones(q_len, k_len, dtype=torch.bool, device=q.device).tril(k_len - q_len)
         dropout_p = self.attn_dropout if self.training else 0.0
         out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, dropout_p=dropout_p, is_causal=use_causal)
         out = self._merge_heads(out)

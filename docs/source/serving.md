@@ -66,6 +66,16 @@ For a zero-shot direction the server uses the encoder path the source language w
 
 Run `mammoth_serve --help` for the full list.
 
+## Translate a file
+
+With `--src`, `mammoth_serve` translates a file and exits instead of starting the server. The file has one segment per line, like training data; the output has exactly one translation per input line, in the same order, and empty lines stay empty, so it lines up with a reference for evaluation. Name exactly one direction with `--tasks`:
+
+```bash
+mammoth_serve --model path/to/checkpoint_dir --tasks eng-spa --src test.eng.gz --output test.spa
+```
+
+A `.gz` file is read (or, for `--output`, written) as gzip; `-` means standard input. Without `--output` the translations go to standard output, and progress goes to standard error. The other options (`--device`, `--dtype`, `--num-beams`, …) apply as for the server; the server extra is not needed.
+
 ## The web page
 
 Pick a source and a target language, type or paste text, and press **Translate** (or Ctrl+Enter / ⌘+Enter). A direction that is not loaded yet shows a **Load direction** button. Each line of the input is translated as one segment and empty lines are kept, so the layout of the text survives. Hover over the `trained` / `zero-shot` mark to see which encoder and decoder path the direction uses.

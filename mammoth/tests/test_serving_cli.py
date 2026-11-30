@@ -1,5 +1,7 @@
 """Mammoth server, step 4: the mammoth_serve command (without starting uvicorn)."""
 
+import gzip
+
 import pytest
 
 from mammoth.bin import serve
@@ -47,3 +49,33 @@ def test_main_starts_uvicorn(checkpoint, monkeypatch):
     serve.main(["--model", str(ckpt), "--tasks", "none", "--port", "9999"])
     assert started["host"] == "127.0.0.1" and started["port"] == 9999
     assert {r.path for r in started["app"].routes} >= {"/api/languages", "/api/translate", "/api/tasks"}
+
+
+def test_file_mode(checkpoint, monkeypatch, tmp_path):
+    """--src translates a file line by line and exits; gzip in and out, empty and CRLF lines."""
+    ckpt, _, _ = checkpoint
+    monkeypatch.setattr("uvicorn.run", lambda *a, **k: pytest.fail("server must not start in file mode"))
+    monkeypatch.setattr(serve, "CHUNK_LINES", 2)  # several chunks
+    src = tmp_path / "in.txt.gz"
+    with gzip.open(src, "wb") as f:
+        f.write(b"deu5 deu6\r\n\r\ndeu7\ndeu5 deu6 deu7")  # no final newline
+    out = tmp_path / "out.txt.gz"
+    serve.main(["--model", str(ckpt), "--tasks", "deu-fra", "--device", "cpu", "--max-new-tokens", "3",
+                "--src", str(src), "--output", str(out)])
+    with gzip.open(out, "rt", encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    assert lines[-1] == "" and len(lines[:-1]) == 4
+    assert lines[1] == ""
+    # Random weights: a translation may be empty, but its words are target-vocabulary words.
+    assert all(w.startswith("fra") for line in lines[:-1] for w in line.split())
+
+
+def test_file_mode_needs_one_task(checkpoint, capsys, tmp_path):
+    ckpt, _, _ = checkpoint
+    src = tmp_path / "in.txt"
+    src.write_text("deu5\n")
+    for tasks in ("trained", "deu-fra,eng-spa"):
+        with pytest.raises(SystemExit):
+            serve.main(["--model", str(ckpt), "--tasks", tasks, "--src", str(src)])
+        assert "exactly one direction" in capsys.readouterr().err
+

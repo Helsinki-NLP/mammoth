@@ -2,20 +2,30 @@
 
     mammoth_serve --model path/to/checkpoint_dir                 # training checkpoint
     mammoth_serve --model org/mammoth-modular --tasks eng-spa,deu-fra
+    mammoth_serve --model path/to/checkpoint_dir --tasks eng-spa --src in.txt.gz --output out.txt
 
 --model takes a training checkpoint directory or any HF export (modular, --single-artifact
 bundle, standalone; local directory or Hub repo id). Directions not loaded at start can be
 loaded later with POST /api/tasks. API: see mammoth/serving/app.py.
+
+With --src the server does not start: the file is translated with the one direction in
+--tasks and the command exits. One segment per line, as in training data; the output has
+exactly one line per input line, in order (empty lines stay empty).
 """
 
 import argparse
+import gzip
 import logging
+import sys
+from itertools import islice
 
 import torch
 
 from mammoth.serving import ComponentPool, GenerationSettings, TranslationEngine, open_source
 
 logger = logging.getLogger("mammoth_serve")
+
+CHUNK_LINES = 10000  # file mode: lines read and translated at a time
 
 DTYPES = {"fp32": torch.float32, "bf16": torch.bfloat16, "fp16": torch.float16}
 
@@ -39,6 +49,12 @@ def get_parser() -> argparse.ArgumentParser:
     p.add_argument("--host", default="127.0.0.1",
                    help="Interface to listen on (default: this machine only; 0.0.0.0 for all)")
     p.add_argument("--port", type=int, default=8888)
+    f = p.add_argument_group("file mode (translate a file and exit instead of starting the server)")
+    f.add_argument("--src", default=None,
+                   help="Input file, one segment per line; .gz is read as gzip, '-' is stdin. "
+                        "Needs exactly one direction in --tasks")
+    f.add_argument("--output", default="-",
+                   help="Output file, one translation per line; .gz is written as gzip (default: stdout)")
     g = p.add_argument_group("generation defaults (requests may lower max_new_tokens or change num_beams)")
     g.add_argument("--num-beams", type=int, default=defaults.num_beams)
     g.add_argument("--max-new-tokens", type=int, default=defaults.max_new_tokens)
@@ -69,6 +85,31 @@ def resolve_device(device: str) -> str:
     return device
 
 
+def open_text(path: str, mode: str):
+    """A text file handle; '-' is stdin/stdout and a .gz path is (de)compressed."""
+    if path == "-":
+        return open((sys.stdin if mode == "r" else sys.stdout).fileno(), mode, encoding="utf-8", closefd=False)
+    opener = gzip.open if path.endswith(".gz") else open
+    return opener(path, mode + "t", encoding="utf-8")
+
+
+def translate_file(engine: TranslationEngine, task: str, src: str, output: str) -> int:
+    """Translate src line by line into output; returns the number of lines.
+
+    Read in chunks, so a large file neither has to fit in memory nor shows no progress for
+    hours; within a chunk the engine sorts segments by length for batching.
+    """
+    n = 0
+    with open_text(src, "r") as fin, open_text(output, "w") as fout:
+        while chunk := [line.rstrip("\r\n") for line in islice(fin, CHUNK_LINES)]:
+            for hyp in engine.translate(task, chunk):  # one line each: no line breaks inside
+                fout.write(hyp + "\n")
+            fout.flush()
+            n += len(chunk)
+            logger.info("Translated %d lines", n)
+    return n
+
+
 def build_engine(args) -> TranslationEngine:
     if args.threads:
         torch.set_num_threads(args.threads)
@@ -93,7 +134,18 @@ def build_engine(args) -> TranslationEngine:
 def main(argv=None):
     parser = get_parser()
     args = parser.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    # stderr, so that file mode can write translations to stdout.
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+                        stream=sys.stderr)
+    if args.src is not None:
+        if args.tasks in ("trained", "all", "none") or "," in args.tasks:
+            parser.error("--src needs exactly one direction in --tasks, e.g. --tasks eng-spa")
+        try:
+            engine = build_engine(args)
+        except ValueError as e:
+            parser.error(str(e))
+        translate_file(engine, args.tasks.strip(), args.src, args.output)
+        return
     try:
         import uvicorn
         from mammoth.serving.app import create_app

@@ -29,12 +29,13 @@ def pool(checkpoint):
 
 
 def _reference(loaded, segment, num_beams, max_new_tokens):
-    """One segment through model.generate directly, without the engine."""
-    inputs = loaded.src_tokenizer([segment], return_tensors="pt")
+    """One segment through model.generate directly, without the engine: the input as a corpus
+    line (with its newline) and no length penalty, as in training and mammoth_translate."""
+    inputs = loaded.src_tokenizer([segment + "\n"], return_tensors="pt")
     out = loaded.model.generate(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"],
                                 num_beams=num_beams, max_new_tokens=max_new_tokens,
-                                early_stopping=num_beams > 1)
-    return loaded.tgt_tokenizer.decode(out[0], skip_special_tokens=True).strip()
+                                early_stopping=num_beams > 1, length_penalty=0.0)
+    return " ".join(loaded.tgt_tokenizer.decode(out[0], skip_special_tokens=True).split())
 
 
 @pytest.mark.parametrize("num_beams", [1, 3])

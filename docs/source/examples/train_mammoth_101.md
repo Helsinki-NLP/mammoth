@@ -305,14 +305,15 @@ learning_rate: 0.0005
 decay_method: linear_warmup
 warmup_steps: 4000
 max_grad_norm: 1.0
-train_steps: 100000
-valid_steps: 5000
+train_steps: 15000
+valid_steps: 1500
 report_every: 100
 early_stopping: 5
 metric_for_best_model: mean_ppl
 seed: 3435
-save_model: models/europarl
-save_checkpoint_steps: 10000
+save_model: models/europarl21langs/europarl
+save_strategy: steps
+save_checkpoint_steps: 1500
 keep_checkpoint: 3
 ```
 

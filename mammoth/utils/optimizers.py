@@ -17,7 +17,7 @@ def get_base_optimizer(opts):
     We use the default parameters for Adam that are suggested by
     the original paper https://arxiv.org/pdf/1412.6980.pdf
     These values are also used by other established implementations,
-    e.g. https://www.tensorflow.org/api_docs/python/tf/train/AdamOptimizer
+    e.g. https://www.tensorflow.org/api_docs/python/tf/compat/v1/train/AdamOptimizer
     https://keras.io/optimizers/
     Recently there are slightly different values used in the paper
     "Attention is all you need"

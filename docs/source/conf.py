@@ -33,10 +33,8 @@
 # ones.
 
 import sphinx_rtd_theme
-from recommonmark.transform import AutoStructify
 
-source_suffix = ['.rst', '.md']
-extensions = ['recommonmark',
+extensions = ['myst_parser',
               'sphinx.ext.autodoc',
               'sphinx.ext.mathjax',
               'sphinx.ext.viewcode',
@@ -45,8 +43,25 @@ extensions = ['recommonmark',
               'sphinx.ext.napoleon',
               'sphinxcontrib.mermaid',
               'sphinxcontrib.bibtex',
-              'sphinxarg.ext',
-              'sphinx_markdown_tables']
+              'sphinxarg.ext']
+
+# Markdown pages: anchors for ## and ### headings, so links like page.md#section resolve.
+myst_heading_anchors = 3
+# Resolve bare link targets in these domains only (sphinx-argparse's domain cannot resolve them).
+myst_ref_domains = ['std', 'py']
+
+# linkcheck (make linkcheck)
+linkcheck_timeout = 30
+linkcheck_retries = 2
+linkcheck_ignore = [
+    r'http://(127\.0\.0\.1|localhost)[:/]',  # the local translation server in serving.md
+    # Files in this repository: they reach main only on release, so checked against the
+    # checkout by tests/test_docs_links.py instead.
+    r'https://github\.com/Helsinki-NLP/mammoth/(blob|tree)/main/',
+    r'https://stackoverflow\.com/',  # answers 403 to non-browser clients
+]
+# GitHub renders README heading anchors with JavaScript, so linkcheck cannot see them.
+linkcheck_anchors_ignore_for_url = [r'https://github\.com/']
 
 mathjax3_config = {
     "tex": {
@@ -69,10 +84,7 @@ napoleon_use_ivar = True
 templates_path = ['.templates']
 
 # The suffix(es) of source filenames.
-# You can specify multiple suffix as a list of string:
-#
-# source_suffix = ['.rst', '.md']
-source_suffix = '.rst'
+source_suffix = {'.rst': 'restructuredtext', '.md': 'markdown'}
 
 # The master toctree document.
 master_doc = 'index'
@@ -212,9 +224,3 @@ texinfo_documents = [
 
 github_doc_root = 'https://github.com/Helsinki-NLP/TODO/tree/master/doc/'
 
-
-def setup(app):
-    app.add_config_value('recommonmark_config', {
-        'enable_eval_rst': True
-    }, True)
-    app.add_transform(AutoStructify)

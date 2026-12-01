@@ -131,7 +131,7 @@ def _add_dynamic_corpus_opts(parser):
         "-tasks",
         "--tasks",
         required=True,
-        help="List of datasets and their specifications. See examples/*.yaml for further details.",
+        help="List of datasets and their specifications. See ``examples/*.yaml`` for further details.",
     )
     group.add(
         "-transforms",
@@ -441,7 +441,7 @@ def model_opts(parser):
         type=str,
         default="O1",
         choices=["O0", "O1", "O2", "O3"],
-        help="For FP16 training, the opt_level to use. See https://nvidia.github.io/apex/amp.html#opts-levels.",
+        help="For FP16 training, the opt_level to use. See https://nvidia.github.io/apex/amp.html#opt-levels.",
     )
 
     # attention bridge options
@@ -532,12 +532,12 @@ def _add_train_general_opts(parser):
         type=str,
         default='steps',
         choices=['steps', 'best_only', 'best_and_last', 'best_n'],
-        help="Checkpoint saving strategy:\n"
-        "  'steps': Save every save_checkpoint_steps (FIFO rotation)\n"
-        "  'best_only': Keep only the best checkpoint by metric (saves at validation time)\n"
-        "  'best_and_last': Keep best + keep_checkpoint most recent (saves at validation time)\n"
-        "  'best_n': Keep top keep_checkpoint checkpoints by metric (saves at validation time)\n"
-        "Note: Metric-based strategies (best_*) save at validation frequency (--valid_steps), "
+        help="Checkpoint saving strategy. "
+        "'steps': save every save_checkpoint_steps (FIFO rotation); "
+        "'best_only': keep only the best checkpoint by metric; "
+        "'best_and_last': keep the best + keep_checkpoint most recent; "
+        "'best_n': keep the top keep_checkpoint checkpoints by metric. "
+        "The metric-based strategies (``best_*``) save at validation frequency (--valid_steps), "
         "not --save_checkpoint_steps. Use --keep_checkpoint to control how many to keep.",
     )
     group.add(
@@ -759,7 +759,7 @@ def _add_train_general_opts(parser):
              "decoder_wrapper_eng, encoder_adapter_0_g_x, attention_bridge "
              "(list them with scripts/count_params.py --by component). "
              "Patterns are fnmatch wildcards (quote them on the command line). "
-             "'@pretrained' selects every component that has a shard in the --train_from checkpoint, "
+             "``@pretrained`` selects every component that has a shard in the --train_from checkpoint, "
              "so only newly added components (e.g. a new language) are trained. "
              "Adapters are only frozen by patterns containing 'adapter'. "
              "Every pattern must match at least one component. "
@@ -772,7 +772,7 @@ def _add_train_general_opts(parser):
         nargs='*',
         default=[],
         help="Train only the model components matching any of these patterns (same syntax as "
-             "--freeze_components, including '@pretrained'); freeze all others. "
+             "--freeze_components, including ``@pretrained``); freeze all others. "
              "Adapters always stay trainable. "
              "Mutually exclusive with --freeze_components.",
     )
@@ -896,8 +896,8 @@ def _add_train_general_opts(parser):
         'the value suggested by the original paper describing '
         'Adam, and is also the value adopted in other frameworks '
         'such as Tensorflow and Keras, i.e. see: '
-        'https://www.tensorflow.org/api_docs/python/tf/train/Adam'
-        'Optimizer or https://keras.io/optimizers/ . '
+        'https://www.tensorflow.org/api_docs/python/tf/compat/v1/train/AdamOptimizer'
+        ' or https://keras.io/optimizers/ . '
         'Whereas recently the paper "Attention is All You Need" '
         'suggested a value of 0.98 for beta2, this parameter may '
         'not work well for normal models / default '
@@ -1190,7 +1190,7 @@ def translate_opts(parser, dynamic=False):
         required=True,
         help="Path to the checkpoint directory or model .pt file(s). "
              "Passing a directory is recommended: the best checkpoint "
-             "(*_best_frame.pt) is loaded automatically, or the latest "
+             "(``*_best_frame.pt``) is loaded automatically, or the latest "
              "step checkpoint if no best checkpoint exists. "
              "Multiple models can be specified for ensemble decoding.",
     )

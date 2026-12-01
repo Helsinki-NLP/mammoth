@@ -156,7 +156,7 @@ Transforms such as `filtertoolong` still work with this setup, since they run on
 
 The same steps work for any parallel corpus. Two multilingual corpora that are easy to start with, both from [OPUS](https://opus.nlpl.eu/):
 
-- [UNPC](https://opus.nlpl.eu/UNPC/corpus/version/UNPC): manually translated UN documents (1990 to 2014) in the six official UN languages, Arabic, Chinese, English, French, Russian and Spanish. Please cite Ziemski, M., Junczys-Dowmunt, M., and Pouliquen, B. (2016), *The United Nations Parallel Corpus*, LREC 2016.
+- [UNPC](https://opus.nlpl.eu/legacy/UNPC.php): manually translated UN documents (1990 to 2014) in the six official UN languages, Arabic, Chinese, English, French, Russian and Spanish. Please cite Ziemski, M., Junczys-Dowmunt, M., and Pouliquen, B. (2016), *The United Nations Parallel Corpus*, LREC 2016.
 - [OPUS-100](https://opus.nlpl.eu/legacy/opus-100.php): English paired with 99 languages, with train/dev/test splits and zero-shot test sets between non-English languages:
 
   ```bash

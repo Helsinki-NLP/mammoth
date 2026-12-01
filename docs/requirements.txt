@@ -2,8 +2,7 @@
 # Python 3.12: sphinx 2.4 imports pkg_resources, which current setuptools no longer ships.
 sphinx>=7
 sphinx-rtd-theme>=2
-recommonmark>=0.7.1
+myst-parser>=4
 sphinxcontrib-bibtex>=2.6
 sphinxcontrib-mermaid>=0.9
 sphinx-argparse>=0.5
-sphinx_markdown_tables>=0.0.17

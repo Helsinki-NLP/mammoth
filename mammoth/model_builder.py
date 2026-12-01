@@ -547,7 +547,7 @@ def freeze_model_components(model, opts, task_queue_manager, frame_checkpoint_pa
         model: The NMTModel instance
         opts: Configuration options containing freeze flags
         task_queue_manager: TaskQueueManager for distributed component access
-        frame_checkpoint_path: the train_from frame file, needed for '@pretrained'
+        frame_checkpoint_path: the train_from frame file, needed for ``@pretrained``
 
     Notes:
         - Adapters are never frozen, unless a freeze_components pattern names them
@@ -656,7 +656,7 @@ def resolve_frozen_components(opts, task_queue_manager, checkpoint_prefix=None) 
     """Names of the DistributedComponents to freeze, from opts.freeze_components / opts.train_components.
 
     Patterns are fnmatch wildcards over component names (= checkpoint shard names, e.g.
-    'encoder_0_all', 'src_embeddings_sme', 'decoder_wrapper_eng'). '@pretrained' selects every
+    'encoder_0_all', 'src_embeddings_sme', 'decoder_wrapper_eng'). ``@pretrained`` selects every
     component that has a shard in the train_from checkpoint (checkpoint_prefix).
 
     - freeze_components: freeze the matched components, train the rest.

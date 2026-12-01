@@ -23,7 +23,7 @@ MAMMOTH started as a fork of OpenNMT-py (the PyTorch version of OpenNMT). The mo
 
 ### How can I contribute?
 
-We welcome contributions from the community. Please see [`CONTRIBUTING.md`](CONTRIBUTING.md) for details on how to get involved, report issues, or submit pull requests.
+We welcome contributions from the community. Please see [`CONTRIBUTING.md`](CONTRIBUTING) for details on how to get involved, report issues, or submit pull requests.
 
 
 ## Getting Started

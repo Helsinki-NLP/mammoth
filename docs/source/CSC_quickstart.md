@@ -17,7 +17,7 @@ git clone https://github.com/Helsinki-NLP/mammoth.git
 cd mammoth
 ```
 
-### Running other commands (data preparation, tokenizers, scripts)
+## Running other commands (data preparation, tokenizers, scripts)
 
 Do not run heavy work on the login node, and remember that on LUMI, Python only works inside the container. To run any command that needs no GPU, such as `prepare_parallel.py`, `mammoth_build_vocab` or a script of your own, use the CPU job template for your cluster: [`csc_env/lumi/cpu_job.sh`](https://github.com/Helsinki-NLP/mammoth/blob/main/csc_env/lumi/cpu_job.sh) or [`csc_env/roihu/cpu_job.sh`](https://github.com/Helsinki-NLP/mammoth/blob/main/csc_env/roihu/cpu_job.sh). It sets up the environment (container or module, and your venv) and runs whatever command you give it.
 

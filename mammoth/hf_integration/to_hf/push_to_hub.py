@@ -64,17 +64,21 @@ def push(model_dir: str, repo_id: str, private: bool, token: str | None):
     print(f"Done. Model available at: https://huggingface.co/{repo_id}")
 
 
-def main():
+def get_parser():
     parser = argparse.ArgumentParser(description="Push a converted Mammoth model to HF Hub")
     parser.add_argument("--model-dir", required=True,
-                        help="Directory produced by convert_mammoth_to_hf.py")
+                        help="Directory produced by mammoth_export_hf")
     parser.add_argument("--repo-id", required=True,
                         help="Hub repo id, e.g. 'username/mammoth-es-en'")
     parser.add_argument("--private", action="store_true",
                         help="Create the repo as private (default: public)")
     parser.add_argument("--token",
                         help="HF access token (or set HUGGING_FACE_HUB_TOKEN env var)")
-    args = parser.parse_args()
+    return parser
+
+
+def main():
+    args = get_parser().parse_args()
 
     token = args.token or os.environ.get("HUGGING_FACE_HUB_TOKEN")
 

@@ -117,7 +117,7 @@ def download(repo_id: str, local_dir: str, task: str | None = None, src: str | N
         print(f"  python {local_dir}/inference.py --model-dir {local_dir}")
 
 
-def main():
+def get_parser():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -136,7 +136,11 @@ def main():
                         help="Modular repos: encoder xcoder_id per layer stack, e.g. eng all")
     parser.add_argument("--decoder", nargs="+", default=None,
                         help="Modular repos: decoder xcoder_id per layer stack, e.g. spa all")
-    args = parser.parse_args()
+    return parser
+
+
+def main():
+    args = get_parser().parse_args()
     download(repo_id=args.repo_id, local_dir=args.local_dir, task=args.task, src=args.src,
              tgt=args.tgt, encoder=args.encoder, decoder=args.decoder)
 

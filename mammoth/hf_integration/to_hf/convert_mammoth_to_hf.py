@@ -586,7 +586,8 @@ def convert_modular(
 ) -> None:
     """Export every Mammoth component once, so models can be assembled per task at load time.
 
-    Output layout:
+    Output layout::
+
         config.json                      manifest: architecture, components, tokenizers, tasks
         components/<name>.safetensors    one per language embedding, (stack, xcoder_id)
                                          stack, and encoder/decoder wrapper path
@@ -686,7 +687,7 @@ def convert_checkpoint(
         convert(ckpt_dir, prefix, src, tgt, out)
 
 
-def main():
+def get_parser():
     parser = argparse.ArgumentParser(description="Convert Mammoth checkpoint to HuggingFace format")
     parser.add_argument('--checkpoint-dir', required=True,
                         help="Directory containing Mammoth shard files")
@@ -704,7 +705,11 @@ def main():
     parser.add_argument('--modular', action='store_true',
                         help="Export each Mammoth component (embeddings, layer stacks, wrappers) "
                              "once; models are assembled per task at load time by MammothHub.")
+    return parser
 
+
+def main():
+    parser = get_parser()
     args = parser.parse_args()
     if args.modular and args.single_artifact:
         parser.error("--modular and --single-artifact are mutually exclusive")

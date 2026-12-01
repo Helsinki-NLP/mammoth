@@ -8,8 +8,7 @@ from tokenizers.decoders import Metaspace as MetaspaceDecoder
 from transformers import PreTrainedTokenizerFast
 
 
-def parse_args():
-    """Parse command line arguments."""
+def get_parser():
     parser = argparse.ArgumentParser(
         description="Train a tokenizer using HuggingFace tokenizers library"
     )
@@ -32,7 +31,7 @@ def parse_args():
         default=32000,
         help="Vocabulary size for the tokenizer"
     )
-    return parser.parse_args()
+    return parser
 
 
 # Validate UTF-8 encoding
@@ -65,7 +64,7 @@ def validate_and_clean_if_needed(file_path, sample_size=10_000_000):
 
 def main():
     # Parse command line arguments
-    args = parse_args()
+    args = get_parser().parse_args()
     INPUT_FILE = args.input_file
     OUTPUT_DIR = args.output_dir
     VOCAB_SIZE = args.vocab_size

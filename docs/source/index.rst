@@ -46,6 +46,10 @@ Contents
       options/train.rst
       options/translate.rst
       options/serve.rst
+      options/build_vocab.rst
+      options/export_hf.rst
+      options/upload.rst
+      options/download.rst
       ref.rst
 
 .. toctree::
@@ -56,6 +60,8 @@ Contents
       mammoth.modules.rst
       mammoth.translation.rst
       mammoth.inputters.rst
+      mammoth.serving.rst
+      mammoth.hf_integration.rst
 
 .. toctree::
       :caption: Help

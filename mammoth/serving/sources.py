@@ -239,7 +239,7 @@ class CheckpointSource(ModelSource):
 
 
 def open_source(model: str, step: Optional[int] = None) -> ModelSource:
-    """Open a training checkpoint directory (has *_frame.pt), or an HF repo of any Mammoth format.
+    """Open a training checkpoint directory (has ``*_frame.pt``), or an HF repo of any Mammoth format.
 
     step picks a checkpoint step.
     """

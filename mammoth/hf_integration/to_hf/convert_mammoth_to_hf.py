@@ -3,27 +3,24 @@
 Convert a sharded Mammoth checkpoint → HuggingFace MammothForConditionalGeneration.
 
 The script discovers src/tgt language pairs from the checkpoint's stored opts.tasks —
-users do not pass --src/--tgt. Single-task checkpoints write flat into --output-dir;
-multi-task checkpoints write one subdirectory per task: <output_dir>/<src>-<tgt>/.
+users do not pass --src/--tgt. Three output formats (mutually exclusive):
+    --modular (default)  every component stored once, assembled per task at load time
+                         (MammothHub.from_pretrained(dir, task=...) or src=/tgt=/encoder=/decoder=)
+    --standalone         one standalone model per task; single-task checkpoints write flat into
+                         --output-dir, multi-task checkpoints write <output_dir>/<src>-<tgt>/
+    --single-artifact    all tasks in one directory, one fused weight file per task
 
 Usage (installed as the `mammoth_export_hf` command; without installing, use
 `python -m mammoth.hf_integration.to_hf.convert_mammoth_to_hf` from the repository root):
-    # Convert all tasks (default; best checkpoint):
+    # Modular export of all tasks (default; best checkpoint):
     mammoth_export_hf \
         --checkpoint-dir path/to/checkpoint_dir \
         --output-dir path/to/hf_output
 
-    # Convert a specific task only:
+    # Standalone model for one task only:
     mammoth_export_hf \
         --checkpoint-dir path/to/checkpoint_dir \
-        --task eng-spa \
-        --output-dir path/to/hf_output
-
-    # Modular export: every component stored once, assembled per task at load time
-    # (MammothHub.from_pretrained(dir, task=...) or src=/tgt=/encoder=/decoder=):
-    mammoth_export_hf \
-        --checkpoint-dir path/to/checkpoint_dir \
-        --modular \
+        --standalone --task eng-spa \
         --output-dir path/to/hf_output
 
     # Load a specific step instead of the best checkpoint:
@@ -654,9 +651,10 @@ def convert_checkpoint(
 ) -> None:
     """Discover tasks from the checkpoint's stored opts and convert each one.
 
-    - task=None on a multi-task checkpoint  → convert every task into output_dir/<src>-<tgt>/
-    - task=None on a single-task checkpoint → convert flat into output_dir/
-    - task="src-tgt"                        → convert only that task; flat layout
+    - multi-task checkpoint  → every task into output_dir/<src>-<tgt>/
+    - single-task checkpoint → flat into output_dir/
+    - task="src-tgt"         → only that task, same layout (a subdirectory on a multi-task
+                               checkpoint)
     """
     prefix = resolve_prefix(ckpt_dir, step)
     frame = _load(os.path.join(ckpt_dir, f'{prefix}_frame.pt'))
@@ -692,36 +690,40 @@ def get_parser():
     parser.add_argument('--checkpoint-dir', required=True,
                         help="Directory containing Mammoth shard files")
     parser.add_argument('--output-dir', required=True,
-                        help="Output directory for HF model(s). For multi-task checkpoints, "
+                        help="Output directory. With --standalone on a multi-task checkpoint, "
                              "one subdirectory per task is created (e.g. eng-spa/, eng-fra/).")
     parser.add_argument('--task', default=None,
-                        help="Convert only this src-tgt pair (e.g. 'eng-spa'). "
+                        help="With --standalone: convert only this src-tgt pair (e.g. 'eng-spa'). "
                              "Default: convert every task found in the checkpoint.")
     parser.add_argument('--step', type=int, default=None,
                         help="Load a specific checkpoint step (e.g. --step 500). "
                              "Default: best checkpoint, or last step if no best exists.")
-    parser.add_argument('--single-artifact', action='store_true',
-                        help="Bundle all tasks into a single HF directory with per-task shards.")
-    parser.add_argument('--modular', action='store_true',
-                        help="Export each Mammoth component (embeddings, layer stacks, wrappers) "
-                             "once; models are assembled per task at load time by MammothHub.")
+    fmt = parser.add_mutually_exclusive_group()
+    fmt.add_argument('--modular', action='store_true',
+                     help="Default. Export each Mammoth component (embeddings, layer stacks, wrappers) "
+                          "once; models are assembled per task at load time by MammothHub.")
+    fmt.add_argument('--standalone', action='store_true',
+                     help="Export each task as a separate, standalone HF model.")
+    fmt.add_argument('--single-artifact', action='store_true',
+                     help="Bundle all tasks into a single HF directory with per-task shards.")
     return parser
 
 
 def main():
     parser = get_parser()
     args = parser.parse_args()
-    if args.modular and args.single_artifact:
-        parser.error("--modular and --single-artifact are mutually exclusive")
+    if args.task is not None and not args.standalone:
+        parser.error("--task only applies to --standalone; --modular and --single-artifact "
+                     "export every task")
 
-    if args.modular:
-        convert_modular(
+    if args.single_artifact:
+        convert_multi_task_artifact(
             ckpt_dir=args.checkpoint_dir,
             output_dir=args.output_dir,
             step=args.step,
         )
-    elif args.single_artifact:
-        convert_multi_task_artifact(
+    elif not args.standalone:
+        convert_modular(
             ckpt_dir=args.checkpoint_dir,
             output_dir=args.output_dir,
             step=args.step,

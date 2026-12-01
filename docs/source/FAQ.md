@@ -139,7 +139,7 @@ mammoth_export_hf \
     --output-dir /path/to/hf_model
 ```
 
-For multi-task models, you can convert each task separately (per-task) or bundle everything into a single artifact. See the [exporting guide](exporting_to_huggingface.md) for all options.
+By default this writes the modular format: every component is stored once, and a model is assembled for a task (or an untrained zero-shot direction) at load time. `--standalone` instead writes one standalone model per task, and `--single-artifact` bundles all tasks into one directory. See the [exporting guide](exporting_to_huggingface.md) for all options.
 
 ### Can I run inference without installing MAMMOTH?
 

@@ -14,6 +14,16 @@ Mammoth uses **separate source and target vocabularies**, so each artifact conta
 
 ## Model Conversion
 
+`mammoth_export_hf` writes one of three formats; the flags are mutually exclusive:
+
+| Flag | Format |
+|---|---|
+| `--modular` (default) | Every component stored once; a model is assembled per task at load time ([Modular](#modular)) |
+| `--standalone` | One standalone Hugging Face model per task ([Single-Task Model](#single-task-model), [Per-Task Standalone](#per-task-standalone)) |
+| `--single-artifact` | All tasks in one directory, one weight file per task ([Single Artifact](#single-artifact)) |
+
+`--task` selects one task and only works with `--standalone`.
+
 ### Single-Task Model
 
 If the pre-trained Mammoth model has only one task, you can convert it into a standalone NMT model:
@@ -21,8 +31,11 @@ If the pre-trained Mammoth model has only one task, you can convert it into a st
 ```bash
 mammoth_export_hf \
   --checkpoint-dir <path> \
-  --output-dir <path>
+  --output-dir <path> \
+  --standalone
 ```
+
+Without `--standalone`, a single-task model is exported in the modular format, like a multi-task one.
 
 By default, the script loads the best checkpoint (`_best_frame.pt`) if one exists; otherwise it falls back to the checkpoint with the highest step number. You can also use `--step` to load a specific checkpoint step.
 
@@ -51,17 +64,18 @@ hf_single_task_model/
 
 If the pre-trained Mammoth model has more than one task, there are three approaches:
 
-- **Modular** — Every Mammoth component (language embedding, encoder/decoder layer stack, wrapper) is stored once; a model is assembled at load time from the components a task needs, exactly like Mammoth inference does. Shared components are not duplicated, and users can combine components into untrained (zero-shot) directions.
+- **Modular** (default) — Every Mammoth component (language embedding, encoder/decoder layer stack, wrapper) is stored once; a model is assembled at load time from the components a task needs, exactly like Mammoth inference does. Shared components are not duplicated, and users can combine components into untrained (zero-shot) directions.
 - **Per-task standalone** — Each task is converted as a separate, standalone model.
 - **Single artifact** — All tasks are bundled into one artifact; users specify `--task` to select the model for inference. Shared components are copied into every task's weight file.
 
 #### Modular
 
+This is the default format; `--modular` may be given but is not needed:
+
 ```bash
 mammoth_export_hf \
   --checkpoint-dir <path> \
-  --output-dir <path> \
-  --modular
+  --output-dir <path>
 ```
 
 The output directory will have the following structure:
@@ -109,7 +123,8 @@ Each task is converted as a standalone model (same structure as single-task abov
 ```bash
 mammoth_export_hf \
   --checkpoint-dir <path> \
-  --output-dir <path>
+  --output-dir <path> \
+  --standalone
 ```
 
 Each task gets its own subdirectory:
@@ -136,13 +151,13 @@ hf_multi_task/
     └── ...
 ```
 
-Use the `--task` flag to convert only a specific task:
+Use the `--task` flag to convert only a specific task. The output still goes into the task's subdirectory (`<output-dir>/eng-spa/`):
 
 ```bash
 mammoth_export_hf \
   --checkpoint-dir <path> \
   --output-dir <path> \
-  --task eng-spa
+  --standalone --task eng-spa
 ```
 
 #### Single Artifact

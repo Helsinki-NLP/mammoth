@@ -375,3 +375,41 @@ def test_model_card_commands_load(checkpoint, modular_dir, tmp_path, fmt):
     if fmt == "standalone":  # fill_repo_id edits in place; keep the shared modular fixture intact
         fill_repo_id(str(out), "org/my-model")
         assert "<repo_id>" not in (out / "README.md").read_text()
+
+
+@pytest.mark.parametrize("flags, expected", [
+    ([], "convert_modular"),
+    (["--modular"], "convert_modular"),
+    (["--standalone"], "convert_checkpoint"),
+    (["--standalone", "--task", "eng-spa"], "convert_checkpoint"),
+    (["--single-artifact"], "convert_multi_task_artifact"),
+])
+def test_export_cli_format(monkeypatch, flags, expected):
+    """Modular is the default format; each flag picks its converter."""
+    import sys
+    from mammoth.hf_integration.to_hf import convert_mammoth_to_hf as cli
+
+    called = []
+    for name in ("convert_modular", "convert_checkpoint", "convert_multi_task_artifact"):
+        monkeypatch.setattr(cli, name, lambda *a, _name=name, **kw: called.append(_name))
+    monkeypatch.setattr(sys, "argv", ["mammoth_export_hf", "--checkpoint-dir", "c", "--output-dir", "o", *flags])
+    cli.main()
+    assert called == [expected]
+
+
+@pytest.mark.parametrize("flags", [
+    ["--modular", "--standalone"],
+    ["--modular", "--single-artifact"],
+    ["--standalone", "--single-artifact"],
+    ["--task", "eng-spa"],  # default format is modular
+    ["--single-artifact", "--task", "eng-spa"],
+])
+def test_export_cli_rejects(monkeypatch, flags):
+    """The three formats are mutually exclusive, and --task needs --standalone."""
+    import sys
+    from mammoth.hf_integration.to_hf import convert_mammoth_to_hf as cli
+
+    monkeypatch.setattr(sys, "argv", ["mammoth_export_hf", "--checkpoint-dir", "c", "--output-dir", "o", *flags])
+    with pytest.raises(SystemExit) as exc:
+        cli.main()
+    assert exc.value.code == 2

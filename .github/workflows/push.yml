@@ -19,7 +19,8 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install -e .
+        # [server] + httpx: the mammoth_serve and HTTP API tests (skipped or failing without them).
+        pip install -e '.[server]' httpx
         # Optional/legacy runtime deps the tests exercise (sentencepiece is pinned in requirements.txt).
         pip install -r requirements.txt
         pip install pytest flake8 subword-nmt

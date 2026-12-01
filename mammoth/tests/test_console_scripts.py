@@ -48,6 +48,8 @@ def test_docs_name_only_registered_commands():
     command = re.compile(r'\bmammoth_[a-z0-9_]+(?![\w./])')
     docs = [REPO_ROOT / 'README.md', *(REPO_ROOT / 'docs' / 'source').rglob('*.md'),
             *(REPO_ROOT / 'docs' / 'source').rglob('*.rst')]
+    # The changelog names removed and renamed commands on purpose.
+    docs = [path for path in docs if path.name != 'CHANGELOG.md']
     unknown = {
         f'{path.relative_to(REPO_ROOT)}: {match}'
         for path in docs

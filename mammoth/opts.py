@@ -807,12 +807,10 @@ def _add_train_general_opts(parser):
         '-max_length',
         type=int,
         default=256,
-        required=True,
         help=(
-            'Maximum sequence length. This parameter serves three purposes: '
-            '(1) sets the positional embedding size when RoPE is not used; '
-            '(2) controls the maximum number of tokens generated during inference.'
-            '(3) sets the padded batch length when --pad_to_max_length is enabled; '       
+            'Maximum sequence length. Optional in training (RoPE has no fixed position table). It '
+            '(1) sets the padded batch length when --pad_to_max_length is enabled; '
+            '(2) caps the number of tokens generated during validation decoding when --valid_max_length is not set.'
         ),
     )
     group.add(
@@ -1108,12 +1106,7 @@ def _add_decoding_opts(parser, include_reproducibility=True):
             type=int,
             default=256,
             required=True,
-            help=(
-                'Maximum sequence length. This parameter serves three purposes: '
-                '(1) sets the positional embedding size when RoPE is not used; '
-                '(2) controls the maximum number of tokens generated during inference; '
-                '(3) sets the padded batch length when --pad_to_max_length is enabled.'
-            ),
+            help='Maximum number of tokens generated per sentence during inference.',
         )
     group.add(
         '--max_sent_length', '-max_sent_length', action=DeprecateAction, help="Deprecated, use `-max_length` instead"

@@ -50,6 +50,7 @@ Contents
       options/export_hf.rst
       options/upload.rst
       options/download.rst
+      CHANGELOG.md
       ref.rst
 
 .. toctree::

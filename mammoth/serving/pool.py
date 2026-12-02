@@ -14,6 +14,7 @@ the target language was trained with.
 import re
 import threading
 from collections import Counter
+from functools import cache
 from dataclasses import dataclass, field
 
 import torch
@@ -91,6 +92,7 @@ class ComponentPool:
         self._components: dict[str, _Component] = {}
         self._tokenizers: dict[tuple, PreTrainedTokenizerFast] = {}
         self._available = None  # available_tasks(), computed once
+        self._components_of = {}  # task → its component names, filled with _available
         # _lock: one add/remove at a time (loading may take long). _state_lock: held only
         # while tasks/_components change, so readers never wait for a load.
         self._lock = threading.RLock()
@@ -118,8 +120,19 @@ class ComponentPool:
                     continue
                 out[f"{src}-{tgt}"] = dict(src=src, tgt=tgt, encoder=spec["encoder"],
                                            decoder=spec["decoder"], trained=trained)
+                self._components_of[f"{src}-{tgt}"] = list(spec["components"])
         self._available = out
         return out
+
+    def downloaded_tasks(self) -> set[str]:
+        """The available directions whose files are all on disk, so loading downloads nothing.
+
+        Checked afresh on each call: files may have been downloaded in the meantime.
+        """
+        has_component, has_tokenizer = cache(self.source.has_component), cache(self.source.has_tokenizer)
+        return {name for name, info in self.available_tasks().items()
+                if has_tokenizer("src", info["src"]) and has_tokenizer("tgt", info["tgt"])
+                and all(has_component(c) for c in self._components_of[name])}
 
     def loaded_tasks(self) -> dict[str, LoadedTask]:
         """A snapshot of the loaded tasks; safe to call while another thread loads one."""

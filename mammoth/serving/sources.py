@@ -4,7 +4,8 @@ A ModelSource exposes a model as a modular manifest (the config.json layout writ
 convert_mammoth_to_hf.py --modular: architecture, components, tokenizers, tasks) plus
 on-demand access to single components and tokenizers. Two implementations:
 
-* HFSource          a modular HF repo: local directory or Hub repo id
+* HFSource          a modular HF repo: local directory or Hub repo id. A local directory
+                    made by mammoth_download can fetch the files it lacks from its repo
 * ArtifactSource    per-task HF artifacts: a standalone single-task model, or a
                     --single-artifact bundle (one fused weight file per task)
 * CheckpointSource  a Mammoth training checkpoint directory (sharded *.pt files)
@@ -20,6 +21,7 @@ from dataclasses import dataclass
 from typing import Optional
 
 import torch
+from huggingface_hub import snapshot_download, try_to_load_from_cache
 from transformers import PreTrainedTokenizerFast
 
 from mammoth.hf_integration.to_hf.configuration_mammoth import MammothConfig
@@ -27,8 +29,10 @@ from mammoth.hf_integration.to_hf.mammoth_hub import (
     ARCH_KEYS, LEGACY_MODEL_TYPE, MODULAR_MODEL_TYPE, _fetch, _load_tensors, _read_manifest,
     component_name, filter_component_state,
 )
+from mammoth.hf_integration.to_hf.model_downloader import add_to_record, read_record
 
 STANDALONE_MODEL_TYPE = "mammoth"
+TOKENIZER_FILE = "tokenizer.json"  # stands for a tokenizer directory in has_tokenizer
 
 
 class ModelSource(ABC):
@@ -42,6 +46,27 @@ class ModelSource(ABC):
     def load_tokenizer(self, side: str, lang: str) -> PreTrainedTokenizerFast:
         """Tokenizer of language `lang` on side 'src' or 'tgt'."""
 
+    # Sources whose files are all at hand keep these defaults.
+    can_download = False  # loading a direction may fetch missing files
+    downloaded_directions: tuple = ()  # directions the user downloaded, for mammoth_serve's default
+
+    def has_component(self, name: str) -> bool:
+        """Whether the component's file is on disk already (so loading it downloads nothing)."""
+        return True
+
+    def has_tokenizer(self, side: str, lang: str) -> bool:
+        return True
+
+    def record_download(self, direction: str) -> None:
+        """Note that the user downloaded this direction."""
+
+
+def _has_file(model_id: str, file: str) -> bool:
+    """Whether a repo file is on disk: in the local directory, or in the HF cache."""
+    if os.path.isdir(model_id):
+        return os.path.exists(os.path.join(model_id, file))
+    return isinstance(try_to_load_from_cache(model_id, file), str)
+
 
 def _repo_tokenizer(model_id: str, tok_dir: str) -> PreTrainedTokenizerFast:
     repo_path = _fetch(model_id, [f"{tok_dir}/*"])
@@ -49,7 +74,12 @@ def _repo_tokenizer(model_id: str, tok_dir: str) -> PreTrainedTokenizerFast:
 
 
 class HFSource(ModelSource):
-    """A modular HF repo (convert_mammoth_to_hf.py --modular); files are fetched on demand."""
+    """A modular HF repo (convert_mammoth_to_hf.py --modular); files are fetched on demand.
+
+    A Hub repo id is fetched into the HF cache. A local directory is used as is; if
+    mammoth_download made it (its mammoth_download.json names the repo and revision), the
+    files it lacks are downloaded into it, so the folder grows like a later mammoth_download.
+    """
 
     def __init__(self, model_id: str, manifest: Optional[dict] = None):
         self.model_id = model_id
@@ -58,13 +88,47 @@ class HFSource(ModelSource):
         if model_type != MODULAR_MODEL_TYPE:
             raise ValueError(f"{model_id} is not a modular Mammoth repo "
                              f"(config.json model_type={model_type!r}); use open_source()")
+        self.local = os.path.isdir(model_id)
+        self.record = read_record(model_id) if self.local else None
+        self.can_download = not self.local or self.record is not None
+        self.downloaded_directions = tuple(self.record["directions"]) if self.record else ()
 
     def load_component(self, name: str) -> dict:
         file = self.manifest["components"][name]["file"]
-        return _load_tensors(os.path.join(_fetch(self.model_id, [file]), file))
+        return _load_tensors(os.path.join(self._fetch([file], [file]), file))
 
     def load_tokenizer(self, side: str, lang: str) -> PreTrainedTokenizerFast:
-        return _repo_tokenizer(self.model_id, self.manifest["tokenizers"][side][lang]["dir"])
+        tok_dir = self.manifest["tokenizers"][side][lang]["dir"]
+        repo_path = self._fetch([f"{tok_dir}/*"], [f"{tok_dir}/{TOKENIZER_FILE}"])
+        return PreTrainedTokenizerFast.from_pretrained(os.path.join(repo_path, tok_dir))
+
+    def has_component(self, name: str) -> bool:
+        return self._has(self.manifest["components"][name]["file"])
+
+    def has_tokenizer(self, side: str, lang: str) -> bool:
+        return self._has(f"{self.manifest['tokenizers'][side][lang]['dir']}/{TOKENIZER_FILE}")
+
+    def record_download(self, direction: str) -> None:
+        if self.record is not None:
+            add_to_record(self.model_id, self.record["repo_id"], self.record["revision"], direction)
+            self.record = read_record(self.model_id)
+
+    def _has(self, file: str) -> bool:
+        return _has_file(self.model_id, file)
+
+    def _fetch(self, patterns: list, files: list) -> str:
+        """A local directory holding `files` (matched by `patterns`), downloading if needed."""
+        if not self.local:
+            return _fetch(self.model_id, patterns)
+        if not all(self._has(f) for f in files):
+            if self.record is None:
+                raise FileNotFoundError(
+                    f"{', '.join(files)} not in {self.model_id}. Download the direction into the "
+                    f"folder with mammoth_download --local-dir {self.model_id} --repo-id <repo> "
+                    "--src <src> --tgt <tgt>")
+            snapshot_download(repo_id=self.record["repo_id"], revision=self.record["revision"],
+                              local_dir=self.model_id, allow_patterns=patterns)
+        return self.model_id
 
 
 @dataclass
@@ -125,6 +189,8 @@ class ArtifactSource(ModelSource):
         arch = {k: self._tasks[0].config.to_dict()[k] for k in ARCH_KEYS}
         tasks, components, tokenizers = {}, {}, {"src": {}, "tgt": {}}
         self._where = {}  # component name → (task index, kind, stack)
+        self._holders = {}  # component name → indices of the tasks whose file holds it
+        self._tok_dirs = {}  # (side, lang) → tokenizer directories of that language
         for i, t in enumerate(self._tasks):
             cfg = t.config.to_dict()
             if {k: cfg[k] for k in ARCH_KEYS} != arch:
@@ -145,8 +211,10 @@ class ArtifactSource(ModelSource):
                 if name not in components:
                     components[name] = dict(kind=kind, **meta)
                     self._where[name] = (i, kind, stack)
+                self._holders.setdefault(name, []).append(i)
             for side, lang, tok_dir in (("src", t.src, t.src_tokenizer_dir),
                                         ("tgt", t.tgt, t.tgt_tokenizer_dir)):
+                self._tok_dirs.setdefault((side, lang), []).append(tok_dir)
                 tokenizers[side].setdefault(lang, {
                     "dir": tok_dir, "bos_token_id": t.config.bos_token_id,
                     "eos_token_id": t.config.eos_token_id, "pad_token_id": t.config.pad_token_id,
@@ -164,7 +232,10 @@ class ArtifactSource(ModelSource):
                 "components": components, "tokenizers": tokenizers, "tasks": tasks}
 
     def load_component(self, name: str) -> dict:
-        i, kind, stack = self._where[name]
+        _, kind, stack = self._where[name]
+        # Prefer a task whose file is on disk: a partial download may lack the first one.
+        holders = self._holders[name]
+        i = next((j for j in holders if self._task_present(j)), holders[0])
         side, xcoder = ("src", "encoder") if kind.startswith(("src", "enc")) else ("tgt", "decoder")
         # (prefix in the fused HF state dict, prefix in the Mammoth shard)
         prefixes = {
@@ -182,7 +253,20 @@ class ArtifactSource(ModelSource):
         return state
 
     def load_tokenizer(self, side: str, lang: str) -> PreTrainedTokenizerFast:
-        return _repo_tokenizer(self.model_id, self.manifest["tokenizers"][side][lang]["dir"])
+        dirs = self._tok_dirs[(side, lang)]
+        return _repo_tokenizer(self.model_id, next((d for d in dirs if self._has(f"{d}/{TOKENIZER_FILE}")), dirs[0]))
+
+    def has_component(self, name: str) -> bool:
+        return any(self._task_present(i) for i in self._holders[name])
+
+    def has_tokenizer(self, side: str, lang: str) -> bool:
+        return any(self._has(f"{d}/{TOKENIZER_FILE}") for d in self._tok_dirs[(side, lang)])
+
+    def _task_present(self, i: int) -> bool:
+        return any(self._has(f) for f in self._tasks[i].weight_files)
+
+    def _has(self, file: str) -> bool:
+        return _has_file(self.model_id, file)
 
     def _read(self, i: int, prefix: str) -> dict:
         """Tensors of task i's weight file whose names start with prefix."""

@@ -30,9 +30,15 @@ mammoth_serve --model path/to/checkpoint_dir
 
 # An HF export, as a local directory or a Hub repo id: modular, --single-artifact bundle or single task
 mammoth_serve --model Helsinki-NLP/<repo> --tasks eng-spa,deu-fra
+
+# A folder made by mammoth_download: serves the directions downloaded into it
+mammoth_download --repo-id Helsinki-NLP/<repo> --local-dir ./model --src eng --tgt spa
+mammoth_serve --model ./model
 ```
 
 For a checkpoint directory the server uses the best checkpoint (`*_best_frame.pt`), or else the one with the largest step; `--step N` picks a specific step. Hub repos are downloaded into the Hugging Face cache, only the files of the directions you load; for a private repo, log in first with `hf auth login`.
+
+A folder made by `mammoth_download` holds only the files of the directions you downloaded, plus a `mammoth_download.json` that records the repo and its revision. With that record, the server can download further directions into the folder when you ask for them (from the web page, or with `POST /api/tasks`), taking them from the same revision so that all files fit together. A folder without the record (made before the record existed, or copied by hand) works too, but more directions have to be downloaded with `mammoth_download`; running it once for any direction writes the record.
 
 Then open <http://127.0.0.1:8888> in a browser.
 
@@ -42,10 +48,13 @@ Then open <http://127.0.0.1:8888> in a browser.
 
 | `--tasks` | Loads |
 |---|---|
-| `trained` (default) | every direction the model was trained on |
+| `downloaded` (default) | the trained directions, plus the directions you downloaded with `mammoth_download` (also zero-shot ones), whose files are already on disk. Nothing is downloaded at start |
+| `trained` | every direction the model was trained on, downloading what is missing |
 | `all` | also every zero-shot direction: each source language with each target language |
 | `none` | nothing; load directions later from the web page or the API |
 | `eng-spa,deu-fra` | exactly these directions, trained or zero-shot |
+
+With the default, a training checkpoint directory or a complete download serves every trained direction, a partial download serves what was downloaded, and a Hub repo id serves what is in the Hugging Face cache, which may be nothing on the first run; load directions from the web page then, or name them with `--tasks`.
 
 For a zero-shot direction the server uses the encoder path the source language was trained with and the decoder path the target language was trained with (the path most trained tasks use for that language, if there are several). Whether zero-shot output is any good depends on the model: a model trained on only a few directions usually produces nonsense for directions it has never seen. Each direction is marked `trained` or `zero-shot` on the web page and in the API.
 
@@ -78,7 +87,15 @@ A `.gz` file is read (or, for `--output`, written) as gzip; `-` means standard i
 
 ## The web page
 
-Pick a source and a target language, type or paste text, and press **Translate** (or Ctrl+Enter / ⌘+Enter). A direction that is not loaded yet shows a **Load direction** button. Each line of the input is translated as one segment and empty lines are kept, so the layout of the text survives. Hover over the `trained` / `zero-shot` mark to see which encoder and decoder path the direction uses.
+Pick a source and a target language, type or paste text, and press **Translate** (or Ctrl+Enter / ⌘+Enter). The lists hold every language of the model; languages whose files are not on disk are marked *(not downloaded)*. Next to the direction a status shows how far it is:
+
+| Status | Meaning | Button |
+|---|---|---|
+| grey *Not downloaded* | its files are not on disk | **Download**: downloads the files (into the model folder, or the Hugging Face cache for a repo id) and loads the direction |
+| amber *Downloaded · not loaded* | files on disk, not in memory | **Load** |
+| green *Ready* | loaded; **Translate** works | — |
+
+Downloading can take minutes: a language embedding alone can be a few hundred MB. Each line of the input is translated as one segment and empty lines are kept, so the layout of the text survives. Hover over the `trained` / `zero-shot` mark to see which encoder and decoder path the direction uses.
 
 ## The HTTP API
 
@@ -118,15 +135,16 @@ Directions can be listed, loaded and unloaded while the server runs:
 # Every direction the model can serve
 curl http://127.0.0.1:8888/api/tasks
 # {"eng-ita": {"src": "eng", "tgt": "ita", "encoder": ["eng", "all"], "decoder": ["ita", "all"],
-#              "trained": false, "loaded": false}, ...}
+#              "trained": false, "downloaded": true, "loaded": false}, ...}
 
-# Load one (only parts not in memory yet are read)
+# Load one (only parts not in memory yet are read; files not on disk are downloaded first)
 curl http://127.0.0.1:8888/api/tasks -H 'content-type: application/json' -d '{"task": "eng-ita"}'
 
 # Unload one (parts no other loaded direction uses are freed)
 curl -X DELETE http://127.0.0.1:8888/api/tasks/eng-ita
 
-# Device, dtype, loaded directions, and which direction uses which part
+# Device, dtype, loaded directions, which direction uses which part, and
+# can_download: whether missing files can be downloaded
 curl http://127.0.0.1:8888/api/health
 ```
 

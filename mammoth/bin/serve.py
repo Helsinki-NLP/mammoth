@@ -1,12 +1,16 @@
 """mammoth_serve: run a local Mammoth translation server.
 
     mammoth_serve --model path/to/checkpoint_dir                 # training checkpoint
+    mammoth_serve --model ./model                                # folder made by mammoth_download
     mammoth_serve --model org/mammoth-modular --tasks eng-spa,deu-fra
     mammoth_serve --model path/to/checkpoint_dir --tasks eng-spa --src in.txt.gz --output out.txt
 
 --model takes a training checkpoint directory or any HF export (modular, --single-artifact
-bundle, standalone; local directory or Hub repo id). Directions not loaded at start can be
-loaded later with POST /api/tasks. API: see mammoth/serving/app.py.
+bundle, standalone; local directory or Hub repo id). By default only directions whose files
+are already on disk are loaded, so a folder made by mammoth_download serves what was
+downloaded into it, and nothing is downloaded at start. Other directions can be loaded
+(and, if needed, downloaded) later from the web page or with POST /api/tasks.
+API: see mammoth/serving/app.py.
 
 With --src the server does not start: the file is translated with the one direction in
 --tasks and the command exits. One segment per line, as in training data; the output has
@@ -36,10 +40,11 @@ def get_parser() -> argparse.ArgumentParser:
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--model", required=True,
                    help="Training checkpoint directory, or HF export: local directory or Hub repo id")
-    p.add_argument("--tasks", default="trained",
-                   help="Directions to load at start: comma-separated 'src-tgt' list, 'trained' "
-                        "(every trained task; default), 'all' (also every zero-shot direction) "
-                        "or 'none'")
+    p.add_argument("--tasks", default="downloaded",
+                   help="Directions to load at start: comma-separated 'src-tgt' list, "
+                        "'downloaded' (default: the trained tasks, plus the directions downloaded "
+                        "with mammoth_download, whose files are on disk), 'trained' (every trained "
+                        "task), 'all' (also every zero-shot direction) or 'none'")
     p.add_argument("--step", type=int, default=None,
                    help="Checkpoint step to load (training checkpoints; default: best, else latest)")
     p.add_argument("--device", default="auto", help="cpu, cuda, cuda:N or mps; auto = cuda if available, else cpu")
@@ -64,10 +69,18 @@ def get_parser() -> argparse.ArgumentParser:
     return p
 
 
-def startup_tasks(spec: str, available: dict) -> list[str]:
-    """The directions named by --tasks, checked against what the model can serve."""
+def startup_tasks(spec: str, available: dict, downloaded: set = frozenset(),
+                  requested: tuple = ()) -> list[str]:
+    """The directions named by --tasks, checked against what the model can serve.
+
+    downloaded: directions whose files are on disk; requested: directions the user
+    downloaded with mammoth_download (they may be zero-shot).
+    """
     if spec == "none":
         return []
+    if spec == "downloaded":
+        return sorted(t for t, info in available.items()
+                      if (info["trained"] or t in requested) and t in downloaded)
     if spec == "trained":
         return sorted(t for t, info in available.items() if info["trained"])
     if spec == "all":
@@ -119,7 +132,10 @@ def build_engine(args) -> TranslationEngine:
     source = open_source(args.model, step=args.step)
     pool = ComponentPool(source, device=resolve_device(args.device), dtype=DTYPES[args.dtype])
     engine = TranslationEngine(pool, settings)
-    tasks = startup_tasks(args.tasks, pool.available_tasks())
+    tasks = startup_tasks(args.tasks, pool.available_tasks(), pool.downloaded_tasks(),
+                          source.downloaded_directions)
+    if not tasks:
+        logger.info("No direction to load at start: pick one on the web page, or pass --tasks")
     for task in tasks:
         logger.info("Loading %s", task)
         pool.add_task(task)
@@ -138,11 +154,11 @@ def main(argv=None):
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         stream=sys.stderr)
     if args.src is not None:
-        if args.tasks in ("trained", "all", "none") or "," in args.tasks:
+        if args.tasks in ("downloaded", "trained", "all", "none") or "," in args.tasks:
             parser.error("--src needs exactly one direction in --tasks, e.g. --tasks eng-spa")
         try:
             engine = build_engine(args)
-        except ValueError as e:
+        except (ValueError, FileNotFoundError) as e:
             parser.error(str(e))
         translate_file(engine, args.tasks.strip(), args.src, args.output)
         return
@@ -153,7 +169,7 @@ def main(argv=None):
         parser.error("mammoth_serve needs the server extras: pip install 'mammoth-nlp[server]'")
     try:
         engine = build_engine(args)
-    except ValueError as e:
+    except (ValueError, FileNotFoundError) as e:
         parser.error(str(e))
     uvicorn.run(create_app(engine), host=args.host, port=args.port)
 

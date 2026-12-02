@@ -15,6 +15,7 @@ import os
 
 REPO_ID_PLACEHOLDER = "<repo_id>"
 EXAMPLE_SENTENCE = "Helsinki is the capital of Finland."
+SERVING_DOCS = "https://helsinki-nlp.github.io/mammoth/serving.html"
 
 
 def write_model_card(output_dir: str, src: str | None = None, tgt: str | None = None) -> str:
@@ -125,6 +126,50 @@ The downloaded folder contains `inference.py`; pass the folder as `--model-dir`:
 """
 
 
+def _mammoth_section(task: str, download_args: str, modular: bool) -> str:
+    """Download, serve and translate files with the commands of the Mammoth package."""
+    src, tgt = task.split("-", 1)
+    download = f"mammoth_download --repo-id {REPO_ID_PLACEHOLDER} --local-dir ./model {download_args}".rstrip()
+    sentence = EXAMPLE_SENTENCE if src == "eng" else f"<a sentence in {src}>"
+    if modular:
+        what = ("only the components of the directions you ask for (downloads into the same "
+                "folder add up, so you can collect directions one at a time)")
+        page = ("The web page lists every direction of the model. A direction whose files are "
+                "not in the folder yet is marked *not downloaded* and has a **Download** button "
+                "that fetches them into the folder; once loaded it is marked *ready*.")
+    else:
+        what = "only the files of the directions you ask for"
+        page = "The web page lists the directions of the model; pick one and translate."
+    return f"""## With the Mammoth Package
+
+The [MAMMOTH](https://github.com/Helsinki-NLP/mammoth) package adds two commands. `mammoth_download` downloads the model into a folder, {what}. `mammoth_serve` runs a local translation server (a web page and an [OPUS-MT](https://github.com/Helsinki-NLP/Opus-MT) compatible HTTP API), or translates a file and exits.
+
+```bash
+pip install 'mammoth-nlp[server]'
+
+# Download into ./model
+{download}
+
+# Translate a file: one segment per line, one translation per line (.gz works too)
+mammoth_serve --model ./model --tasks {task} --src in.txt --output out.txt
+
+# Web page and HTTP API at http://127.0.0.1:8888, serving the directions in ./model
+mammoth_serve --model ./model
+```
+
+{page} `--model {REPO_ID_PLACEHOLDER}` works as well, without a folder: files then go to the Hugging Face cache.
+
+Translate over HTTP:
+
+```bash
+curl http://127.0.0.1:8888/api/translate -H 'content-type: application/json' \\
+     -d '{{"from": "{src}", "to": "{tgt}", "source": "{sentence}"}}'
+```
+
+`/api/tasks` lists the directions and whether each is downloaded and loaded; `POST /api/tasks {{"task": "{task}"}}` loads one. See the [server documentation]({SERVING_DOCS}) for all options and endpoints.
+"""
+
+
 def _notes_section() -> str:
     return """## Notes
 
@@ -178,6 +223,7 @@ def _standalone_card(config: dict, src: str, tgt: str) -> str:
         _options_section(),
         _python_section(src, ""),
         _offline_section(None),
+        _mammoth_section(f"{src}-{tgt}", "", modular=False),
         _notes_section(),
     ])
 
@@ -230,6 +276,7 @@ def _bundle_card(tasks: dict) -> str:
         "",
         _python_section(tasks[example][0], f', task="{example}"'),
         _offline_section(example),
+        _mammoth_section(example, f"--task {example}", modular=False),
         _notes_section(),
     ])
 
@@ -391,6 +438,7 @@ def _modular_card(manifest: dict) -> str:
         _python_section(ex_src, f', task="{example}"',
                         "`load_model` also takes `src=` / `tgt=` (and `encoder=` / `decoder=`), "
                         "like the command line. "),
+        _mammoth_section(f"{s}-{t}", f"--src {s} --tgt {t}", modular=True),
         _notes_section(),
     ]
 

@@ -300,19 +300,28 @@ def test_downloader_collects_combinations(modular_dir, tmp_path, monkeypatch):
     import shutil
     from mammoth.hf_integration.to_hf import model_downloader
 
-    def fake_snapshot(repo_id, local_dir, allow_patterns):
+    def fake_snapshot(repo_id, revision, local_dir, allow_patterns):
+        assert revision == "rev1"
         for path in modular_dir.rglob("*"):
             rel = path.relative_to(modular_dir).as_posix()
             if path.is_file() and any(fnmatch.fnmatch(rel, p) for p in allow_patterns):
                 os.makedirs(os.path.dirname(os.path.join(local_dir, rel)), exist_ok=True)
                 shutil.copy(path, os.path.join(local_dir, rel))
 
-    monkeypatch.setattr(model_downloader, "hf_hub_download", lambda repo, f: str(modular_dir / f))
+    monkeypatch.setattr(model_downloader, "hf_hub_download", lambda repo, f, revision: str(modular_dir / f))
     monkeypatch.setattr(model_downloader, "snapshot_download", fake_snapshot)
+    monkeypatch.setattr(model_downloader.HfApi, "model_info",
+                        lambda self, repo: type("Info", (), {"sha": "rev1"}))
     out = str(tmp_path / "model")
     model_downloader.download("org/x", out, src="deu", tgt="fra")
+    # The second download reuses the recorded revision even if the repo has moved on.
+    monkeypatch.setattr(model_downloader.HfApi, "model_info", lambda self, repo: pytest.fail("not asked"))
     model_downloader.download("org/x", out, src="eng", tgt="spa",
                               encoder=["eng", "all"], decoder=["spa", "all"])
+    assert model_downloader.read_record(out) == {"repo_id": "org/x", "revision": "rev1",
+                                                 "directions": ["deu-fra", "eng-spa"]}
+    with pytest.raises(ValueError, match="holds files of org/x"):
+        model_downloader.download("org/y", out, task="eng-spa")
 
     MammothHub.from_pretrained(out, src="deu", tgt="fra")
     MammothHub.from_pretrained(out, src="eng", tgt="spa", encoder=["eng", "all"],

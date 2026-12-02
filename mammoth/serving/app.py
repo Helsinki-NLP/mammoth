@@ -11,11 +11,13 @@ Mammoth extensions:
 
     POST /api/translate              "source" may also be a list (→ list of translations);
                                      optional "num_beams", "max_new_tokens"
-    GET  /api/tasks                  every direction the model can serve, trained or
-                                     zero-shot: {task: {src, tgt, encoder, decoder, trained, loaded}}
-    POST /api/tasks {"task"}         load a direction at runtime (only missing components are read)
+    GET  /api/tasks                  every direction the model can serve, trained or zero-shot:
+                                     {task: {src, tgt, encoder, decoder, trained, downloaded, loaded}}
+                                     downloaded: its files are on disk, loading downloads nothing
+    POST /api/tasks {"task"}         load a direction at runtime (only missing components are read;
+                                     missing files are downloaded first, if the source can)
     DELETE /api/tasks/{task}         unload it; components no other direction uses are freed
-    GET  /api/health                 device, dtype, loaded tasks and components
+    GET  /api/health                 device, dtype, loaded tasks and components, can_download
 
 Language codes are the model's own (e.g. "eng", not OPUS-MT's "en"). Errors come back as
 {"error": message}, as in OPUS-MT.
@@ -105,8 +107,8 @@ def create_app(engine: TranslationEngine) -> FastAPI:
 
     @app.get("/api/tasks")
     def tasks():
-        loaded = pool.loaded_tasks()
-        return {name: {**info, "loaded": name in loaded}
+        loaded, downloaded = pool.loaded_tasks(), pool.downloaded_tasks()
+        return {name: {**info, "downloaded": name in downloaded, "loaded": name in loaded}
                 for name, info in pool.available_tasks().items()}
 
     @app.post("/api/tasks", status_code=201)
@@ -118,8 +120,18 @@ def create_app(engine: TranslationEngine) -> FastAPI:
         info = pool.available_tasks().get(req.task)
         if info is None:
             raise HTTPException(404, f"Language pair {req.task} not supported")
-        pool.add_task(req.task)
-        return {req.task: {**info, "loaded": True}}
+        if req.task not in pool.downloaded_tasks():
+            if not pool.source.can_download:
+                raise HTTPException(409, f"The files of {req.task} are not downloaded, and this model "
+                                         "folder does not record where to download them from. "
+                                         "Download them with mammoth_download --repo-id <repo> "
+                                         f"--local-dir <this folder> --task {req.task}; later "
+                                         "directions can then be downloaded from here")
+            pool.add_task(req.task)
+            pool.source.record_download(req.task)
+        else:
+            pool.add_task(req.task)
+        return {req.task: {**info, "downloaded": True, "loaded": True}}
 
     @app.delete("/api/tasks/{task}", status_code=204)
     def unload_task(task: str):
@@ -132,6 +144,7 @@ def create_app(engine: TranslationEngine) -> FastAPI:
     @app.get("/api/health")
     def health():
         return {"status": "ok", "device": str(pool.device), "dtype": str(pool.dtype).removeprefix("torch."),
-                "loaded_tasks": sorted(pool.loaded_tasks()), "loaded_components": pool.loaded_components()}
+                "loaded_tasks": sorted(pool.loaded_tasks()), "loaded_components": pool.loaded_components(),
+                "can_download": pool.source.can_download}
 
     return app

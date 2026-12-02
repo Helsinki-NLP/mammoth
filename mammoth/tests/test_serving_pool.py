@@ -206,3 +206,72 @@ def test_recorded_norm_scope_is_used(bundle_dir, tmp_path):
     with pytest.raises(ValueError, match="disagree"):
         open_source(str(bundle))
 
+
+
+def _copy_matching(src_dir, dst_dir, patterns):
+    """Copy the files of src_dir matching any of the patterns, as a partial download does."""
+    import fnmatch
+    for path in src_dir.rglob("*"):
+        rel = path.relative_to(src_dir).as_posix()
+        if path.is_file() and any(fnmatch.fnmatch(rel, p) for p in patterns):
+            (dst_dir / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(path, dst_dir / rel)
+
+
+@pytest.fixture
+def partial_dir(modular_dir, tmp_path):
+    """A modular folder holding only the files of eng-spa, as mammoth_download --task eng-spa leaves it."""
+    from mammoth.hf_integration.to_hf.mammoth_hub import modular_file_patterns
+    manifest = json.loads((modular_dir / "config.json").read_text())
+    out = tmp_path / "partial"
+    out.mkdir()
+    _copy_matching(modular_dir, out, modular_file_patterns(manifest, task="eng-spa"))
+    return out
+
+
+def test_partial_download_without_record(partial_dir):
+    """Only directions whose files are on disk count as downloaded; others cannot be fetched."""
+    source = open_source(str(partial_dir))
+    assert not source.can_download and source.downloaded_directions == ()
+    pool = ComponentPool(source)
+    assert pool.downloaded_tasks() == {"eng-spa"}
+    assert len(pool.available_tasks()) == 4  # every direction is still listed
+    with pytest.raises(FileNotFoundError, match="mammoth_download"):
+        pool.add_task("deu-fra")
+    assert pool.loaded_tasks() == {}  # a failed load leaves the pool as it was
+    pool.add_task("eng-spa")
+
+
+def test_partial_download_fetches_missing_files(partial_dir, modular_dir, monkeypatch):
+    """With a download record, loading a direction downloads its missing files into the folder."""
+    from mammoth.hf_integration.to_hf.model_downloader import add_to_record, read_record
+    add_to_record(str(partial_dir), "org/model", "abc123", "eng-spa")
+    calls = []
+
+    def fake_snapshot_download(repo_id, revision, local_dir, allow_patterns):
+        calls.append((repo_id, revision, local_dir))
+        _copy_matching(modular_dir, partial_dir, allow_patterns)
+    monkeypatch.setattr("mammoth.serving.sources.snapshot_download", fake_snapshot_download)
+
+    source = open_source(str(partial_dir))
+    assert source.can_download and source.downloaded_directions == ("eng-spa",)
+    pool = ComponentPool(source)
+    pool.add_task("deu-fra")
+    assert calls and all(c == ("org/model", "abc123", str(partial_dir)) for c in calls)
+    assert pool.downloaded_tasks() == {"eng-spa", "deu-fra", "eng-fra", "deu-spa"}
+    source.record_download("deu-fra")
+    assert read_record(str(partial_dir))["directions"] == ["eng-spa", "deu-fra"]
+
+
+def test_partial_bundle(bundle_dir, tmp_path):
+    """A bundle with some task files missing: components come from the task files present."""
+    bundle = tmp_path / "bundle"
+    shutil.copytree(bundle_dir, bundle)
+    for task in ("eng-spa", "eng-fra"):  # leaves deu-spa
+        (bundle / f"{task}.safetensors").unlink()
+        shutil.rmtree(bundle / f"{task}_src_tokenizer")
+        shutil.rmtree(bundle / f"{task}_tgt_tokenizer")
+    pool = ComponentPool(open_source(str(bundle)))
+    assert pool.downloaded_tasks() == {"deu-spa"}
+    # dec__1__all was first seen in eng-spa's file; it is read from deu-spa's instead.
+    pool.add_task("deu-spa")

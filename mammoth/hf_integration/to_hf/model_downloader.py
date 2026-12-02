@@ -20,6 +20,11 @@ Four use-cases:
     python model_downloader.py --repo-id org/my-modular --local-dir ./model --src deu --tgt fra \
         --encoder deu all --decoder fra all
 
+Each download also writes mammoth_download.json into the folder: the repo id, the repo
+revision (commit) the files came from, and the directions asked for. Later downloads into
+the folder use the same revision, so all files fit together, and mammoth_serve uses the
+record to serve the downloaded directions and to download more on request.
+
 After downloading, run inference from local (inference.py is shipped in the artifact):
 
     python ./my_model/inference.py  --model-dir ./my_model
@@ -30,14 +35,47 @@ After downloading, run inference from local (inference.py is shipped in the arti
 
 import argparse
 import json
+import os
 
-from huggingface_hub import hf_hub_download, snapshot_download
+from huggingface_hub import HfApi, hf_hub_download, snapshot_download
+
+DOWNLOAD_RECORD = "mammoth_download.json"
 
 
-def _model_type(repo_id: str) -> str | None:
+def read_record(local_dir: str) -> dict | None:
+    """The folder's download record ({repo_id, revision, directions}), or None."""
+    path = os.path.join(local_dir, DOWNLOAD_RECORD)
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        return json.load(f)
+
+
+def add_to_record(local_dir: str, repo_id: str, revision: str, direction: str | None = None) -> None:
+    """Create or extend the folder's download record."""
+    record = read_record(local_dir) or {"repo_id": repo_id, "revision": revision, "directions": []}
+    if direction and direction not in record["directions"]:
+        record["directions"].append(direction)
+    os.makedirs(local_dir, exist_ok=True)
+    with open(os.path.join(local_dir, DOWNLOAD_RECORD), "w") as f:
+        json.dump(record, f, indent=2)
+
+
+def _revision(repo_id: str, local_dir: str) -> str:
+    """The commit to download: the folder's recorded one, else the repo's current one."""
+    record = read_record(local_dir)
+    if record is None:
+        return HfApi().model_info(repo_id).sha
+    if record["repo_id"] != repo_id:
+        raise ValueError(f"{local_dir} holds files of {record['repo_id']}, not {repo_id}; "
+                         "use another --local-dir")
+    return record["revision"]
+
+
+def _model_type(repo_id: str, revision: str | None = None) -> str | None:
     """Fetch config.json from the Hub and return its model_type."""
     try:
-        cfg_path = hf_hub_download(repo_id, "config.json")
+        cfg_path = hf_hub_download(repo_id, "config.json", revision=revision)
         with open(cfg_path) as f:
             return json.load(f).get("model_type")
     except Exception:
@@ -67,7 +105,8 @@ def _modular_file_patterns(repo_id: str):
 def download(repo_id: str, local_dir: str, task: str | None = None, src: str | None = None,
              tgt: str | None = None, encoder: list[str] | None = None,
              decoder: list[str] | None = None) -> None:
-    model_type = _model_type(repo_id)
+    revision = _revision(repo_id, local_dir)
+    model_type = _model_type(repo_id, revision)
     bundle = model_type in ("mammoth_hub", "mammoth_modular")
     combination = src or tgt or encoder or decoder
     if combination and model_type != "mammoth_modular":
@@ -77,14 +116,15 @@ def download(repo_id: str, local_dir: str, task: str | None = None, src: str | N
 
     if model_type == "mammoth_modular" and (task or combination):
         # Download only the components this direction is assembled from
-        with open(hf_hub_download(repo_id, "config.json")) as f:
+        with open(hf_hub_download(repo_id, "config.json", revision=revision)) as f:
             manifest = json.load(f)
         selection = dict(task=task, src=src, tgt=tgt, encoder=encoder, decoder=decoder)
         allow_patterns = _modular_file_patterns(repo_id)(manifest, **selection)
         what = f"task '{task}'" if task else f"{src} → {tgt}"
         print(f"Modular repo — downloading the components of {what} "
               f"from '{repo_id}' → '{local_dir}'")
-        snapshot_download(repo_id=repo_id, local_dir=local_dir, allow_patterns=allow_patterns)
+        snapshot_download(repo_id=repo_id, revision=revision, local_dir=local_dir,
+                          allow_patterns=allow_patterns)
     elif bundle and task:
         # Download only what's needed for this one task
         allow_patterns = [
@@ -96,13 +136,15 @@ def download(repo_id: str, local_dir: str, task: str | None = None, src: str | N
             f"{task}_tgt_tokenizer/**",
         ]
         print(f"Bundle detected — downloading task '{task}' only from '{repo_id}' → '{local_dir}'")
-        snapshot_download(repo_id=repo_id, local_dir=local_dir, allow_patterns=allow_patterns)
+        snapshot_download(repo_id=repo_id, revision=revision, local_dir=local_dir,
+                          allow_patterns=allow_patterns)
     else:
         if bundle:
             print(f"Bundle detected — downloading all tasks from '{repo_id}' → '{local_dir}'")
         else:
             print(f"Single-task model — downloading '{repo_id}' → '{local_dir}'")
-        snapshot_download(repo_id=repo_id, local_dir=local_dir)
+        snapshot_download(repo_id=repo_id, revision=revision, local_dir=local_dir)
+    add_to_record(local_dir, repo_id, revision, task or (f"{src}-{tgt}" if combination else None))
 
     print(f"\nDone. Run inference with:")
     if combination:

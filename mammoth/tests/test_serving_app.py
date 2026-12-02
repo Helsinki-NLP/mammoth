@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from mammoth.serving import ComponentPool, GenerationSettings, TranslationEngine, open_source  # noqa: E402
 from mammoth.serving.app import create_app  # noqa: E402
-from mammoth.tests.test_hf_modular import checkpoint  # noqa: E402,F401  (fixture)
+from mammoth.tests.test_hf_modular import checkpoint, modular_dir  # noqa: E402,F401  (fixtures)
 
 
 @pytest.fixture
@@ -74,7 +74,7 @@ def test_tasks_load_unload(client, engine):
     tasks = client.get("/api/tasks").json()
     assert set(tasks) == {"eng-spa", "eng-fra", "deu-spa", "deu-fra"}
     assert tasks["deu-fra"] == dict(src="deu", tgt="fra", encoder=["deu", "all"],
-                                    decoder=["fra", "all"], trained=False, loaded=True)
+                                    decoder=["fra", "all"], trained=False, downloaded=True, loaded=True)
     assert tasks["eng-fra"]["loaded"] is False and tasks["eng-fra"]["trained"] is True
 
     r = client.post("/api/tasks", json={"task": "eng-fra"})
@@ -97,6 +97,22 @@ def test_health(client):
     assert health["status"] == "ok" and health["device"] == "cpu" and health["dtype"] == "float32"
     assert health["loaded_tasks"] == ["deu-fra", "eng-spa"]
     assert health["loaded_components"]["enc__1__all"] == ["deu-fra", "eng-spa"]
+    assert health["can_download"] is False  # a training checkpoint has all its files
+
+
+def test_load_not_downloaded(modular_dir, tmp_path):
+    """A direction whose files are missing, in a folder that cannot download them: 409."""
+    import json
+    from mammoth.hf_integration.to_hf.mammoth_hub import modular_file_patterns
+    from mammoth.tests.test_serving_pool import _copy_matching
+    manifest = json.loads((modular_dir / "config.json").read_text())
+    _copy_matching(modular_dir, tmp_path, modular_file_patterns(manifest, task="eng-spa"))
+    client = TestClient(create_app(TranslationEngine(ComponentPool(open_source(str(tmp_path))))))
+    tasks = client.get("/api/tasks").json()
+    assert {t for t, info in tasks.items() if info["downloaded"]} == {"eng-spa"}
+    r = client.post("/api/tasks", json={"task": "deu-fra"})
+    assert r.status_code == 409 and "mammoth_download" in r.json()["error"]
+    assert client.post("/api/tasks", json={"task": "eng-spa"}).status_code == 201
 
 
 def test_reads_do_not_wait_for_a_load(engine):

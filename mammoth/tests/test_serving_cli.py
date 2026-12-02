@@ -79,3 +79,11 @@ def test_file_mode_needs_one_task(checkpoint, capsys, tmp_path):
             serve.main(["--model", str(ckpt), "--tasks", tasks, "--src", str(src)])
         assert "exactly one direction" in capsys.readouterr().err
 
+
+
+def test_startup_tasks_downloaded():
+    """The default: trained directions and requested ones, if their files are on disk."""
+    downloaded = {"eng-spa", "deu-fra"}
+    assert serve.startup_tasks("downloaded", AVAILABLE, downloaded) == ["eng-spa"]
+    assert serve.startup_tasks("downloaded", AVAILABLE, downloaded, ("deu-fra", "deu-spa")) == ["deu-fra", "eng-spa"]
+    assert serve.startup_tasks("downloaded", AVAILABLE) == []

@@ -3,7 +3,8 @@ Generate the README.md model card for a converted Mammoth HF artifact.
 
 The card is the first thing users see on the Hub, so it is a self-contained guide:
 what the repo contains, which translation directions can be loaded, and the exact
-commands to run them with the shipped inference.py. It is built from the artifact's
+commands to run them: first with the pip-installable Mammoth package, then without it
+via the shipped inference.py (transformers only). It is built from the artifact's
 own config.json, so it always matches what the loader accepts.
 
 The Hub repo id is not known at conversion time: the card uses REPO_ID_PLACEHOLDER,
@@ -51,10 +52,17 @@ def _front_matter(langs) -> str:
     return "\n".join(lines + ["---", ""])
 
 
-def _setup_section() -> str:
-    return f"""## Setup
+_WITHOUT_MAMMOTH = """## Without the Mammoth Package
 
-No Mammoth installation is needed. Create an environment and fetch the inference script from this repo:
+Only `transformers` and PyTorch are needed: the model code ships in this repo."""
+
+
+def _setup_section() -> str:
+    return f"""{_WITHOUT_MAMMOTH}
+
+### Setup
+
+Create an environment and fetch the inference script from this repo:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -67,7 +75,7 @@ hf download {REPO_ID_PLACEHOLDER} inference.py --local-dir .
 
 
 def _options_section() -> str:
-    return """### Options
+    return """#### Options
 
 | Option | Meaning |
 |---|---|
@@ -83,7 +91,7 @@ def _options_section() -> str:
 
 def _python_section(src: str, load_args: str, extra: str = "") -> str:
     sentence = EXAMPLE_SENTENCE if src == "eng" else f"<a sentence in {src}>"
-    return f"""## Using the Model from Python
+    return f"""### Using the Model from Python
 
 `inference.py` is also a module (it must be in the current directory or on `sys.path`):
 
@@ -107,7 +115,7 @@ def _offline_section(task_example: str | None) -> str:
         run = f"python ./{task_example}/inference.py --model-dir ./{task_example} --task {task_example} --input-file in.txt"
     else:
         run = "python ./model/inference.py --model-dir ./model --input-file in.txt"
-    return f"""## Offline Use
+    return f"""### Offline Use
 
 To keep a copy in a folder of your choice instead of the Hugging Face cache, use the shipped `model_downloader.py`:
 
@@ -212,8 +220,9 @@ def _standalone_card(config: dict, src: str, tgt: str) -> str:
         f"A transformer translation model ({layers}, dimension {config['model_dim']}) "
         f"that translates from `{src}` to `{tgt}`.",
         "",
+        _mammoth_section(f"{src}-{tgt}", "", modular=False),
         _setup_section(),
-        "## Translate",
+        "### Translate",
         "",
         "```bash",
         f"python inference.py --model-dir {REPO_ID_PLACEHOLDER} {_example_input(src)}",
@@ -223,7 +232,6 @@ def _standalone_card(config: dict, src: str, tgt: str) -> str:
         _options_section(),
         _python_section(src, ""),
         _offline_section(None),
-        _mammoth_section(f"{src}-{tgt}", "", modular=False),
         _notes_section(),
     ])
 
@@ -257,8 +265,15 @@ def _bundle_card(tasks: dict) -> str:
         f"directions (tasks), covering {len(srcs)} source and {len(tgts)} target languages. "
         "Each task is a complete model; you pick one with `--task <src>-<tgt>`.",
         "",
+        "## Available Tasks",
+        "",
+        "Task names are `<source>-<target>`, e.g. `--task " + example + "`.",
+        "",
+        _task_table(tasks, tgts),
+        "",
+        _mammoth_section(example, f"--task {example}", modular=False),
         _setup_section(),
-        "## Translate",
+        "### Translate",
         "",
         "```bash",
         f"python inference.py --model-dir {REPO_ID_PLACEHOLDER} --task {example} {_example_input(tasks[example][0])}",
@@ -268,15 +283,8 @@ def _bundle_card(tasks: dict) -> str:
         "Only the files of the chosen task are downloaded.",
         "",
         _options_section(),
-        "## Available Tasks",
-        "",
-        "Task names are `<source>-<target>`, e.g. `--task " + example + "`.",
-        "",
-        _task_table(tasks, tgts),
-        "",
         _python_section(tasks[example][0], f', task="{example}"'),
         _offline_section(example),
-        _mammoth_section(example, f"--task {example}", modular=False),
         _notes_section(),
     ])
 
@@ -375,22 +383,23 @@ def _modular_card(manifest: dict) -> str:
         "share it. When you choose a direction, only the components it uses are downloaded and "
         "assembled into a model.",
         "",
-        "## Setup",
-        "",
-        "No Mammoth installation is needed:",
-        "",
-        "```bash",
-        "python -m venv .venv && source .venv/bin/activate",
-        "pip install transformers torch huggingface_hub safetensors",
-        "```",
-        "",
         "## Choosing a Direction",
         "",
         f"Every command below picks a direction in one of {len(choices)} ways:",
         "",
         *bullets,
         "",
-        "## Translate",
+        _mammoth_section(f"{s}-{t}", f"--src {s} --tgt {t}", modular=True),
+        _WITHOUT_MAMMOTH,
+        "",
+        "### Setup",
+        "",
+        "```bash",
+        "python -m venv .venv && source .venv/bin/activate",
+        "pip install transformers torch huggingface_hub safetensors",
+        "```",
+        "",
+        "### Translate",
         "",
         "There are two ways to run the model:",
         "",
@@ -399,7 +408,7 @@ def _modular_card(manifest: dict) -> str:
         "- **Offline use** — download the model into a folder of your choice with "
         "`model_downloader.py`, then run it from there.",
         "",
-        "### Quick inference",
+        "#### Quick inference",
         "",
         "```bash",
         f"hf download {REPO_ID_PLACEHOLDER} inference.py --local-dir .",
@@ -407,7 +416,7 @@ def _modular_card(manifest: dict) -> str:
         *_modular_run_commands("python inference.py", REPO_ID_PLACEHOLDER, examples),
         "```",
         "",
-        "### Offline use",
+        "#### Offline use",
         "",
         "Download everything, or only the components of the directions you need. Downloads "
         "into the same folder add up, so you can collect directions one at a time:",
@@ -438,7 +447,6 @@ def _modular_card(manifest: dict) -> str:
         _python_section(ex_src, f', task="{example}"',
                         "`load_model` also takes `src=` / `tgt=` (and `encoder=` / `decoder=`), "
                         "like the command line. "),
-        _mammoth_section(f"{s}-{t}", f"--src {s} --tgt {t}", modular=True),
         _notes_section(),
     ]
 

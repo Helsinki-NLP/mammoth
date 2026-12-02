@@ -368,6 +368,9 @@ def test_model_card_commands_load(checkpoint, modular_dir, tmp_path, fmt):
 
     readme = (out / "README.md").read_text()
     assert readme.startswith("---\n") and "pipeline_tag: translation" in readme
+    # The pip-installable Mammoth package comes first, the plain transformers route second
+    assert (readme.index("## With the Mammoth Package") < readme.index("## Without the Mammoth Package")
+            < readme.index("pip install transformers"))
     commands = _card_commands(readme)
     assert commands and all(c[:2] == ["--model-dir", "<repo_id>"] for c in commands)
 

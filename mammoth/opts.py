@@ -780,7 +780,7 @@ def _add_train_general_opts(parser):
     # Optimization options
     group = parser.add_argument_group('Batching')
     group.add('--batch_size', '-batch_size', type=int, default=64, help='Maximum batch size for training')
-    group.add('--valid_batch_size', '-valid_batch_size', type=int, default=32, help='Maximum batch size for validation')
+    group.add('--valid_batch_size', '-valid_batch_size', type=int, default=32, help='Maximum batch size counted in SENTENCES for validation')
     group.add(
         '--batch_size_multiple',
         '-batch_size_multiple',

@@ -287,12 +287,12 @@ dec_layers:
 rotary_pos_emb: true
 dropout: 0.1
 label_smoothing: 0.1
-batch_size: 4096
+batch_size: 20000
 batch_type: tokens
 normalization: tokens
-valid_batch_size: 4096
-src_seq_length_max: 200
-tgt_seq_length_max: 200
+valid_batch_size: 16
+src_seq_length_max: 480
+tgt_seq_length_max: 480
 mask_ratio: 0.2
 mask_length: span-poisson
 poisson_lambda: 3.0
@@ -494,13 +494,36 @@ Translate with the task you want, using the same config:
 ```bash
 mammoth_translate \
     --config europarl_2langs.yaml \
-    --model models/ \
+    --gpu_rank 0 \
+    --model models/europarl/21langs/europarl \
     --task_id train_bg-en \
     --src europarl_data/split/bg-en/val.bg \
     --output val.bg-en.trans \
     --beam_size 5
 ```
 
-`--task_id` selects the task's encoder, decoder and tokenizers; it is the key under `tasks`. `--max_length` (default 256) caps the number of tokens generated per sentence; it is a translation option, not a training one (see the [translation options](../options/translate.rst)). See the [Quickstart](../quickstart.md) (Step 5) for scoring the output.
+`--task_id` selects the task's encoder, decoder and tokenizers; it is the key under `tasks`. `--max_length` (default 256) caps the number of tokens generated per sentence; it is a translation option, not a training one (see the [translation options](../options/translate.rst)).
+
+### Score the output
+
+`sacrebleu` is installed with MAMMOTH's requirements. Score the translation against the English side of the validation set:
+
+```bash
+sacrebleu europarl_data/split/bg-en/val.en -i val.bg-en.trans -m bleu chrf
+```
+
+Or from Python:
+
+```python
+import sacrebleu
+
+with open("val.bg-en.trans", encoding="utf-8") as f:
+    hyps = [line.rstrip("\n") for line in f]
+with open("europarl_data/split/bg-en/val.en", encoding="utf-8") as f:
+    refs = [line.rstrip("\n") for line in f]
+
+print(sacrebleu.corpus_bleu(hyps, [refs]))
+print(sacrebleu.corpus_chrf(hyps, [refs]))
+```
 
 Hooray! Take a moment to celebrate the progress you've made. Wait for hours (or days, for the full set) and the model training should be completed soon.

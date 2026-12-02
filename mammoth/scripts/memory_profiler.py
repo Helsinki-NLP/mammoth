@@ -16,6 +16,7 @@ The MI250X (LUMI) has 64 GB HBM2e per GCD.
 """
 
 import argparse
+import os
 import sys
 
 try:
@@ -160,6 +161,33 @@ def compute_activation_per_token(
     }
 
 
+def validation_logits_bytes_per_token(vocab_size: int, dtype_bytes: int) -> int:
+    """
+    Peak bytes per target token during one validation forward pass (trainer.validate).
+
+    Validation runs under no_grad, so layer activations are transient and small; the
+    peak is set by the (B × T × V) logits tensor and its copies:
+      - to_logits output, in the model dtype                     dtype_bytes × V
+      - rearrange('t b i -> (t b) i') on a permuted view copies   dtype_bytes × V
+      - CrossEntropyLoss under autocast runs in fp32: an fp32
+        copy of the input (only when the model is not fp32)       4 × V
+      - log_softmax output, fp32                                   4 × V
+    """
+    cast_copy = 4 if dtype_bytes < 4 else 0
+    return vocab_size * (2 * dtype_bytes + cast_copy + 4)
+
+
+def _count_lines(path: str, config_dir: str) -> int | None:
+    """Count lines of a data file, trying the path as given, then relative to the config."""
+    for candidate in (path, os.path.join(config_dir, path)):
+        try:
+            with open(candidate, 'rb') as f:
+                return sum(1 for _ in f)
+        except OSError:
+            continue
+    return None
+
+
 # ---------------------------------------------------------------------------
 # Config parsing
 # ---------------------------------------------------------------------------
@@ -266,6 +294,15 @@ def parse_mammoth_config(config_path: str) -> dict:
     tasks = cfg.get('tasks', {})
     gpu_map = _analyze_gpu_distribution(tasks)
 
+    # Validation: InferenceBatcher batches by *sentences* whatever batch_type is, so a
+    # validation batch holds min(valid_batch_size, lines in the valid file) sentences.
+    config_dir = os.path.dirname(os.path.abspath(config_path))
+    valid_tasks = {name: t for name, t in tasks.items() if t.get('path_valid_src')}
+    valid_line_counts = {}
+    for name, t in valid_tasks.items():
+        path = t.get('path_valid_tgt') or t['path_valid_src']
+        valid_line_counts[name] = _count_lines(path, config_dir)
+
     return {
         'model_dim': model_dim,
         'enc_model_dim': enc_model_dim,
@@ -291,6 +328,9 @@ def parse_mammoth_config(config_path: str) -> dict:
         'world_size': cfg.get('world_size', 1),
         'n_nodes': cfg.get('n_nodes', 1),
         'gpu_map': gpu_map,
+        'valid_batch_size': cfg.get('valid_batch_size', 32),  # same default as opts.py
+        'has_validation': bool(valid_tasks),
+        'valid_line_counts': valid_line_counts,
     }
 
 
@@ -590,10 +630,66 @@ def report_theoretical_memory(
     print(f"  GPU utilization       : {utilization:.1f}%  "
           f"({'comfortable' if utilization < 70 else 'tight' if utilization < 85 else 'very tight'})")
 
+    if cfg['has_validation']:
+        _report_validation(
+            cfg, vocab_size, dtype_bytes, weight_opt_bytes, usable_bytes, allocator_overhead, hdr,
+        )
+
     print()
     print("  Tip: set PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to reduce")
     print("  allocator fragmentation and potentially fit slightly larger batches.")
     print()
+
+
+def _report_validation(cfg, vocab_size, dtype_bytes, weight_opt_bytes, usable_bytes, allocator_overhead, hdr):
+    """
+    Validation check. trainer.validate builds its batches with InferenceBatcher, which
+    counts SENTENCES regardless of batch_type, so valid_batch_size is a sentence count
+    even when training uses batch_type=tokens. Each validation batch materializes
+    (sents × padded tgt length × V) logits, which a large vocabulary makes huge.
+    """
+    valid_batch_size = cfg['valid_batch_size']
+    tgt_len = cfg['tgt_seq_length_max']  # filtertoolong also applies to validation data
+    line_counts = cfg['valid_line_counts']
+    known = [n for n in line_counts.values() if n is not None]
+    unknown = len(line_counts) - len(known)
+    # Tasks are validated one at a time: the worst batch is the largest one any task forms
+    largest_file = max(known) if known else None
+    if unknown or largest_file is None:
+        valid_sents = valid_batch_size
+    else:
+        valid_sents = min(valid_batch_size, largest_file)
+
+    bytes_per_tok = validation_logits_bytes_per_token(vocab_size, dtype_bytes)
+    bytes_per_sent = bytes_per_tok * tgt_len
+    valid_act = bytes_per_sent * valid_sents
+    valid_peak = (weight_opt_bytes + valid_act) * allocator_overhead
+    fits = valid_peak <= usable_bytes
+    max_valid_sents = max(0, int((usable_bytes / allocator_overhead - weight_opt_bytes) / bytes_per_sent))
+
+    hdr("Validation  (valid_batch_size)")
+    print(f"  valid_batch_size={valid_batch_size}  →  counted in SENTENCES "
+          f"(validation ignores batch_type={cfg['batch_type']})")
+    if known:
+        print(f"  valid files      : {len(known)} task(s), largest has {largest_file:,} lines")
+    if unknown:
+        print(f"  valid files      : {unknown} task(s) not readable from here; assuming full batches")
+    print(f"  → sents per batch : {valid_sents:,}  (worst case, padded to tgt_seq_length_max={tgt_len})")
+    print(f"  Logits peak/token : {bytes_per_tok / 1024:,.0f} KB  (logits + reshape copy + fp32 "
+          f"log_softmax, V={vocab_size})")
+    print(f"  Logits peak/batch : {valid_act / BYTES_PER_GB:,.2f} GB")
+    print(f"  Peak incl. overhead : {valid_peak / BYTES_PER_GB:,.2f} GB  →  "
+          f"{'likely OK' if fits else 'may OOM'}")
+    print(f"  Suggested valid_batch_size : ≤ {max_valid_sents} sentences  [worst-case length]")
+
+    if not fits:
+        print()
+        print("  *** WARNING: validation will likely OOM even though training fits. ***")
+        print(f"  Lower valid_batch_size to ~{max_valid_sents} (sentences).")
+    if cfg['batch_type'] == 'tokens' and valid_batch_size > 1000:
+        print()
+        print(f"  Note: valid_batch_size={valid_batch_size} looks like a token count, but validation")
+        print("  batches by sentences. It is NOT tied to batch_type: tokens.")
 
 
 # ---------------------------------------------------------------------------

@@ -4,7 +4,7 @@
 #SBATCH -J test
 #SBATCH -o ./log/train/%j.out
 #SBATCH -e ./log/train/%j.err
-#SBATCH --partition=dev-g
+#SBATCH --partition=dev-g               # Partition dev-g only for testing. Use small-g or standard-g for real training。
 #SBATCH --nodes=2
 #SBATCH --ntasks=2
 #SBATCH --cpus-per-task=28

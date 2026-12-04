@@ -156,7 +156,7 @@ tasks:
     # ... data paths, weight, node_gpu
 ```
 
-With `train_from`, the model is rebuilt from the options saved in the checkpoint, so the other model options in the config (dimensions, heads, sliding window, RoPE, dropout) are ignored: choose the encoder size when you convert. `enc_layers` and `dec_layers` are the exception: the task setup needs them before the checkpoint is loaded. The tokenizer saved in the checkpoint is used; `src_vocab` and `tgt_vocab` still need an entry for each language. A complete example is `mammoth/hf_integration/from_hf/gemma3/train.yaml`. To keep the pretrained decoder fixed while the new encoder and cross-attention learn, see [Freezing Components](freezing_components.md).
+With `train_from`, the model is rebuilt from the options saved in the checkpoint, so the other model options in the config (dimensions, heads, sliding window, RoPE, dropout) are ignored: choose the encoder size when you convert. `enc_layers` and `dec_layers` are the exception: the task setup needs them before the checkpoint is loaded. The tokenizer saved in the checkpoint is used; `src_vocab` and `tgt_vocab` still need an entry for each language. Complete examples are `mammoth/hf_integration/from_hf/gemma3/train.yaml` and `mammoth/hf_integration/from_hf/qwen3_5/train.yaml`. To keep the pretrained decoder fixed while the new encoder and cross-attention learn, see [Freezing Components](freezing_components.md).
 
 ## How the conversion works
 

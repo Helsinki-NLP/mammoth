@@ -17,6 +17,10 @@
 
 ### Fixes
 
+- Training and validation data: line endings are no longer passed to the tokenizer. Byte-level
+  Hugging Face tokenizers (Qwen3.5, Gemma3) turned the newline into a real token, so every target
+  ended in a newline before `</s>`: the model learned to emit it, and losses and accuracies were
+  computed over one extra (easy) token per line.
 - Gemma3 conversion: Mammoth now starts and ends sentences with Gemma3's own markers (`<bos>`,
   `<eos>`). Before, it used the ordinary text tokens named `<s>` / `</s>`, which made a converted
   model start fine-tuning from a much worse loss (12.1 instead of 4.9 on a test sentence).

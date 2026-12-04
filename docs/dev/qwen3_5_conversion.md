@@ -1,6 +1,6 @@
 # Qwen3.5-0.8B-Base → Mammoth conversion: gap analysis and plan
 
-**Status (2026-12-04): steps 1–6 done (tokenizer, partial RoPE + output gate, GatedDeltaNet module, hybrid stacks, cached decoding, converter); next: step 7 (smoke fine-tune).** Branch `qwen3.5-import`, based on `hf-to-mammoth-api` (PR #160).
+**Status (2026-12-04): steps 1–7 done (tokenizer, partial RoPE + output gate, GatedDeltaNet module, hybrid stacks, cached decoding, converter, smoke fine-tune). Open: a real run on LUMI, and the `fla` path there.** Branch `qwen3.5-import`, based on `hf-to-mammoth-api` (PR #160).
 Sources: `config.json` and `tokenizer.json` of `Qwen/Qwen3.5-0.8B-Base`, and
 `transformers/models/qwen3_5/modeling_qwen3_5.py` (transformers 5.25.1).
 
@@ -152,6 +152,20 @@ Done so far:
   - Greedy decoding with `mammoth_translate` on the reloaded checkpoint ends at once, as HF does after
     `<|endoftext|>` with no prompt. Scoring with `--tgt` crashes for every model (pre-existing:
     `Translator._score_target` passes the time-major `[T, B, 1]` target to the batch-first decoder).
+
+- Step 7 (CPU, M1 16 GB laptop): `mammoth_train` with `train_from` on a bf16 encoder-decoder conversion
+  (2-layer, 256-dim encoder), embeddings and output projection frozen (`train_components:
+  ['decoder_0_qwen3_5_dec', 'encoder_0_fake_enc']`, 626M trainable; full fine-tuning needs ~16 GB with
+  AdamW, as Mammoth unties the embeddings, ~1.2B parameters). Peak RSS 7.1 GB, ~3.5 min/step for 8 short
+  sentences. Forward/backward, AdamW step, validation with generation (cached DeltaNet decoding),
+  BLEU/chrF and checkpoint saving all ran.
+  - Step-1 loss on one sentence repeated 8 times: 5.75/token over 80 tokens; transformers gives 5.78
+    (bf16) / 5.79 (fp32) for the same `<|endoftext|>` + sentence + `<|endoftext|>`.
+  - Found on the way: `read_examples_from_files` passed the line's `\n` to the tokenizer; byte-level
+    tokenizers made it a token (`Ċ`), one extra target per line (first run: 88 tokens instead of 80).
+    Fixed in `inputters/dataset.py`, `tests/test_read_examples_line_endings.py`. Affects Gemma3 too.
+  - `from_hf/qwen3_5/train.yaml`: the Gemma3 config adapted (24 decoder layers, Qwen paths, note on
+    flash-linear-attention).
 
 - Not supported for hybrid models (deferred): LiteRT export (`litert/wrapper.py` reads `block.self_attn`),
   HF export (`to_hf/native_transformer.py`), `utils/flops.py` estimates.

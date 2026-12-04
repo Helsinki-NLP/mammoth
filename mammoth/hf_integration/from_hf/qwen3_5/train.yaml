@@ -1,0 +1,117 @@
+# Fine-tune a converted Qwen3.5-0.8B-Base as a Mammoth encoder-decoder model (deu -> deu text prediction).
+#
+# Step 1: convert. The model architecture comes from the converted checkpoint, not from this file:
+# with train_from, mammoth_train rebuilds the model from the checkpoint frame and ignores model
+# options here (layers, dims, heads, linear attention, RoPE, dropout). The encoder size (12 layers,
+# 768 dim) and the task's languages and groups are therefore chosen at conversion time:
+#
+#   mammoth_import_hf --model Qwen/Qwen3.5-0.8B-Base \
+#       --output /scratch/project_462000964/members/wangchao/training/22apr26/qwen3_5/converted/model \
+#       --src-lang deu --tgt-lang deu --encoder-group deu --decoder-group deu \
+#       --enc-layers 12 --enc-model-dim 768
+#
+# Step 2: mammoth_train -config train.yaml
+#
+# GPU speed: 18 of the 24 decoder layers use linear attention (Gated DeltaNet). It is fast only with
+# the flash-linear-attention package (pip install flash-linear-attention); without it Mammoth uses a
+# much slower pure PyTorch version and logs a RuntimeWarning. Check the log for that warning.
+#
+# See docs/source/importing_from_huggingface.md.
+
+train_from: /scratch/project_462000964/members/wangchao/training/22apr26/qwen3_5/converted/model_step_0_frame.pt
+# The converter saves an optimizer state; start a fresh optimizer and LR schedule at step 1.
+reset_optim: all
+
+# ============================================================================
+# Task. src/tgt languages and sharing groups must match the conversion flags above.
+# ============================================================================
+tasks:
+  predict_deu-deu:
+    src_tgt: "deu-deu"
+    weight: 1
+    introduce_at_training_step: 0
+    node_gpu: "0:0"
+    enc_sharing_group: ["deu"]
+    dec_sharing_group: ["deu"]
+    transforms: [filtertoolong]
+    path_src: /scratch/project_462000964/MARMoT/data/multisynt/textpredict/train/len1024/nemotron-cc-english-run1-train-00-48.deu1.gz
+    path_tgt: /scratch/project_462000964/MARMoT/data/multisynt/textpredict/train/len1024/nemotron-cc-english-run1-train-00-48.deu2.gz
+    path_valid_src: /scratch/project_462000964/MARMoT/data/multisynt/textpredict/dev/len1024/nemotron-cc-english-run1-train-49-tail2000.deu1.gz
+    path_valid_tgt: /scratch/project_462000964/MARMoT/data/multisynt/textpredict/dev/len1024/nemotron-cc-english-run1-train-49-tail2000.deu2.gz
+
+# Still required: the task setup reads them (one entry per layer stack) before the checkpoint is
+# loaded. Keep them equal to the converted model: --enc-layers, and Qwen3.5-0.8B's 24 layers.
+enc_layers: [12]
+dec_layers: [24]
+
+# ============================================================================
+# Vocabulary. With train_from, the tokenizer saved in the checkpoint (Qwen3.5's) is used; these
+# entries are still required for every language of a task. Point them at the converter's copy.
+# Do not point them at another tokenizer: the converted embeddings have Qwen3.5's 248320 rows.
+# ============================================================================
+src_vocab:
+  deu: /scratch/project_462000964/members/wangchao/training/22apr26/qwen3_5/converted/converted_vocab.json
+tgt_vocab:
+  deu: /scratch/project_462000964/members/wangchao/training/22apr26/qwen3_5/converted/converted_vocab.json
+
+# ============================================================================
+# Length filtering (filtertoolong transform), in tokens
+# ============================================================================
+src_seq_length_min: 1
+tgt_seq_length_min: 1
+src_seq_length_max: 512
+tgt_seq_length_max: 512
+
+
+# ============================================================================
+# Batching and validation
+# ============================================================================
+train_steps: 60000
+batch_type: tokens
+batch_size: 16384                    # tokens per GPU per minibatch
+accum_count: [4]                     # gradient accumulation: 4 minibatches per update
+lookahead_minibatches: 4
+queue_size: 80
+normalization: tokens                # normalize the loss by the number of tokens
+valid_batch_size: 16
+valid_steps: 12000
+valid_metrics: [bleu, chrf]
+valid_max_length: 256
+
+# ============================================================================
+# Checkpoints
+# ============================================================================
+save_model: /scratch/project_462000964/members/wangchao/training/22apr26/qwen3_5/model/
+save_strategy: best_and_last
+metric_for_best_model: mean_chrf
+keep_checkpoint: 3
+
+# ============================================================================
+# Optimizer: AdamW, linear warmup then linear decay to 0.1% of the peak at train_steps
+# ============================================================================
+optim: adamw
+learning_rate: 1e-5
+adam_beta1: 0.9
+adam_beta2: 0.999
+weight_decay: 0.01
+max_grad_norm: 1.0
+decay_method: linear_warmup
+warmup_steps: 6000
+
+# ============================================================================
+# Distributed training (single GPU)
+# ============================================================================
+world_size: 1
+gpu_ranks: [0]
+node_rank: 0
+task_distribution_strategy: weighted_sampling
+
+# ============================================================================
+# Logging
+# ============================================================================
+log_model_structure: false
+report_every: 100
+report_training_accuracy: true
+tensorboard: true
+tensorboard_log_dir: ./tensorboard_logs
+seed: 42

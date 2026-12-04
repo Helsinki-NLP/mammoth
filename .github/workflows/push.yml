@@ -19,8 +19,8 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        # [server] + httpx: the mammoth_serve and HTTP API tests (skipped or failing without them).
-        pip install -e '.[server]' httpx
+        # httpx: the HTTP API tests (skipped without it).
+        pip install -e . httpx
         # Optional/legacy runtime deps the tests exercise (sentencepiece is pinned in requirements.txt).
         pip install -r requirements.txt
         pip install pytest flake8 subword-nmt
@@ -49,7 +49,7 @@ jobs:
         python -m pip install --upgrade pip
         # autodoc and the option pages import mammoth; the CPU build of torch is enough.
         pip install torch --index-url https://download.pytorch.org/whl/cpu
-        pip install -e '.[server]'
+        pip install -e .
         pip install -r docs/requirements.txt
     - name: Build docs (warnings are errors)
       run: |

@@ -32,3 +32,7 @@ tensorboard>=2.20.0
 
 # Evaluation
 sacrebleu>=2.5.1
+
+# Local translation server (mammoth_serve)
+fastapi>=0.115
+uvicorn>=0.30

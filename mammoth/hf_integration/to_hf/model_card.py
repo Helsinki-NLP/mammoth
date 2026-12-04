@@ -153,7 +153,7 @@ def _mammoth_section(task: str, download_args: str, modular: bool) -> str:
 The [MAMMOTH](https://github.com/Helsinki-NLP/mammoth) package adds two commands. `mammoth_download` downloads the model into a folder, {what}. `mammoth_serve` runs a local translation server (a web page and an [OPUS-MT](https://github.com/Helsinki-NLP/Opus-MT) compatible HTTP API), or translates a file and exits.
 
 ```bash
-pip install 'mammoth-nlp[server]'
+pip install mammoth-nlp
 
 # Download into ./model
 {download}

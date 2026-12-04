@@ -36,14 +36,18 @@ setup(
         "tqdm>=4.67.1",
         "tensorboard>=2.20.0",
         "sacrebleu>=2.5.1",
+        # Local translation server (mammoth/serving): mammoth_serve.
+        "fastapi>=0.115",
+        "uvicorn>=0.30",
     ],
     extras_require={
         # Deprecated: use HF tokenizers. 0.2.2 changes tokenization and breaks test_sentencepiece.
         "sentencepiece": ["sentencepiece==0.2.1"],
         # CPU affinity binding on LUMI (train_single.py skips it if missing).
         "affinity": ["psutil"],
-        # Local translation server (mammoth/serving): mammoth_serve.
-        "server": ["fastapi>=0.115", "uvicorn>=0.30"],
+        # Empty since 0.3.1: the server is part of the base install. Kept so that
+        # `pip install 'mammoth-nlp[server]'` (0.3.0 docs, model cards on the Hub) still works.
+        "server": [],
     },
     entry_points={
         "console_scripts": [

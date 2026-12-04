@@ -1,4 +1,4 @@
-"""HTTP API of the Mammoth server (FastAPI; install with `pip install mammoth-nlp[server]`).
+"""HTTP API of the Mammoth server (FastAPI).
 
 OPUS-MT compatible (github.com/Helsinki-NLP/Opus-MT), so its clients work unchanged:
 
@@ -29,12 +29,9 @@ block translation of loaded directions, and the engine runs one generation at a 
 import os
 from typing import Optional, Union
 
-try:
-    from fastapi import FastAPI, HTTPException, Request, Response
-    from fastapi.responses import FileResponse, JSONResponse
-    from pydantic import BaseModel, ConfigDict, Field
-except ImportError as e:  # pragma: no cover
-    raise ImportError("The Mammoth server needs FastAPI: pip install 'mammoth-nlp[server]'") from e
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import FileResponse, JSONResponse
+from pydantic import BaseModel, ConfigDict, Field
 
 from mammoth.serving.engine import TranslationEngine
 from mammoth.serving.pool import split_task

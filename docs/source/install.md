@@ -63,7 +63,7 @@ The command-line tools installed with the package are:
 | `mammoth_export_hf` | convert a trained model to Hugging Face format |
 | `mammoth_upload` | upload a converted model to the Hugging Face Hub |
 | `mammoth_download` | download a model (or one task of a bundle) from the Hugging Face Hub |
-| `mammoth_serve` | run a local translation server with a web page ([serving](serving.md)); needs the `server` extra |
+| `mammoth_serve` | run a local translation server with a web page ([serving](serving.md)) |
 
 See [HF tokenizers](HF_TOKENIZERS.md) for `mammoth_build_vocab`, the [quickstart](quickstart.md) for training and translating, and [export to Hugging Face](exporting_to_huggingface.md) for the three Hugging Face commands.
 
@@ -72,7 +72,6 @@ In a source checkout, the repository root also has `train.py` and `translate.py`
 ## Optional dependencies
 
 - **Hugging Face tokenizers and export.** `requirements.txt` already includes `tokenizers`, `transformers`, `huggingface-hub` and `safetensors`. See the [HF tokenizers guide](HF_TOKENIZERS.md) and the [export guide](exporting_to_huggingface.md).
-- **Translation server.** `pip install 'mammoth-nlp[server]'` adds FastAPI and uvicorn for `mammoth_serve`.
 
 ## Troubleshooting
 

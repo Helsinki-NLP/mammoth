@@ -81,7 +81,7 @@ mammoth_import_hf \
 ```python
 from mammoth.hf_integration.from_hf import convert_hf_to_mammoth
 
-mammoth_model, hf_model, task_queue_manager = convert_hf_to_mammoth(
+model, hf_model, task_queue_manager = convert_hf_to_mammoth(
     "google/gemma-3-270m",
     "models/gemma3_eng-spa/model",
     task_id="eng-spa",
@@ -106,7 +106,7 @@ from transformers import AutoTokenizer
 from mammoth.hf_integration.from_hf import convert_hf_to_mammoth
 
 model_dir = "path/to/gemma3_270m"  # or a Hub id
-mammoth_model, hf_model, tqm = convert_hf_to_mammoth(model_dir, None, dtype="fp32")
+model, hf_model, tqm = convert_hf_to_mammoth(model_dir, None, dtype="fp32")
 
 ids = AutoTokenizer.from_pretrained(model_dir)("The quick brown fox", return_tensors="pt")["input_ids"]
 metadata = tqm.get_my_tasks()[0].get_serializable_metadata()
@@ -117,9 +117,9 @@ src_mask = torch.ones(1, 4).bool()
 
 with torch.no_grad():
     hf_logits = hf_model(input_ids=ids).logits
-    mammoth_logits, _ = mammoth_model(src, ids, src_mask, metadata=metadata)
+    logits, _ = model(src, ids, src_mask, metadata=metadata)
 
-torch.testing.assert_close(mammoth_logits, hf_logits, atol=1e-4, rtol=1e-4)
+torch.testing.assert_close(logits, hf_logits, atol=1e-4, rtol=1e-4)
 ```
 
 For a decoder-only conversion (`decoder_only=True`), pass `None` for `src` and `src_mask`.

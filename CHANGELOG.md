@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-04)
 
 The first stable release since 0.2.1. MAMMOTH now runs on a native PyTorch transformer, exports
 models to Hugging Face, and ships a local translation server. Models and configs from 0.2.x need

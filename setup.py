@@ -11,7 +11,7 @@ setup(
     description='Massively Multilingual Modular Open Translation @ Helsinki',
     long_description=long_description,
     long_description_content_type='text/markdown',
-    version='0.3.0rc1',
+    version='0.3.0',
     packages=find_packages(),
     package_data={"mammoth.serving": ["static/*"]},  # mammoth_serve web page
     project_urls={

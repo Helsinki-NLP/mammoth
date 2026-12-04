@@ -78,6 +78,21 @@ def test_gemma3_decoder_only(tmp_path, stub_converters):
     assert stub_converters == [("decoder_only", path, None, {"dtype": "bf16", "lang": "fin"})]
 
 
+@pytest.mark.parametrize("model_type", ["qwen3_5", "qwen3_5_text"])
+@pytest.mark.parametrize("decoder_only", [False, True])
+def test_qwen3_5_dispatch(tmp_path, monkeypatch, model_type, decoder_only):
+    calls = []
+
+    def stub(hf_model_path, save_path=None, **kwargs):
+        calls.append((hf_model_path, save_path, kwargs))
+        return "mammoth_model", "hf_model", "tqm"
+
+    monkeypatch.setattr(api.qwen3_5, "convert", stub)
+    path = write_config(tmp_path, model_type)
+    api.convert_hf_to_mammoth(path, "out/model", decoder_only=decoder_only, task_id="t")
+    assert calls == [(path, "out/model", {"dtype": "bf16", "task_id": "t", "decoder_only": decoder_only})]
+
+
 def test_unsupported_model_type_lists_supported_ones(tmp_path):
     path = write_config(tmp_path, "bert")
     with pytest.raises(ValueError, match="bert") as excinfo:

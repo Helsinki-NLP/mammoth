@@ -7,11 +7,20 @@
 - **Hugging Face import.** `mammoth_import_hf` and `convert_hf_to_mammoth()`
   (`mammoth.hf_integration.from_hf`) convert a pretrained Hugging Face model (a Hub id or a local
   directory) into a Mammoth checkpoint, as an encoder-decoder model (default) or decoder-only.
-  Supported: text-only Gemma3. See *Importing from Hugging Face* in the docs.
+  Supported: text-only Gemma3 and the Qwen3.5 text model (e.g. Qwen3.5-0.8B-Base). See *Importing
+  from Hugging Face* in the docs.
+- **Hybrid decoders (Qwen3.5).** Decoder stacks can mix GatedDeltaNet linear-attention layers with
+  self-attention layers (`dec_full_attn_every_n_layers`, `dec_linear_attn_*`), including cached
+  generation and beam search. Self-attention can apply RoPE to part of each head
+  (`dec_rotary_dim`) and gate its output (`dec_attn_output_gate`). All are off by default.
 - The decoder-only Gemma3 converter now also saves the tokenizer as `converted_vocab.json`.
 
 ### Fixes
 
+- Training and validation data: line endings are no longer passed to the tokenizer. Byte-level
+  Hugging Face tokenizers (Qwen3.5, Gemma3) turned the newline into a real token, so every target
+  ended in a newline before `</s>`: the model learned to emit it, and losses and accuracies were
+  computed over one extra (easy) token per line.
 - Gemma3 conversion: Mammoth now starts and ends sentences with Gemma3's own markers (`<bos>`,
   `<eos>`). Before, it used the ordinary text tokens named `<s>` / `</s>`, which made a converted
   model start fine-tuning from a much worse loss (12.1 instead of 4.9 on a test sentence).

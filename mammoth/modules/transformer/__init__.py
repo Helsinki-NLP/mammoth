@@ -5,6 +5,7 @@ from .block import EncoderBlock, DecoderBlock
 from .stack import TransformerStack
 from .wrapper import NativeTransformerWrapper
 from .cache import LayerCache, KVCache
+from .linear_attention import GatedDeltaNet, LinearAttnState
 
 __all__ = [
     "RotaryEmbedding",
@@ -17,4 +18,6 @@ __all__ = [
     "NativeTransformerWrapper",
     "LayerCache",
     "KVCache",
+    "GatedDeltaNet",
+    "LinearAttnState",
 ]

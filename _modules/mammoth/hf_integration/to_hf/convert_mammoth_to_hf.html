@@ -1,0 +1,1262 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mammoth.hf_integration.to_hf.convert_mammoth_to_hf &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/theme_overrides.css?v=9d8fcbe7" />
+
+  
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
+
+
+
+
+
+const initStyles = () => {
+    const defaultStyle = document.createElement('style');
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
+    document.head.appendChild(defaultStyle);
+
+    const fullscreenStyle = document.createElement('style');
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
+    document.head.appendChild(fullscreenStyle);
+}
+
+// Detect if page has dark background
+const isDarkTheme = () => {
+    // We use a set of heuristics:
+    // 1. Check for common dark mode classes or attributes
+    // 2. Check computed background color brightness
+    if (document.documentElement.classList.contains('dark') ||
+        document.documentElement.getAttribute('data-theme') === 'dark' ||
+        document.body.classList.contains('dark') ||
+        document.body.getAttribute('data-theme') === 'dark') {
+        // console.log("Dark theme detected via class/attribute");
+        return true;
+    }
+    if (document.documentElement.classList.contains('light') ||
+        document.documentElement.getAttribute('data-theme') === 'light' ||
+        document.body.classList.contains('light') ||
+        document.body.getAttribute('data-theme') === 'light') {
+        // console.log("Light theme detected via class/attribute");
+        return false;
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        // console.log("Dark theme detected via prefers-color-scheme");
+        return true;
+    }
+    const bgColor = window.getComputedStyle(document.body).backgroundColor;
+    const match = bgColor.match(/rgb\((\d+),\s*(\d+),\s*(\d+)/);
+    if (match) {
+        const r = parseInt(match[1]);
+        const g = parseInt(match[2]);
+        const b = parseInt(match[3]);
+        const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+        // console.log("Background color brightness:", brightness);
+        return brightness < 128;
+    }
+    // console.log("No dark or light theme detected, defaulting to light theme");
+    return false;
+};
+
+let darkTheme = isDarkTheme();
+let modal = null;
+let modalContent = null;
+let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
+
+const runMermaid = async (rerun) => {
+    console.log("Running mermaid diagrams, rerun =", rerun);
+    // clear all existing mermaid charts
+    let all_mermaids = document.querySelectorAll(".mermaid");
+
+    if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
+        all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
+            if(!el.hasAttribute("data-original-code")) {
+                // store original code
+                // console.log(`Storing original code for first run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+            if(el.getAttribute("data-processed") === "true") {
+                // remove and restore original
+                el.removeAttribute("data-processed");
+                // console.log(`Restoring original code for re-run: `, el.getAttribute('data-original-code'));
+                el.innerHTML = el.getAttribute('data-original-code');
+            } else {
+                // store original code
+                // console.log(`Storing original code for re-run: `, el.innerHTML);
+                el.setAttribute('data-original-code', el.innerHTML);
+            }
+        });
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
+    }
+
+    all_mermaids = document.querySelectorAll(".mermaid");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
+
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
+        if(mermaids_to_add_zoom > 0) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
+                setTimeout(() => runMermaid(false), 200);
+                return;
+            }
+            addZoomToSvgs(svgs);
+        }
+    } else if(mermaids_active.length !== mermaids_processed.length) {
+        // Wait for mermaid to process all diagrams
+        setTimeout(() => runMermaid(false), 200);
+        return;
+    }
+
+    // Stop here if not adding fullscreen capability
+    if (!true) return;
+
+    if (modal !== null ) {
+        // Destroy existing modal
+        modal.remove();
+        modal = null;
+        modalContent = null;
+    }
+
+    modal = document.createElement('div');
+    modal.className = 'mermaid-fullscreen-modal' + (darkTheme ? ' dark-theme' : '');
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Fullscreen diagram viewer');
+    modal.innerHTML = `
+        <button class="mermaid-fullscreen-close${darkTheme ? ' dark-theme' : ''}" aria-label="Close fullscreen">✕</button>
+        <div class="mermaid-container-fullscreen${darkTheme ? ' dark-theme' : ''}"></div>
+    `;
+    document.body.appendChild(modal);
+
+    modalContent = modal.querySelector('.mermaid-container-fullscreen');
+    const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
+
+    closeModal = () => {
+        modal.classList.remove('active');
+        modalContent.innerHTML = '';
+        document.body.style.overflow = ''
+        window.scrollTo({left: previousScrollOffset[0], top: previousScrollOffset[1], behavior: 'instant'});
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+    });
+    document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
+        if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
+            mermaidDiv.closest('.mermaid-fullscreen-modal')) {
+            // Already processed, adjust button class if needed
+            const existingBtn = mermaidDiv.parentNode.querySelector('.mermaid-fullscreen-btn');
+            if (existingBtn) {
+                existingBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+            }
+            return;
+        }
+
+        const container = document.createElement('div');
+        container.className = 'mermaid-container';
+        mermaidDiv.parentNode.insertBefore(container, mermaidDiv);
+        container.appendChild(mermaidDiv);
+
+        const fullscreenBtn = document.createElement('button');
+        fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
+        fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
+
+        // Calculate dynamic position based on diagram's margin and padding
+        const diagramStyle = window.getComputedStyle(mermaidDiv);
+        const marginTop = parseFloat(diagramStyle.marginTop) || 0;
+        const marginRight = parseFloat(diagramStyle.marginRight) || 0;
+        const paddingTop = parseFloat(diagramStyle.paddingTop) || 0;
+        const paddingRight = parseFloat(diagramStyle.paddingRight) || 0;
+        fullscreenBtn.style.top = `${marginTop + paddingTop + 4}px`;
+        fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
+
+        fullscreenBtn.addEventListener('click', () => {
+            previousScrollOffset = [window.scrollX, window.scrollY];
+            const clone = mermaidDiv.cloneNode(true);
+            modalContent.innerHTML = '';
+            modalContent.appendChild(clone);
+
+            const svg = clone.querySelector('svg');
+            if (svg) {
+                svg.removeAttribute('width');
+                svg.removeAttribute('height');
+                svg.style.width = '100%';
+                svg.style.height = 'auto';
+                svg.style.maxWidth = '100%';
+                svg.style.display = 'block';
+
+                if (false) {
+                    setTimeout(() => {
+                        const g = svg.querySelector('g');
+                        if (g) {
+                            var svgD3 = d3.select(svg);
+                            svgD3.html("<g class='wrapper'>" + svgD3.html() + "</g>");
+                            var inner = svgD3.select("g");
+                            var zoom = d3.zoom().on("zoom", function(event) {
+                                inner.attr("transform", event.transform);
+                            });
+                            svgD3.call(zoom);
+                        }
+                    }, 100);
+                }
+            }
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        container.appendChild(fullscreenBtn);
+    });
+};
+
+
+
+const load = async () => {
+    initStyles();
+
+
+    await runMermaid(true);
+
+    const reRunIfThemeChanges = async () => {
+        const newDarkTheme = isDarkTheme();
+        if (newDarkTheme !== darkTheme) {
+            darkTheme = newDarkTheme;
+            console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
+            await mermaid.initialize(
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+                }
+            );
+            await runMermaid(true);
+        }
+    };
+
+    // Update theme classes when theme changes
+    const themeObserver = new MutationObserver(reRunIfThemeChanges);
+    themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+    themeObserver.observe(document.body, {
+        attributes: true,
+        attributeFilter: ['class', 'style', 'data-theme']
+    });
+};
+
+
+
+
+
+console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
+mermaid.initialize(
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
+    }
+);
+
+window.addEventListener("load", load);
+window.runMermaid = runMermaid;</script>
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../../index.html" class="icon icon-home">
+            MAMMOTH
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/translate.html">Translate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ref.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../CONTRIBUTING.html">Contributors</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../../index.html">MAMMOTH</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">mammoth.hf_integration.to_hf.convert_mammoth_to_hf</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for mammoth.hf_integration.to_hf.convert_mammoth_to_hf</h1><div class="highlight"><pre>
+<span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""</span>
+<span class="sd">Convert a sharded Mammoth checkpoint → HuggingFace MammothForConditionalGeneration.</span>
+
+<span class="sd">The script discovers src/tgt language pairs from the checkpoint's stored opts.tasks —</span>
+<span class="sd">users do not pass --src/--tgt. Three output formats (mutually exclusive):</span>
+<span class="sd">    --modular (default)  every component stored once, assembled per task at load time</span>
+<span class="sd">                         (MammothHub.from_pretrained(dir, task=...) or src=/tgt=/encoder=/decoder=)</span>
+<span class="sd">    --standalone         one standalone model per task; single-task checkpoints write flat into</span>
+<span class="sd">                         --output-dir, multi-task checkpoints write &lt;output_dir&gt;/&lt;src&gt;-&lt;tgt&gt;/</span>
+<span class="sd">    --single-artifact    all tasks in one directory, one fused weight file per task</span>
+
+<span class="sd">Usage (installed as the `mammoth_export_hf` command; without installing, use</span>
+<span class="sd">`python -m mammoth.hf_integration.to_hf.convert_mammoth_to_hf` from the repository root):</span>
+<span class="sd">    # Modular export of all tasks (default; best checkpoint):</span>
+<span class="sd">    mammoth_export_hf \</span>
+<span class="sd">        --checkpoint-dir path/to/checkpoint_dir \</span>
+<span class="sd">        --output-dir path/to/hf_output</span>
+
+<span class="sd">    # Standalone model for one task only:</span>
+<span class="sd">    mammoth_export_hf \</span>
+<span class="sd">        --checkpoint-dir path/to/checkpoint_dir \</span>
+<span class="sd">        --standalone --task eng-spa \</span>
+<span class="sd">        --output-dir path/to/hf_output</span>
+
+<span class="sd">    # Load a specific step instead of the best checkpoint:</span>
+<span class="sd">    mammoth_export_hf \</span>
+<span class="sd">        --checkpoint-dir path/to/checkpoint_dir \</span>
+<span class="sd">        --step 500 \</span>
+<span class="sd">        --output-dir path/to/hf_output</span>
+
+<span class="sd">Checkpoint shard naming (an optional model name may precede these, e.g. model_best_frame.pt):</span>
+<span class="sd">    Best:  _best_frame.pt, _best_src_embeddings_{src}.pt, ...</span>
+<span class="sd">    Step:  _step_{N}_frame.pt, _step_{N}_src_embeddings_{src}.pt, ...</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">glob</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">glob_module</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="n">REPO_ROOT</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="vm">__file__</span><span class="p">),</span> <span class="s2">"../../.."</span><span class="p">))</span>
+<span class="k">if</span> <span class="n">REPO_ROOT</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">REPO_ROOT</span><span class="p">)</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">PreTrainedTokenizerFast</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DefaultTokens</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.distributed.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">Side</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.model_builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_ff_mult</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.hf_integration.to_hf.configuration_mammoth</span><span class="w"> </span><span class="kn">import</span> <span class="n">MammothConfig</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.hf_integration.to_hf.modeling_mammoth</span><span class="w"> </span><span class="kn">import</span> <span class="n">MammothForConditionalGeneration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.hf_integration.to_hf.model_card</span><span class="w"> </span><span class="kn">import</span> <span class="n">write_model_card</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.hf_integration.to_hf.mammoth_hub</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">ARCH_KEYS</span><span class="p">,</span> <span class="n">MODULAR_MODEL_TYPE</span><span class="p">,</span> <span class="n">component_name</span><span class="p">,</span> <span class="n">component_to_hf</span><span class="p">,</span> <span class="n">filter_component_state</span><span class="p">,</span>
+<span class="p">)</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Config extraction</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_first</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mf">0.0</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return scalar from a value that may be a list (opts with nargs='+')."""</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="n">v</span> <span class="k">else</span> <span class="n">default</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">default</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">config_from_opts</span><span class="p">(</span>
+    <span class="n">opts</span><span class="p">,</span>
+    <span class="n">src_vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">tgt_vocab_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+    <span class="n">bos_token_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="n">eos_token_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="n">pad_token_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+    <span class="n">encoder_sharing_groups</span><span class="p">:</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">decoder_sharing_groups</span><span class="p">:</span> <span class="nb">list</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MammothConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build MammothConfig from a native-mode Mammoth opts Namespace."""</span>
+    <span class="c1"># FFN shape comes from the same resolver the model builder used in training,</span>
+    <span class="c1"># so an unset ff_mult and side overrides (dec_ff_activation, ...) match.</span>
+    <span class="n">enc_ff_mult</span><span class="p">,</span> <span class="n">enc_ff_activation</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">resolve_ff_mult</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">Side</span><span class="o">.</span><span class="n">encoder</span><span class="p">)</span>
+    <span class="n">dec_ff_mult</span><span class="p">,</span> <span class="n">dec_ff_activation</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">resolve_ff_mult</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">Side</span><span class="o">.</span><span class="n">decoder</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">MammothConfig</span><span class="p">(</span>
+        <span class="n">model_dim</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">model_dim</span><span class="p">,</span>
+        <span class="n">heads</span><span class="o">=</span><span class="n">opts</span><span class="o">.</span><span class="n">heads</span><span class="p">,</span>
+        <span class="n">enc_ff_mult</span><span class="o">=</span><span class="n">enc_ff_mult</span><span class="p">,</span>
+        <span class="n">dec_ff_mult</span><span class="o">=</span><span class="n">dec_ff_mult</span><span class="p">,</span>
+        <span class="n">enc_ff_activation</span><span class="o">=</span><span class="n">enc_ff_activation</span><span class="p">,</span>
+        <span class="n">dec_ff_activation</span><span class="o">=</span><span class="n">dec_ff_activation</span><span class="p">,</span>
+        <span class="n">enc_layers</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">enc_layers</span><span class="p">),</span>
+        <span class="n">dec_layers</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">dec_layers</span><span class="p">),</span>
+        <span class="n">attn_dropout</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'attn_dropout'</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="n">ff_dropout</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'ff_dropout'</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="n">emb_dropout</span><span class="o">=</span><span class="n">_first</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'dropout'</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)),</span>
+        <span class="n">rotary_pos_emb</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'rotary_pos_emb'</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+        <span class="n">rope_theta</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'rope_theta'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="mf">10000.0</span><span class="p">,</span>
+        <span class="n">post_emb_norm</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'post_emb_norm'</span><span class="p">,</span> <span class="kc">True</span><span class="p">),</span>
+        <span class="n">src_vocab_size</span><span class="o">=</span><span class="n">src_vocab_size</span><span class="p">,</span>
+        <span class="n">tgt_vocab_size</span><span class="o">=</span><span class="n">tgt_vocab_size</span><span class="p">,</span>
+        <span class="n">bos_token_id</span><span class="o">=</span><span class="n">bos_token_id</span><span class="p">,</span>
+        <span class="n">eos_token_id</span><span class="o">=</span><span class="n">eos_token_id</span><span class="p">,</span>
+        <span class="n">pad_token_id</span><span class="o">=</span><span class="n">pad_token_id</span><span class="p">,</span>
+        <span class="n">decoder_start_token_id</span><span class="o">=</span><span class="n">bos_token_id</span><span class="p">,</span>
+        <span class="n">encoder_sharing_groups</span><span class="o">=</span><span class="n">encoder_sharing_groups</span><span class="p">,</span>
+        <span class="n">decoder_sharing_groups</span><span class="o">=</span><span class="n">decoder_sharing_groups</span><span class="p">,</span>
+    <span class="p">)</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Checkpoint prefix resolution</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_prefix</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Return the shard filename prefix to use, e.g. '_best', 'model_best' or 'model_step_1000'.</span>
+
+<span class="sd">    The prefix includes any leading model name, so f'{prefix}_frame.pt' is the frame file.</span>
+
+<span class="sd">    Priority:</span>
+<span class="sd">      1. --step N  → the checkpoint whose frame is *_step_N_frame.pt (explicit, always wins)</span>
+<span class="sd">      2. best checkpoint (*_best_frame.pt) if it exists</span>
+<span class="sd">      3. fallback  → the checkpoint with the largest step found</span>
+<span class="sd">    """</span>
+    <span class="n">suffix</span> <span class="o">=</span> <span class="s1">'_frame.pt'</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">prefixes</span><span class="p">(</span><span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">f</span><span class="p">)[:</span><span class="o">-</span><span class="nb">len</span><span class="p">(</span><span class="n">suffix</span><span class="p">)]</span>
+            <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">glob_module</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">pattern</span><span class="p">))</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">step</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">matches</span> <span class="o">=</span> <span class="n">prefixes</span><span class="p">(</span><span class="sa">f</span><span class="s1">'*_step_</span><span class="si">{</span><span class="n">step</span><span class="si">}{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">matches</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No *_step_</span><span class="si">{</span><span class="n">step</span><span class="si">}{</span><span class="n">suffix</span><span class="si">}</span><span class="s2"> found in </span><span class="si">{</span><span class="n">ckpt_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">matches</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[WARN] several step-</span><span class="si">{</span><span class="n">step</span><span class="si">}</span><span class="s2"> checkpoints </span><span class="si">{</span><span class="n">matches</span><span class="si">}</span><span class="s2">; using </span><span class="si">{</span><span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">matches</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">best</span> <span class="o">=</span> <span class="n">prefixes</span><span class="p">(</span><span class="sa">f</span><span class="s1">'*_best</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">best</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">best</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[WARN] several best checkpoints </span><span class="si">{</span><span class="n">best</span><span class="si">}</span><span class="s2">; using </span><span class="si">{</span><span class="n">best</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Loading best checkpoint: </span><span class="si">{</span><span class="n">best</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}{</span><span class="n">suffix</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">best</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">steps</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">prefixes</span><span class="p">(</span><span class="sa">f</span><span class="s1">'*_step_*</span><span class="si">{</span><span class="n">suffix</span><span class="si">}</span><span class="s1">'</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">m</span> <span class="o">:=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s1">'_step_(\d+)$'</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+            <span class="n">steps</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="n">name</span><span class="p">))</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">steps</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No checkpoint files found in </span><span class="si">{</span><span class="n">ckpt_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">best_step</span><span class="p">,</span> <span class="n">prefix</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">steps</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No best checkpoint found, loading last checkpoint: step </span><span class="si">{</span><span class="n">best_step</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">prefix</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># State dict assembly from shards</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_load</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="s1">'cpu'</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">map_location</span><span class="o">=</span><span class="s1">'cpu'</span><span class="p">,</span> <span class="n">weights_only</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_task_xcoder_ids</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tgt</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return (encoder_id_list, decoder_id_list) for the given src→tgt task.</span>
+
+<span class="sd">    Each list has one xcoder_id per layer stack index, e.g. ['eng', 'all'] for a</span>
+<span class="sd">    2-stack encoder where the first stack is language-specific and the second shared.</span>
+<span class="sd">    """</span>
+    <span class="n">tasks</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'tasks'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">corpus_opts</span> <span class="ow">in</span> <span class="n">tasks</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">src_tgt</span> <span class="o">=</span> <span class="n">corpus_opts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'src_tgt'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+        <span class="n">task_src</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">task_tgt</span> <span class="o">=</span> <span class="n">src_tgt</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">task_src</span> <span class="o">==</span> <span class="n">src</span> <span class="ow">and</span> <span class="n">task_tgt</span> <span class="o">==</span> <span class="n">tgt</span><span class="p">:</span>
+            <span class="n">enc_id</span> <span class="o">=</span> <span class="n">corpus_opts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'enc_sharing_group'</span><span class="p">,</span> <span class="p">[</span><span class="n">src</span><span class="p">])</span>
+            <span class="n">dec_id</span> <span class="o">=</span> <span class="n">corpus_opts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'dec_sharing_group'</span><span class="p">,</span> <span class="p">[</span><span class="n">tgt</span><span class="p">])</span>
+            <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">enc_id</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">dec_id</span><span class="p">)</span>
+    <span class="n">available</span> <span class="o">=</span> <span class="p">[</span><span class="n">v</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'src_tgt'</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">tasks</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Task </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">tgt</span><span class="si">}</span><span class="s2"> not found in opts.tasks. Available: </span><span class="si">{</span><span class="n">available</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_infer_xcoder_ids_from_shards</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tgt</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Infer (encoder_id, decoder_id) lists by scanning shard filenames.</span>
+
+<span class="sd">    Falls back to ([src], [tgt]) when no matching shards are found.</span>
+<span class="sd">    """</span>
+    <span class="n">enc_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">rf</span><span class="s1">'^</span><span class="si">{</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span><span class="si">}</span><span class="s1">_encoder_(\d+)_(.+?)(?:_optim)?\.pt$'</span><span class="p">)</span>
+    <span class="n">dec_pattern</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">rf</span><span class="s1">'^</span><span class="si">{</span><span class="n">re</span><span class="o">.</span><span class="n">escape</span><span class="p">(</span><span class="n">prefix</span><span class="p">)</span><span class="si">}</span><span class="s1">_decoder_(\d+)_(.+?)(?:_optim)?\.pt$'</span><span class="p">)</span>
+
+    <span class="n">enc_map</span><span class="p">,</span> <span class="n">dec_map</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">fname</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">listdir</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">):</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">enc_pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+            <span class="n">enc_map</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))]</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">m</span> <span class="o">=</span> <span class="n">dec_pattern</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">fname</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">m</span><span class="p">:</span>
+            <span class="n">dec_map</span><span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))]</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">enc_map</span> <span class="ow">and</span> <span class="n">dec_map</span><span class="p">:</span>
+        <span class="n">encoder_id</span> <span class="o">=</span> <span class="p">[</span><span class="n">enc_map</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">enc_map</span><span class="p">)]</span>
+        <span class="n">decoder_id</span> <span class="o">=</span> <span class="p">[</span><span class="n">dec_map</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">dec_map</span><span class="p">)]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[WARN] opts.tasks empty — inferred from shards: encoder=</span><span class="si">{</span><span class="n">encoder_id</span><span class="si">}</span><span class="s2">, decoder=</span><span class="si">{</span><span class="n">decoder_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">encoder_id</span><span class="p">,</span> <span class="n">decoder_id</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[WARN] opts.tasks empty and no shards found — falling back to encoder=['</span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">'], decoder=['</span><span class="si">{</span><span class="n">tgt</span><span class="si">}</span><span class="s2">']"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">src</span><span class="p">],</span> <span class="p">[</span><span class="n">tgt</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">task_shards</span><span class="p">(</span><span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tgt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">encoder_id</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">decoder_id</span><span class="p">:</span> <span class="nb">list</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Yield (component kind, Mammoth shard name, stack index) for every shard a task uses.</span>
+
+<span class="sd">    Shard names are DistributedComponent.get_name(); the file is f'{prefix}_{name}.pt'.</span>
+<span class="sd">    """</span>
+    <span class="k">yield</span> <span class="s1">'src_emb'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'src_embeddings_</span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">yield</span> <span class="s1">'enc_wrapper'</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"encoder_wrapper_</span><span class="si">{</span><span class="s1">'_'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">encoder_id</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">stack_idx</span><span class="p">,</span> <span class="n">xcoder_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">encoder_id</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="s1">'enc_stack'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'encoder_</span><span class="si">{</span><span class="n">stack_idx</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">xcoder_id</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">stack_idx</span>
+    <span class="k">yield</span> <span class="s1">'tgt_emb'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'tgt_embeddings_</span><span class="si">{</span><span class="n">tgt</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">yield</span> <span class="s1">'dec_wrapper'</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"decoder_wrapper_</span><span class="si">{</span><span class="s1">'_'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">decoder_id</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">for</span> <span class="n">stack_idx</span><span class="p">,</span> <span class="n">xcoder_id</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">decoder_id</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="s1">'dec_stack'</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'decoder_</span><span class="si">{</span><span class="n">stack_idx</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">xcoder_id</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">stack_idx</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">assemble_state_dict</span><span class="p">(</span>
+    <span class="n">ckpt_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tgt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">encoder_id</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">decoder_id</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Reassemble a flat HF-model state dict from Mammoth's per-component shards.</span>
+
+<span class="sd">    HF model key structure (maps directly to MammothEncoder / MammothDecoder):</span>
+<span class="sd">        encoder.token_emb.weight</span>
+<span class="sd">        encoder.post_emb_norm.weight</span>
+<span class="sd">        encoder.stacks.{i}.blocks.{j}.&lt;key&gt;</span>
+<span class="sd">        encoder.stacks.{i}.final_norm.weight      (last stack only)</span>
+<span class="sd">        decoder.token_emb.weight</span>
+<span class="sd">        decoder.post_emb_norm.weight</span>
+<span class="sd">        decoder.stacks.{i}.blocks.{j}.&lt;key&gt;</span>
+<span class="sd">        decoder.stacks.{i}.final_norm.weight      (last stack only)</span>
+<span class="sd">        decoder.to_logits.weight</span>
+
+<span class="sd">    Shard → HF key mapping:</span>
+<span class="sd">        src_embeddings_{src}.pt              weight          → encoder.token_emb.weight</span>
+<span class="sd">                                             post_emb_norm.* → encoder.post_emb_norm.*  (scope=language)</span>
+<span class="sd">        encoder_wrapper_{enc_key}.pt         post_emb_norm.* → encoder.post_emb_norm.*  (scope=component)</span>
+<span class="sd">        encoder_{i}_{xcoder_id}.pt           blocks.*        → encoder.stacks.{i}.blocks.*</span>
+<span class="sd">                                             final_norm.*    → encoder.stacks.{i}.final_norm.*</span>
+<span class="sd">        tgt_embeddings_{tgt}.pt              weight          → decoder.token_emb.weight</span>
+<span class="sd">                                             post_emb_norm.* → decoder.post_emb_norm.*  (scope=language)</span>
+<span class="sd">        decoder_wrapper_{dec_key}.pt         post_emb_norm.* → decoder.post_emb_norm.*  (scope=component)</span>
+<span class="sd">                                             to_logits.*     → decoder.to_logits.*</span>
+<span class="sd">        decoder_{i}_{xcoder_id}.pt           blocks.*        → decoder.stacks.{i}.blocks.*</span>
+<span class="sd">                                             final_norm.*    → decoder.stacks.{i}.final_norm.*</span>
+<span class="sd">    """</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">prefix</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_shard</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+        <span class="n">path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">filename</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  [WARN] missing shard: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="p">{}</span>
+        <span class="k">return</span> <span class="n">_load</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+
+    <span class="n">sd</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">shard_name</span><span class="p">,</span> <span class="n">stack</span> <span class="ow">in</span> <span class="n">task_shards</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="n">encoder_id</span><span class="p">,</span> <span class="n">decoder_id</span><span class="p">):</span>
+        <span class="n">sd</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">component_to_hf</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">load_shard</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">p</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">shard_name</span><span class="si">}</span><span class="s1">.pt'</span><span class="p">),</span> <span class="n">stack</span><span class="o">=</span><span class="n">stack</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">sd</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">vocab_special_ids</span><span class="p">(</span><span class="n">vocab_obj</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""BOS/EOS/PAD/UNK ids of a Mammoth vocab (defaults match Mammoth's DEFAULT_SPECIALS order)."""</span>
+    <span class="n">specials</span> <span class="o">=</span> <span class="n">vocab_obj</span><span class="o">.</span><span class="n">specials</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span>
+        <span class="n">bos</span><span class="o">=</span><span class="n">specials</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DefaultTokens</span><span class="o">.</span><span class="n">BOS</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+        <span class="n">eos</span><span class="o">=</span><span class="n">specials</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DefaultTokens</span><span class="o">.</span><span class="n">EOS</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+        <span class="n">pad</span><span class="o">=</span><span class="n">specials</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DefaultTokens</span><span class="o">.</span><span class="n">PAD</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+        <span class="n">unk</span><span class="o">=</span><span class="n">specials</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DefaultTokens</span><span class="o">.</span><span class="n">UNK</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+    <span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build_tokenizer</span><span class="p">(</span><span class="n">vocab_obj</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">add_bos_eos</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">PreTrainedTokenizerFast</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A Mammoth vocab's HF tokenizer as a PreTrainedTokenizerFast.</span>
+
+<span class="sd">    ids: {bos, eos, pad, unk} token ids. With add_bos_eos the tokenizer wraps every</span>
+<span class="sd">    input as BOS ... EOS, which is what the Mammoth encoder was trained on.</span>
+<span class="sd">    """</span>
+    <span class="n">_rev</span> <span class="o">=</span> <span class="p">{</span><span class="n">v</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vocab_obj</span><span class="o">.</span><span class="n">specials</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">tok</span> <span class="o">=</span> <span class="n">PreTrainedTokenizerFast</span><span class="p">(</span>
+        <span class="n">tokenizer_object</span><span class="o">=</span><span class="n">vocab_obj</span><span class="o">.</span><span class="n">tokenizer</span><span class="p">,</span>
+        <span class="n">bos_token</span><span class="o">=</span><span class="n">_rev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="s1">'bos'</span><span class="p">],</span> <span class="n">DefaultTokens</span><span class="o">.</span><span class="n">BOS</span><span class="p">),</span>
+        <span class="n">eos_token</span><span class="o">=</span><span class="n">_rev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="s1">'eos'</span><span class="p">],</span> <span class="n">DefaultTokens</span><span class="o">.</span><span class="n">EOS</span><span class="p">),</span>
+        <span class="n">unk_token</span><span class="o">=</span><span class="n">_rev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="s1">'unk'</span><span class="p">],</span> <span class="n">DefaultTokens</span><span class="o">.</span><span class="n">UNK</span><span class="p">),</span>
+        <span class="n">pad_token</span><span class="o">=</span><span class="n">_rev</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ids</span><span class="p">[</span><span class="s1">'pad'</span><span class="p">],</span> <span class="n">DefaultTokens</span><span class="o">.</span><span class="n">PAD</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">add_bos_eos</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">tokenizers.processors</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemplateProcessing</span>
+        <span class="n">tok</span><span class="o">.</span><span class="n">_tokenizer</span><span class="o">.</span><span class="n">post_processor</span> <span class="o">=</span> <span class="n">TemplateProcessing</span><span class="p">(</span>
+            <span class="n">single</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">DefaultTokens</span><span class="o">.</span><span class="n">BOS</span><span class="si">}</span><span class="s2">:0 $A:0 </span><span class="si">{</span><span class="n">DefaultTokens</span><span class="o">.</span><span class="n">EOS</span><span class="si">}</span><span class="s2">:0"</span><span class="p">,</span>
+            <span class="n">special_tokens</span><span class="o">=</span><span class="p">[(</span><span class="n">DefaultTokens</span><span class="o">.</span><span class="n">BOS</span><span class="p">,</span> <span class="n">ids</span><span class="p">[</span><span class="s1">'bos'</span><span class="p">]),</span> <span class="p">(</span><span class="n">DefaultTokens</span><span class="o">.</span><span class="n">EOS</span><span class="p">,</span> <span class="n">ids</span><span class="p">[</span><span class="s1">'eos'</span><span class="p">])],</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">tok</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">save_tokenizer</span><span class="p">(</span><span class="n">vocab_obj</span><span class="p">,</span> <span class="n">save_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">ids</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">add_bos_eos</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Write a Mammoth vocab's HF tokenizer (see build_tokenizer) as a directory."""</span>
+    <span class="n">tok</span> <span class="o">=</span> <span class="n">build_tokenizer</span><span class="p">(</span><span class="n">vocab_obj</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="n">add_bos_eos</span><span class="o">=</span><span class="n">add_bos_eos</span><span class="p">)</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">save_path</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">tok</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="n">save_path</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> tokenizer saved → </span><span class="si">{</span><span class="n">save_path</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">tok</span><span class="p">)</span><span class="si">}</span><span class="s2"> tokens)"</span>
+          <span class="o">+</span> <span class="p">(</span><span class="s2">" [with BOS/EOS post-processor]"</span> <span class="k">if</span> <span class="n">add_bos_eos</span> <span class="k">else</span> <span class="s2">""</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_code_files</span><span class="p">(</span><span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">with_hub</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Ship the model code plus the inference/download scripts inside the artifact,</span>
+<span class="sd">    so users without the mammoth repo can fetch them from the Hub."""</span>
+    <span class="n">fnames</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"configuration_mammoth.py"</span><span class="p">,</span> <span class="s2">"modeling_mammoth.py"</span><span class="p">,</span> <span class="s2">"native_transformer.py"</span><span class="p">,</span>
+              <span class="s2">"inference.py"</span><span class="p">,</span> <span class="s2">"model_downloader.py"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">with_hub</span><span class="p">:</span>
+        <span class="n">fnames</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"mammoth_hub.py"</span><span class="p">)</span>
+    <span class="n">here</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">dirname</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">abspath</span><span class="p">(</span><span class="vm">__file__</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">fname</span> <span class="ow">in</span> <span class="n">fnames</span><span class="p">:</span>
+        <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">here</span><span class="p">,</span> <span class="n">fname</span><span class="p">),</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">fname</span><span class="p">))</span>
+
+
+<span class="c1"># ---------------------------------------------------------------------------</span>
+<span class="c1"># Main conversion</span>
+<span class="c1"># ---------------------------------------------------------------------------</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">convert</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">src</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">tgt</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+    <span class="n">frame_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s1">_frame.pt'</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">_load</span><span class="p">(</span><span class="n">frame_path</span><span class="p">)</span>
+    <span class="n">opts</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="s1">'opts'</span><span class="p">]</span>
+    <span class="n">vocab</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="s1">'vocab'</span><span class="p">]</span>
+
+    <span class="c1"># vocab keys are tuples: ('src', lang) and ('tgt', lang)</span>
+    <span class="n">src_vocab_obj</span> <span class="o">=</span> <span class="n">vocab</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="s1">'src'</span><span class="p">,</span> <span class="n">src</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">next</span><span class="p">(</span>
+        <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vocab</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'src'</span>
+    <span class="p">)</span>
+    <span class="n">tgt_vocab_obj</span> <span class="o">=</span> <span class="n">vocab</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="s1">'tgt'</span><span class="p">,</span> <span class="n">tgt</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">next</span><span class="p">(</span>
+        <span class="n">v</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">vocab</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">k</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'tgt'</span>
+    <span class="p">)</span>
+    <span class="n">src_vocab_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">src_vocab_obj</span><span class="p">)</span>
+    <span class="n">tgt_vocab_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">tgt_vocab_obj</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Vocab sizes: src=</span><span class="si">{</span><span class="n">src_vocab_size</span><span class="si">}</span><span class="s2">, tgt=</span><span class="si">{</span><span class="n">tgt_vocab_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">src_specials</span> <span class="o">=</span> <span class="n">src_vocab_obj</span><span class="o">.</span><span class="n">specials</span>
+    <span class="n">bos_str</span> <span class="o">=</span> <span class="n">DefaultTokens</span><span class="o">.</span><span class="n">BOS</span>
+    <span class="n">eos_str</span> <span class="o">=</span> <span class="n">DefaultTokens</span><span class="o">.</span><span class="n">EOS</span>
+    <span class="n">bos_id</span> <span class="o">=</span> <span class="n">src_specials</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">bos_str</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">eos_id</span> <span class="o">=</span> <span class="n">src_specials</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">eos_str</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">pad_id</span> <span class="o">=</span> <span class="n">src_specials</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DefaultTokens</span><span class="o">.</span><span class="n">PAD</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Token IDs: BOS=</span><span class="si">{</span><span class="n">bos_str</span><span class="si">!r}</span><span class="s2">=</span><span class="si">{</span><span class="n">bos_id</span><span class="si">}</span><span class="s2">, EOS=</span><span class="si">{</span><span class="n">eos_str</span><span class="si">!r}</span><span class="s2">=</span><span class="si">{</span><span class="n">eos_id</span><span class="si">}</span><span class="s2">, PAD=</span><span class="si">{</span><span class="n">pad_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">encoder_id</span><span class="p">,</span> <span class="n">decoder_id</span> <span class="o">=</span> <span class="n">_task_xcoder_ids</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="n">encoder_id</span><span class="p">,</span> <span class="n">decoder_id</span> <span class="o">=</span> <span class="n">_infer_xcoder_ids_from_shards</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Task components: encoder=</span><span class="si">{</span><span class="n">encoder_id</span><span class="si">}</span><span class="s2">, decoder=</span><span class="si">{</span><span class="n">decoder_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">config</span> <span class="o">=</span> <span class="n">config_from_opts</span><span class="p">(</span>
+        <span class="n">opts</span><span class="p">,</span>
+        <span class="n">src_vocab_size</span><span class="o">=</span><span class="n">src_vocab_size</span><span class="p">,</span>
+        <span class="n">tgt_vocab_size</span><span class="o">=</span><span class="n">tgt_vocab_size</span><span class="p">,</span>
+        <span class="n">bos_token_id</span><span class="o">=</span><span class="n">bos_id</span><span class="p">,</span>
+        <span class="n">eos_token_id</span><span class="o">=</span><span class="n">eos_id</span><span class="p">,</span>
+        <span class="n">pad_token_id</span><span class="o">=</span><span class="n">pad_id</span><span class="p">,</span>
+        <span class="n">encoder_sharing_groups</span><span class="o">=</span><span class="n">encoder_id</span><span class="p">,</span>
+        <span class="n">decoder_sharing_groups</span><span class="o">=</span><span class="n">decoder_id</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">enc_stack_sizes</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">enc_layers</span>
+    <span class="n">dec_stack_sizes</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">dec_layers</span>
+    <span class="nb">print</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"Config: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">model_dim</span><span class="si">}</span><span class="s2">d, </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">heads</span><span class="si">}</span><span class="s2">h, "</span>
+        <span class="sa">f</span><span class="s2">"enc_layers=</span><span class="si">{</span><span class="n">enc_stack_sizes</span><span class="si">}</span><span class="s2">, dec_layers=</span><span class="si">{</span><span class="n">dec_stack_sizes</span><span class="si">}</span><span class="s2">, "</span>
+        <span class="sa">f</span><span class="s2">"ff enc=</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">enc_ff_activation</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">enc_ff_mult</span><span class="si">}</span><span class="s2"> "</span>
+        <span class="sa">f</span><span class="s2">"dec=</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">dec_ff_activation</span><span class="si">}</span><span class="s2">x</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">dec_ff_mult</span><span class="si">}</span><span class="s2">, "</span>
+        <span class="sa">f</span><span class="s2">"rotary=</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">rotary_pos_emb</span><span class="si">}</span><span class="s2">, post_emb_norm=</span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">post_emb_norm</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Assembling state dict from shards..."</span><span class="p">)</span>
+    <span class="n">hf_sd</span> <span class="o">=</span> <span class="n">assemble_state_dict</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="n">encoder_id</span><span class="p">,</span> <span class="n">decoder_id</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  Assembled </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">hf_sd</span><span class="p">)</span><span class="si">}</span><span class="s2"> tensors"</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Building HF model..."</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">MammothForConditionalGeneration</span><span class="p">(</span><span class="n">config</span><span class="p">)</span>
+
+    <span class="n">model_sd</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">model_sd</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">hf_sd</span><span class="p">]</span>
+    <span class="n">unexpected</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">hf_sd</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">model_sd</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">missing</span> <span class="ow">or</span> <span class="n">unexpected</span><span class="p">:</span>
+        <span class="c1"># A non-strict load would leave the missing weights at their random init</span>
+        <span class="c1"># (e.g. a gelu checkpoint loaded into a swiglu model keeps a random w3).</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"Checkpoint does not fill the HF model exactly; the config does not match the "</span>
+            <span class="sa">f</span><span class="s2">"trained architecture.</span><span class="se">\n</span><span class="s2">  missing (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">missing</span><span class="p">)</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">missing</span><span class="p">[:</span><span class="mi">10</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">  unexpected (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">unexpected</span><span class="p">)</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">unexpected</span><span class="p">[:</span><span class="mi">10</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">model</span><span class="o">.</span><span class="n">load_state_dict</span><span class="p">(</span><span class="n">hf_sd</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Weights loaded."</span><span class="p">)</span>
+
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Not used by the model; lets loaders (e.g. the Mammoth server) name the direction and</span>
+    <span class="c1"># split the fused weights back into components (which one owns post_emb_norm).</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">src_lang</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">tgt_lang</span> <span class="o">=</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span>
+    <span class="c1"># frames that predate post_emb_norm_scope are component scope</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">post_emb_norm_scope</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'post_emb_norm_scope'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'component'</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">auto_map</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"AutoConfig"</span><span class="p">:</span> <span class="s2">"configuration_mammoth.MammothConfig"</span><span class="p">,</span>
+        <span class="s2">"AutoModelForSeq2SeqLM"</span><span class="p">:</span> <span class="s2">"modeling_mammoth.MammothForConditionalGeneration"</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+
+    <span class="n">ids</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">bos</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">bos_token_id</span><span class="p">,</span> <span class="n">eos</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">eos_token_id</span><span class="p">,</span>
+               <span class="n">pad</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">pad_token_id</span><span class="p">,</span> <span class="n">unk</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="s1">'unk_token_id'</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="n">save_tokenizer</span><span class="p">(</span><span class="n">src_vocab_obj</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">src_tokenizer_dir</span><span class="p">),</span> <span class="n">ids</span><span class="p">,</span>
+                   <span class="s1">'src'</span><span class="p">,</span> <span class="n">add_bos_eos</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">save_tokenizer</span><span class="p">(</span><span class="n">tgt_vocab_obj</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">tgt_tokenizer_dir</span><span class="p">),</span> <span class="n">ids</span><span class="p">,</span> <span class="s1">'tgt'</span><span class="p">)</span>
+
+    <span class="n">copy_code_files</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+    <span class="n">write_model_card</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">src</span><span class="o">=</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="o">=</span><span class="n">tgt</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Saved to </span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_discover_tasks</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""Return [(src, tgt), ...] for every task in opts.tasks, preserving definition order."""</span>
+    <span class="n">tasks</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'tasks'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+    <span class="n">pairs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">corpus_opts</span> <span class="ow">in</span> <span class="n">tasks</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+        <span class="n">src_tgt</span> <span class="o">=</span> <span class="n">corpus_opts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'src_tgt'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+        <span class="n">src</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">tgt</span> <span class="o">=</span> <span class="n">src_tgt</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">src</span> <span class="ow">and</span> <span class="n">tgt</span><span class="p">:</span>
+            <span class="n">pairs</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pairs</span>
+
+
+<div class="viewcode-block" id="convert_multi_task_artifact">
+<a class="viewcode-back" href="../../../../mammoth.hf_integration.html#mammoth.hf_integration.to_hf.convert_mammoth_to_hf.convert_multi_task_artifact">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_multi_task_artifact</span><span class="p">(</span>
+    <span class="n">ckpt_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Convert all tasks from a multi-task checkpoint into a single bundled directory.</span>
+
+<span class="sd">    Each task is converted via convert() into a temp dir, then the weight files are</span>
+<span class="sd">    renamed to {task}.safetensors and collected into output_dir alongside shared code</span>
+<span class="sd">    files and a manifest config.json.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+
+    <span class="n">prefix</span> <span class="o">=</span> <span class="n">resolve_prefix</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">_load</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s1">_frame.pt'</span><span class="p">))</span>
+    <span class="n">all_pairs</span> <span class="o">=</span> <span class="n">_discover_tasks</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s1">'opts'</span><span class="p">])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">all_pairs</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No tasks found in checkpoint opts at </span><span class="si">{</span><span class="n">ckpt_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">task_manifest</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">TemporaryDirectory</span><span class="p">(</span><span class="n">prefix</span><span class="o">=</span><span class="s2">"mammoth_convert_"</span><span class="p">)</span> <span class="k">as</span> <span class="n">tmp</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span> <span class="ow">in</span> <span class="n">all_pairs</span><span class="p">:</span>
+            <span class="n">task_name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">tgt</span><span class="si">}</span><span class="s2">"</span>
+            <span class="n">task_dir</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">tmp</span><span class="p">,</span> <span class="n">task_name</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Converting task </span><span class="si">{</span><span class="n">task_name</span><span class="si">}</span><span class="s2"> ==="</span><span class="p">)</span>
+            <span class="n">convert</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="n">task_dir</span><span class="p">)</span>
+
+            <span class="n">src_sf</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">task_dir</span><span class="p">,</span> <span class="s2">"model.safetensors"</span><span class="p">)</span>
+            <span class="n">dst_sf</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">task_name</span><span class="si">}</span><span class="s2">.safetensors"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">src_sf</span><span class="p">):</span>
+                <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">src_sf</span><span class="p">,</span> <span class="n">dst_sf</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">src_bin</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">task_dir</span><span class="p">,</span> <span class="s2">"pytorch_model.bin"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">src_bin</span><span class="p">):</span>
+                    <span class="n">shutil</span><span class="o">.</span><span class="n">move</span><span class="p">(</span><span class="n">src_bin</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">task_name</span><span class="si">}</span><span class="s2">.bin"</span><span class="p">))</span>
+
+            <span class="n">task_config_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">task_dir</span><span class="p">,</span> <span class="s2">"config.json"</span><span class="p">)</span>
+            <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">task_config_path</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+                <span class="n">task_config</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+
+            <span class="n">task_manifest</span><span class="p">[</span><span class="n">task_name</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="o">**</span><span class="n">task_config</span><span class="p">,</span>
+                <span class="s2">"_src"</span><span class="p">:</span> <span class="n">src</span><span class="p">,</span>
+                <span class="s2">"_tgt"</span><span class="p">:</span> <span class="n">tgt</span><span class="p">,</span>
+            <span class="p">}</span>
+
+            <span class="k">for</span> <span class="n">tok_side</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"src_tokenizer"</span><span class="p">,</span> <span class="s2">"tgt_tokenizer"</span><span class="p">):</span>
+                <span class="n">tok_subdir</span> <span class="o">=</span> <span class="n">task_config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tok_side</span><span class="si">}</span><span class="s2">_dir"</span><span class="p">,</span> <span class="n">tok_side</span><span class="p">)</span>
+                <span class="n">tok_src</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">task_dir</span><span class="p">,</span> <span class="n">tok_subdir</span><span class="p">)</span>
+                <span class="n">tok_dst</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">task_name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">tok_side</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">isdir</span><span class="p">(</span><span class="n">tok_src</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">tok_dst</span><span class="p">):</span>
+                    <span class="n">shutil</span><span class="o">.</span><span class="n">copytree</span><span class="p">(</span><span class="n">tok_src</span><span class="p">,</span> <span class="n">tok_dst</span><span class="p">)</span>
+
+    <span class="n">copy_code_files</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">with_hub</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">manifest</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s2">"model_type"</span><span class="p">:</span> <span class="s2">"mammoth_hub"</span><span class="p">,</span>
+        <span class="s2">"tasks"</span><span class="p">:</span> <span class="n">task_manifest</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s2">"config.json"</span><span class="p">),</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">manifest</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">write_model_card</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Bundled </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">task_manifest</span><span class="p">)</span><span class="si">}</span><span class="s2"> tasks into </span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">task_manifest</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">modular_manifest</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">vocab</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Describe a checkpoint as a modular repo, without loading any weights.</span>
+
+<span class="sd">    Returns (manifest, shard_paths). The manifest has the layout of a modular repo's</span>
+<span class="sd">    config.json, except that component entries have no "file" yet and decoder wrappers no</span>
+<span class="sd">    "vocab_size". shard_paths maps each component name to the checkpoint shard holding it.</span>
+<span class="sd">    Both convert_modular and the Mammoth server (which loads checkpoints directly) use this.</span>
+<span class="sd">    """</span>
+    <span class="n">pairs</span> <span class="o">=</span> <span class="n">_discover_tasks</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">pairs</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"No tasks found in checkpoint opts at </span><span class="si">{</span><span class="n">ckpt_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="n">tasks</span><span class="p">,</span> <span class="n">components</span><span class="p">,</span> <span class="n">tokenizers</span><span class="p">,</span> <span class="n">shard_paths</span> <span class="o">=</span> <span class="p">{},</span> <span class="p">{},</span> <span class="p">{</span><span class="s1">'src'</span><span class="p">:</span> <span class="p">{},</span> <span class="s1">'tgt'</span><span class="p">:</span> <span class="p">{}},</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+        <span class="n">encoder_id</span><span class="p">,</span> <span class="n">decoder_id</span> <span class="o">=</span> <span class="n">_task_xcoder_ids</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">)</span>
+        <span class="n">tasks</span><span class="p">[</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s1">-</span><span class="si">{</span><span class="n">tgt</span><span class="si">}</span><span class="s1">'</span><span class="p">]</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">src</span><span class="o">=</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="o">=</span><span class="n">tgt</span><span class="p">,</span> <span class="n">encoder</span><span class="o">=</span><span class="n">encoder_id</span><span class="p">,</span> <span class="n">decoder</span><span class="o">=</span><span class="n">decoder_id</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">shard_name</span><span class="p">,</span> <span class="n">stack</span> <span class="ow">in</span> <span class="n">task_shards</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="n">encoder_id</span><span class="p">,</span> <span class="n">decoder_id</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'src_emb'</span><span class="p">,</span> <span class="s1">'tgt_emb'</span><span class="p">):</span>
+                <span class="n">lang</span> <span class="o">=</span> <span class="n">src</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'src_emb'</span> <span class="k">else</span> <span class="n">tgt</span>
+                <span class="n">name</span> <span class="o">=</span> <span class="n">component_name</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="n">lang</span><span class="p">)</span>
+                <span class="n">meta</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">lang</span><span class="o">=</span><span class="n">lang</span><span class="p">,</span> <span class="n">vocab_size</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">vocab</span><span class="p">[(</span><span class="n">kind</span><span class="p">[:</span><span class="mi">3</span><span class="p">],</span> <span class="n">lang</span><span class="p">)]))</span>
+            <span class="k">elif</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'enc_stack'</span><span class="p">,</span> <span class="s1">'dec_stack'</span><span class="p">):</span>
+                <span class="n">xcoder_id</span> <span class="o">=</span> <span class="p">(</span><span class="n">encoder_id</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'enc_stack'</span> <span class="k">else</span> <span class="n">decoder_id</span><span class="p">)[</span><span class="n">stack</span><span class="p">]</span>
+                <span class="n">name</span> <span class="o">=</span> <span class="n">component_name</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">stack</span><span class="o">=</span><span class="n">stack</span><span class="p">,</span> <span class="n">xcoder_id</span><span class="o">=</span><span class="n">xcoder_id</span><span class="p">)</span>
+                <span class="n">meta</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">stack</span><span class="o">=</span><span class="n">stack</span><span class="p">,</span> <span class="n">xcoder_id</span><span class="o">=</span><span class="n">xcoder_id</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">path</span> <span class="o">=</span> <span class="n">encoder_id</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'enc_wrapper'</span> <span class="k">else</span> <span class="n">decoder_id</span>
+                <span class="n">name</span> <span class="o">=</span> <span class="n">component_name</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+                <span class="n">meta</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">kind</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">path</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">components</span><span class="p">:</span>
+                <span class="k">continue</span>  <span class="c1"># shared with an earlier task</span>
+
+            <span class="n">shard_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">shard_name</span><span class="si">}</span><span class="s1">.pt'</span><span class="p">)</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">shard_path</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Task </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">tgt</span><span class="si">}</span><span class="s2"> needs missing shard </span><span class="si">{</span><span class="n">shard_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">components</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">meta</span>
+            <span class="n">shard_paths</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">shard_path</span>
+
+        <span class="k">for</span> <span class="n">side</span><span class="p">,</span> <span class="n">lang</span> <span class="ow">in</span> <span class="p">((</span><span class="s1">'src'</span><span class="p">,</span> <span class="n">src</span><span class="p">),</span> <span class="p">(</span><span class="s1">'tgt'</span><span class="p">,</span> <span class="n">tgt</span><span class="p">)):</span>
+            <span class="k">if</span> <span class="n">lang</span> <span class="ow">in</span> <span class="n">tokenizers</span><span class="p">[</span><span class="n">side</span><span class="p">]:</span>
+                <span class="k">continue</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="n">vocab_special_ids</span><span class="p">(</span><span class="n">vocab</span><span class="p">[(</span><span class="n">side</span><span class="p">,</span> <span class="n">lang</span><span class="p">)])</span>
+            <span class="n">tokenizers</span><span class="p">[</span><span class="n">side</span><span class="p">][</span><span class="n">lang</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s1">'dir'</span><span class="p">:</span> <span class="sa">f</span><span class="s1">'tokenizers/</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1">/</span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span>
+                <span class="s1">'bos_token_id'</span><span class="p">:</span> <span class="n">ids</span><span class="p">[</span><span class="s1">'bos'</span><span class="p">],</span> <span class="s1">'eos_token_id'</span><span class="p">:</span> <span class="n">ids</span><span class="p">[</span><span class="s1">'eos'</span><span class="p">],</span>
+                <span class="s1">'pad_token_id'</span><span class="p">:</span> <span class="n">ids</span><span class="p">[</span><span class="s1">'pad'</span><span class="p">],</span> <span class="s1">'unk_token_id'</span><span class="p">:</span> <span class="n">ids</span><span class="p">[</span><span class="s1">'unk'</span><span class="p">],</span>
+            <span class="p">}</span>
+
+    <span class="c1"># Architecture only: vocab sizes, token ids and sharing groups are filled in per model at load time.</span>
+    <span class="n">arch</span> <span class="o">=</span> <span class="n">config_from_opts</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">src_vocab_size</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">tgt_vocab_size</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+    <span class="n">manifest</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'model_type'</span><span class="p">:</span> <span class="n">MODULAR_MODEL_TYPE</span><span class="p">,</span>
+        <span class="s1">'format_version'</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="s1">'architecture'</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">arch</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">ARCH_KEYS</span><span class="p">},</span>
+        <span class="s1">'components'</span><span class="p">:</span> <span class="n">components</span><span class="p">,</span>
+        <span class="s1">'tokenizers'</span><span class="p">:</span> <span class="n">tokenizers</span><span class="p">,</span>
+        <span class="s1">'tasks'</span><span class="p">:</span> <span class="n">tasks</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="k">return</span> <span class="n">manifest</span><span class="p">,</span> <span class="n">shard_paths</span>
+
+
+<div class="viewcode-block" id="convert_modular">
+<a class="viewcode-back" href="../../../../mammoth.hf_integration.html#mammoth.hf_integration.to_hf.convert_mammoth_to_hf.convert_modular">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_modular</span><span class="p">(</span>
+    <span class="n">ckpt_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Export every Mammoth component once, so models can be assembled per task at load time.</span>
+
+<span class="sd">    Output layout::</span>
+
+<span class="sd">        config.json                      manifest: architecture, components, tokenizers, tasks</span>
+<span class="sd">        components/&lt;name&gt;.safetensors    one per language embedding, (stack, xcoder_id)</span>
+<span class="sd">                                         stack, and encoder/decoder wrapper path</span>
+<span class="sd">        tokenizers/{src,tgt}/&lt;lang&gt;/     one tokenizer per side and language</span>
+<span class="sd">        *.py                             vendored model code + mammoth_hub.py (the loader)</span>
+
+<span class="sd">    Unlike --single-artifact, a component shared by several tasks is written once.</span>
+<span class="sd">    Load with MammothHub.from_pretrained(output_dir, task=...) or with src/tgt/encoder/decoder.</span>
+<span class="sd">    """</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">safetensors.torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">save_file</span>
+
+    <span class="n">prefix</span> <span class="o">=</span> <span class="n">resolve_prefix</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">_load</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s1">_frame.pt'</span><span class="p">))</span>
+    <span class="n">opts</span><span class="p">,</span> <span class="n">vocab</span> <span class="o">=</span> <span class="n">frame</span><span class="p">[</span><span class="s1">'opts'</span><span class="p">],</span> <span class="n">frame</span><span class="p">[</span><span class="s1">'vocab'</span><span class="p">]</span>
+    <span class="n">manifest</span><span class="p">,</span> <span class="n">shard_paths</span> <span class="o">=</span> <span class="n">modular_manifest</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">vocab</span><span class="p">)</span>
+
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s1">'components'</span><span class="p">),</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># The encoder wrapper holds only post_emb_norm, so it is legitimately</span>
+    <span class="c1"># empty without one, or when the norms live with the language embeddings.</span>
+    <span class="n">enc_wrapper_may_be_empty</span> <span class="o">=</span> <span class="p">(</span>
+        <span class="ow">not</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'post_emb_norm'</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+        <span class="c1"># frames that predate post_emb_norm_scope are component scope</span>
+        <span class="ow">or</span> <span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'post_emb_norm_scope'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="s1">'component'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'language'</span>
+    <span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">meta</span> <span class="ow">in</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'components'</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">kind</span><span class="p">,</span> <span class="n">shard_path</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s1">'kind'</span><span class="p">],</span> <span class="n">shard_paths</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="n">filter_component_state</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">_load</span><span class="p">(</span><span class="n">shard_path</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">state</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">kind</span> <span class="o">==</span> <span class="s1">'enc_wrapper'</span> <span class="ow">and</span> <span class="n">enc_wrapper_may_be_empty</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Shard </span><span class="si">{</span><span class="n">shard_path</span><span class="si">}</span><span class="s2"> has no weights usable for </span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1"># safetensors refuses shared/non-contiguous storage; components are small enough to copy.</span>
+        <span class="n">state</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">state</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s1">'dec_wrapper'</span> <span class="ow">and</span> <span class="s1">'to_logits.weight'</span> <span class="ow">in</span> <span class="n">state</span><span class="p">:</span>
+            <span class="n">meta</span><span class="p">[</span><span class="s1">'vocab_size'</span><span class="p">]</span> <span class="o">=</span> <span class="n">state</span><span class="p">[</span><span class="s1">'to_logits.weight'</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+        <span class="n">meta</span><span class="p">[</span><span class="s1">'file'</span><span class="p">]</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'components/</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s1">.safetensors'</span>
+        <span class="n">save_file</span><span class="p">(</span><span class="n">state</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">meta</span><span class="p">[</span><span class="s1">'file'</span><span class="p">]))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;40</span><span class="si">}</span><span class="s2"> ← </span><span class="si">{</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">shard_path</span><span class="p">)</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">state</span><span class="p">)</span><span class="si">}</span><span class="s2"> tensors)"</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">side</span><span class="p">,</span> <span class="n">side_toks</span> <span class="ow">in</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'tokenizers'</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">lang</span><span class="p">,</span> <span class="n">tok</span> <span class="ow">in</span> <span class="n">side_toks</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">ids</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">bos</span><span class="o">=</span><span class="n">tok</span><span class="p">[</span><span class="s1">'bos_token_id'</span><span class="p">],</span> <span class="n">eos</span><span class="o">=</span><span class="n">tok</span><span class="p">[</span><span class="s1">'eos_token_id'</span><span class="p">],</span>
+                       <span class="n">pad</span><span class="o">=</span><span class="n">tok</span><span class="p">[</span><span class="s1">'pad_token_id'</span><span class="p">],</span> <span class="n">unk</span><span class="o">=</span><span class="n">tok</span><span class="p">[</span><span class="s1">'unk_token_id'</span><span class="p">])</span>
+            <span class="n">save_tokenizer</span><span class="p">(</span><span class="n">vocab</span><span class="p">[(</span><span class="n">side</span><span class="p">,</span> <span class="n">lang</span><span class="p">)],</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">tok</span><span class="p">[</span><span class="s1">'dir'</span><span class="p">]),</span> <span class="n">ids</span><span class="p">,</span>
+                           <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">side</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">add_bos_eos</span><span class="o">=</span><span class="p">(</span><span class="n">side</span> <span class="o">==</span> <span class="s1">'src'</span><span class="p">))</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="s1">'config.json'</span><span class="p">),</span> <span class="s1">'w'</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">manifest</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">copy_code_files</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="n">with_hub</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">write_model_card</span><span class="p">(</span><span class="n">output_dir</span><span class="p">)</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Exported </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">manifest</span><span class="p">[</span><span class="s1">'components'</span><span class="p">])</span><span class="si">}</span><span class="s2"> components for </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">manifest</span><span class="p">[</span><span class="s1">'tasks'</span><span class="p">])</span><span class="si">}</span><span class="s2"> tasks "</span>
+          <span class="sa">f</span><span class="s2">"into </span><span class="si">{</span><span class="n">output_dir</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">manifest</span><span class="p">[</span><span class="s1">'tasks'</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: encoder=</span><span class="si">{</span><span class="n">t</span><span class="p">[</span><span class="s1">'encoder'</span><span class="p">]</span><span class="si">}</span><span class="s2"> decoder=</span><span class="si">{</span><span class="n">t</span><span class="p">[</span><span class="s1">'decoder'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="convert_checkpoint">
+<a class="viewcode-back" href="../../../../mammoth.hf_integration.html#mammoth.hf_integration.to_hf.convert_mammoth_to_hf.convert_checkpoint">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">convert_checkpoint</span><span class="p">(</span>
+    <span class="n">ckpt_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+    <span class="n">task</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">step</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Discover tasks from the checkpoint's stored opts and convert each one.</span>
+
+<span class="sd">    - multi-task checkpoint  → every task into output_dir/&lt;src&gt;-&lt;tgt&gt;/</span>
+<span class="sd">    - single-task checkpoint → flat into output_dir/</span>
+<span class="sd">    - task="src-tgt"         → only that task, same layout (a subdirectory on a multi-task</span>
+<span class="sd">                               checkpoint)</span>
+<span class="sd">    """</span>
+    <span class="n">prefix</span> <span class="o">=</span> <span class="n">resolve_prefix</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">step</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">_load</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">prefix</span><span class="si">}</span><span class="s1">_frame.pt'</span><span class="p">))</span>
+    <span class="n">all_pairs</span> <span class="o">=</span> <span class="n">_discover_tasks</span><span class="p">(</span><span class="n">frame</span><span class="p">[</span><span class="s1">'opts'</span><span class="p">])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">all_pairs</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"No tasks found in checkpoint opts at </span><span class="si">{</span><span class="n">ckpt_dir</span><span class="si">}</span><span class="s2">. "</span>
+            <span class="s2">"Checkpoint must contain opts.tasks with at least one src_tgt entry."</span>
+        <span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">task</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">src</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">tgt</span> <span class="o">=</span> <span class="n">task</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s1">'-'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">src</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">tgt</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--task must be of the form 'SRC-TGT', got: </span><span class="si">{</span><span class="n">task</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">all_pairs</span><span class="p">:</span>
+            <span class="n">available</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">t</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">all_pairs</span><span class="p">]</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"Task </span><span class="si">{</span><span class="n">task</span><span class="si">!r}</span><span class="s2"> not found in checkpoint. Available tasks: </span><span class="si">{</span><span class="n">available</span><span class="si">}</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="p">[(</span><span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">)]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="n">all_pairs</span>
+
+    <span class="n">use_subdirs</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_pairs</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span>
+    <span class="k">for</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">output_dir</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">tgt</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">if</span> <span class="n">use_subdirs</span> <span class="k">else</span> <span class="n">output_dir</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">=== Converting task </span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">-</span><span class="si">{</span><span class="n">tgt</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">out</span><span class="si">}</span><span class="s2"> ==="</span><span class="p">)</span>
+        <span class="n">convert</span><span class="p">(</span><span class="n">ckpt_dir</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">tgt</span><span class="p">,</span> <span class="n">out</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_parser</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Convert Mammoth checkpoint to HuggingFace format"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--checkpoint-dir'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">"Directory containing Mammoth shard files"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--output-dir'</span><span class="p">,</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">"Output directory. With --standalone on a multi-task checkpoint, "</span>
+                             <span class="s2">"one subdirectory per task is created (e.g. eng-spa/, eng-fra/)."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--task'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">"With --standalone: convert only this src-tgt pair (e.g. 'eng-spa'). "</span>
+                             <span class="s2">"Default: convert every task found in the checkpoint."</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--step'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                        <span class="n">help</span><span class="o">=</span><span class="s2">"Load a specific checkpoint step (e.g. --step 500). "</span>
+                             <span class="s2">"Default: best checkpoint, or last step if no best exists."</span><span class="p">)</span>
+    <span class="n">fmt</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">add_mutually_exclusive_group</span><span class="p">()</span>
+    <span class="n">fmt</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--modular'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">,</span>
+                     <span class="n">help</span><span class="o">=</span><span class="s2">"Default. Export each Mammoth component (embeddings, layer stacks, wrappers) "</span>
+                          <span class="s2">"once; models are assembled per task at load time by MammothHub."</span><span class="p">)</span>
+    <span class="n">fmt</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--standalone'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">,</span>
+                     <span class="n">help</span><span class="o">=</span><span class="s2">"Export each task as a separate, standalone HF model."</span><span class="p">)</span>
+    <span class="n">fmt</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s1">'--single-artifact'</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s1">'store_true'</span><span class="p">,</span>
+                     <span class="n">help</span><span class="o">=</span><span class="s2">"Bundle all tasks into a single HF directory with per-task shards."</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">parser</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">get_parser</span><span class="p">()</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">task</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">standalone</span><span class="p">:</span>
+        <span class="n">parser</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"--task only applies to --standalone; --modular and --single-artifact "</span>
+                     <span class="s2">"export every task"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">single_artifact</span><span class="p">:</span>
+        <span class="n">convert_multi_task_artifact</span><span class="p">(</span>
+            <span class="n">ckpt_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">checkpoint_dir</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">output_dir</span><span class="p">,</span>
+            <span class="n">step</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">step</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">args</span><span class="o">.</span><span class="n">standalone</span><span class="p">:</span>
+        <span class="n">convert_modular</span><span class="p">(</span>
+            <span class="n">ckpt_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">checkpoint_dir</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">output_dir</span><span class="p">,</span>
+            <span class="n">step</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">step</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">convert_checkpoint</span><span class="p">(</span>
+            <span class="n">ckpt_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">checkpoint_dir</span><span class="p">,</span>
+            <span class="n">output_dir</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">output_dir</span><span class="p">,</span>
+            <span class="n">task</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">task</span><span class="p">,</span>
+            <span class="n">step</span><span class="o">=</span><span class="n">args</span><span class="o">.</span><span class="n">step</span><span class="p">,</span>
+        <span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s1">'__main__'</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, HelsinkiNLP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -6,9 +6,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Index &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -397,47 +401,58 @@ window.runMermaid = runMermaid;</script>
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="attention_bridges.html">Attention Bridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -474,7 +489,9 @@ window.runMermaid = runMermaid;</script>
  | <a href="#E"><strong>E</strong></a>
  | <a href="#F"><strong>F</strong></a>
  | <a href="#G"><strong>G</strong></a>
+ | <a href="#H"><strong>H</strong></a>
  | <a href="#I"><strong>I</strong></a>
+ | <a href="#K"><strong>K</strong></a>
  | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
  | <a href="#N"><strong>N</strong></a>
@@ -498,6 +515,8 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="mammoth.html#mammoth.utils.optimizers.AdaFactorFairSeq">AdaFactorFairSeq (class in mammoth.utils.optimizers)</a>
 </li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ComponentPool.add_task">add_task() (mammoth.serving.ComponentPool method)</a>
+</li>
       <li><a href="mammoth.translation.html#mammoth.translate.DecodeStrategy.advance">advance() (mammoth.translate.DecodeStrategy method)</a>
 
       <ul>
@@ -512,9 +531,11 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="mammoth.html#mammoth.utils.optimizers.MultipleOptimizer.amp">amp (mammoth.utils.optimizers.MultipleOptimizer property)</a>
 </li>
-      <li><a href="mammoth.modules.html#mammoth.modules.attention_bridge.AttentionBridge">AttentionBridge (class in mammoth.modules.attention_bridge)</a>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.apply_rotary">apply_rotary() (in module mammoth.modules.transformer)</a>
 </li>
-      <li><a href="mammoth.modules.html#mammoth.modules.average_attn.AverageAttention">AverageAttention (class in mammoth.modules.average_attn)</a>
+      <li><a href="mammoth.serving.html#mammoth.serving.ArtifactSource">ArtifactSource (class in mammoth.serving)</a>
+</li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ComponentPool.available_tasks">available_tasks() (mammoth.serving.ComponentPool method)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -522,7 +543,7 @@ window.runMermaid = runMermaid;</script>
 <h2 id="B">B</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.modules.html#mammoth.modules.attention_bridge.BaseAttentionBridgeLayer">BaseAttentionBridgeLayer (class in mammoth.modules.attention_bridge)</a>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.KVCache.batch_size">batch_size (mammoth.modules.transformer.KVCache property)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.BeamSearch">BeamSearch (class in mammoth.translate)</a>
 </li>
@@ -530,7 +551,9 @@ window.runMermaid = runMermaid;</script>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.translation.html#mammoth.translate.DecodeStrategy.block_ngram_repeats">block_ngram_repeats() (mammoth.translate.DecodeStrategy method)</a>
 </li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.build_tokenizer">build_tokenizer() (mammoth.translate.translation_server.ServerModel method)</a>
+      <li><a href="mammoth.html#mammoth.model_builder.build_model">build_model() (in module mammoth.model_builder)</a>
+</li>
+      <li><a href="mammoth.html#mammoth.model_builder.build_xcoder">build_xcoder() (in module mammoth.model_builder)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -538,21 +561,27 @@ window.runMermaid = runMermaid;</script>
 <h2 id="C">C</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.TranslationServer.clone_model">clone_model() (mammoth.translate.translation_server.TranslationServer method)</a>
+      <li><a href="mammoth.serving.html#mammoth.serving.CheckpointSource">CheckpointSource (class in mammoth.serving)</a>
 </li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ComponentPool">ComponentPool (class in mammoth.serving)</a>
+</li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.convert_mammoth_to_hf.convert_checkpoint">convert_checkpoint() (in module mammoth.hf_integration.to_hf.convert_mammoth_to_hf)</a>
+</li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.convert_mammoth_to_hf.convert_modular">convert_modular() (in module mammoth.hf_integration.to_hf.convert_mammoth_to_hf)</a>
+</li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.convert_mammoth_to_hf.convert_multi_task_artifact">convert_multi_task_artifact() (in module mammoth.hf_integration.to_hf.convert_mammoth_to_hf)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.html#mammoth.models.NMTModel.count_parameters">count_parameters() (mammoth.models.NMTModel method)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.penalties.PenaltyBuilder.coverage_none">coverage_none() (mammoth.translate.penalties.PenaltyBuilder method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.translation.html#mammoth.translate.penalties.PenaltyBuilder.coverage_summary">coverage_summary() (mammoth.translate.penalties.PenaltyBuilder method)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.penalties.PenaltyBuilder.coverage_wu">coverage_wu() (mammoth.translate.penalties.PenaltyBuilder method)</a>
 </li>
-      <li><a href="mammoth.modules.html#mammoth.modules.average_attn.AverageAttention.cumulative_average">cumulative_average() (mammoth.modules.average_attn.AverageAttention method)</a>
-</li>
-      <li><a href="mammoth.modules.html#mammoth.modules.average_attn.AverageAttention.cumulative_average_mask">cumulative_average_mask() (mammoth.modules.average_attn.AverageAttention method)</a>
+      <li><a href="mammoth.serving.html#mammoth.serving.app.create_app">create_app() (in module mammoth.serving.app)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -560,13 +589,21 @@ window.runMermaid = runMermaid;</script>
 <h2 id="D">D</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.translation.html#mammoth.translate.DecodeStrategy">DecodeStrategy (class in mammoth.translate)</a>
+      <li><a href="mammoth.inputters.html#mammoth.inputters.vocab.HFTokenizerVocab.decode_token">decode_token() (mammoth.inputters.vocab.HFTokenizerVocab method)</a>
 </li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.detokenize">detokenize() (mammoth.translate.translation_server.ServerModel method)</a>
+      <li><a href="mammoth.inputters.html#mammoth.inputters.vocab.HFTokenizerVocab.decode_tokens">decode_tokens() (mammoth.inputters.vocab.HFTokenizerVocab method)</a>
+</li>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.DecoderBlock">DecoderBlock (class in mammoth.modules.transformer)</a>
+</li>
+      <li><a href="mammoth.translation.html#mammoth.translate.DecodeStrategy">DecodeStrategy (class in mammoth.translate)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.do_timeout">do_timeout() (mammoth.translate.translation_server.ServerModel method)</a>
+      <li><a href="mammoth.serving.html#mammoth.serving.default_path">default_path() (in module mammoth.serving)</a>
+</li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.model_downloader.download">download() (in module mammoth.hf_integration.to_hf.model_downloader)</a>
+</li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ComponentPool.downloaded_tasks">downloaded_tasks() (mammoth.serving.ComponentPool method)</a>
 </li>
       <li><a href="mammoth.inputters.html#mammoth.inputters.dataloader.DynamicDatasetIter">DynamicDatasetIter (class in mammoth.inputters.dataloader)</a>
 </li>
@@ -578,7 +615,7 @@ window.runMermaid = runMermaid;</script>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.html#mammoth.utils.Statistics.elapsed_time">elapsed_time() (mammoth.utils.Statistics method)</a>
 </li>
-      <li><a href="mammoth.modules.html#mammoth.modules.encoder.EncoderBase">EncoderBase (class in mammoth.modules.encoder)</a>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.EncoderBlock">EncoderBlock (class in mammoth.modules.transformer)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -592,51 +629,71 @@ window.runMermaid = runMermaid;</script>
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.html#mammoth.models.NMTModel.forward">forward() (mammoth.models.NMTModel method)</a>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.FeedForward">FeedForward (class in mammoth.modules.transformer)</a>
+</li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.modeling_mammoth.MammothForConditionalGeneration.forward">forward() (mammoth.hf_integration.to_hf.modeling_mammoth.MammothForConditionalGeneration method)</a>
 
       <ul>
-        <li><a href="mammoth.modules.html#mammoth.modules.attention_bridge.AttentionBridge.forward">(mammoth.modules.attention_bridge.AttentionBridge method)</a>
+        <li><a href="mammoth.html#mammoth.models.NMTModel.forward">(mammoth.models.NMTModel method)</a>
 </li>
-        <li><a href="mammoth.modules.html#mammoth.modules.average_attn.AverageAttention.forward">(mammoth.modules.average_attn.AverageAttention method)</a>
+        <li><a href="mammoth.modules.html#mammoth.modules.transformer.DecoderBlock.forward">(mammoth.modules.transformer.DecoderBlock method)</a>
 </li>
-        <li><a href="mammoth.modules.html#mammoth.modules.encoder.EncoderBase.forward">(mammoth.modules.encoder.EncoderBase method)</a>
+        <li><a href="mammoth.modules.html#mammoth.modules.transformer.EncoderBlock.forward">(mammoth.modules.transformer.EncoderBlock method)</a>
 </li>
-        <li><a href="mammoth.modules.html#mammoth.modules.mean_encoder.MeanEncoder.forward">(mammoth.modules.mean_encoder.MeanEncoder method)</a>
+        <li><a href="mammoth.modules.html#mammoth.modules.transformer.FeedForward.forward">(mammoth.modules.transformer.FeedForward method)</a>
 </li>
-        <li><a href="mammoth.modules.html#mammoth.modules.multi_headed_attn.MultiHeadedAttention.forward">(mammoth.modules.multi_headed_attn.MultiHeadedAttention method)</a>
+        <li><a href="mammoth.modules.html#mammoth.modules.transformer.MultiHeadAttention.forward">(mammoth.modules.transformer.MultiHeadAttention method)</a>
 </li>
-        <li><a href="mammoth.modules.html#mammoth.modules.position_ffn.PositionwiseFeedForward.forward">(mammoth.modules.position_ffn.PositionwiseFeedForward method)</a>
+        <li><a href="mammoth.modules.html#mammoth.modules.transformer.NativeTransformerWrapper.forward">(mammoth.modules.transformer.NativeTransformerWrapper method)</a>
 </li>
-        <li><a href="mammoth.modules.html#mammoth.modules.transformer_encoder.TransformerEncoder.forward">(mammoth.modules.transformer_encoder.TransformerEncoder method)</a>
+        <li><a href="mammoth.modules.html#mammoth.modules.transformer.RotaryEmbedding.forward">(mammoth.modules.transformer.RotaryEmbedding method)</a>
+</li>
+        <li><a href="mammoth.modules.html#mammoth.modules.transformer.TransformerStack.forward">(mammoth.modules.transformer.TransformerStack method)</a>
 </li>
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="mammoth.html#mammoth.model_builder.freeze_model_components">freeze_model_components() (in module mammoth.model_builder)</a>
+</li>
       <li><a href="mammoth.html#mammoth.utils.Statistics.from_loss_logits_target">from_loss_logits_target() (mammoth.utils.Statistics class method)</a>
 </li>
       <li><a href="mammoth.inputters.html#mammoth.inputters.dataloader.DynamicDatasetIter.from_opts">from_opts() (mammoth.inputters.dataloader.DynamicDatasetIter class method)</a>
-
-      <ul>
-        <li><a href="mammoth.modules.html#mammoth.modules.attention_bridge.AttentionBridge.from_opts">(mammoth.modules.attention_bridge.AttentionBridge class method)</a>
 </li>
-        <li><a href="mammoth.modules.html#mammoth.modules.mean_encoder.MeanEncoder.from_opts">(mammoth.modules.mean_encoder.MeanEncoder class method)</a>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.mammoth_hub.MammothHub.from_pretrained">from_pretrained() (mammoth.hf_integration.to_hf.mammoth_hub.MammothHub class method)</a>
 </li>
-        <li><a href="mammoth.modules.html#mammoth.modules.transformer_encoder.TransformerEncoder.from_opts">(mammoth.modules.transformer_encoder.TransformerEncoder class method)</a>
-</li>
-      </ul></li>
   </ul></td>
 </tr></table>
 
 <h2 id="G">G</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="mammoth.serving.html#mammoth.serving.GenerationSettings">GenerationSettings (class in mammoth.serving)</a>
+</li>
       <li><a href="mammoth.html#mammoth.utils.optimizers.get_base_optimizer">get_base_optimizer() (in module mammoth.utils.optimizers)</a>
+</li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.modeling_mammoth.MammothForConditionalGeneration.get_encoder">get_encoder() (mammoth.hf_integration.to_hf.modeling_mammoth.MammothForConditionalGeneration method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="mammoth.modules.html#mammoth.modules.layer_stack.StackXcoder.get_post_emb_norm_by_lang">get_post_emb_norm_by_lang() (mammoth.modules.layer_stack.StackXcoder method)</a>
+</li>
       <li><a href="mammoth.translation.html#mammoth.translate.GNMTGlobalScorer">GNMTGlobalScorer (class in mammoth.translate)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.GreedySearch">GreedySearch (class in mammoth.translate)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="H">H</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="mammoth.serving.html#mammoth.serving.ModelSource.has_component">has_component() (mammoth.serving.ModelSource method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="mammoth.serving.html#mammoth.serving.HFSource">HFSource (class in mammoth.serving)</a>
+</li>
+      <li><a href="mammoth.inputters.html#mammoth.inputters.vocab.HFTokenizerVocab">HFTokenizerVocab (class in mammoth.inputters.vocab)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -655,8 +712,12 @@ window.runMermaid = runMermaid;</script>
 </li>
       </ul></li>
   </ul></td>
+</tr></table>
+
+<h2 id="K">K</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.modules.html#mammoth.modules.attention_bridge.BaseAttentionBridgeLayer.is_fixed_length">is_fixed_length (mammoth.modules.attention_bridge.BaseAttentionBridgeLayer property)</a>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.KVCache">KVCache (class in mammoth.modules.transformer)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -664,6 +725,8 @@ window.runMermaid = runMermaid;</script>
 <h2 id="L">L</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.LayerCache">LayerCache (class in mammoth.modules.transformer)</a>
+</li>
       <li><a href="mammoth.html#mammoth.utils.optimizers.SubOptimizer.learning_rate">learning_rate() (mammoth.utils.optimizers.SubOptimizer method)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.penalties.PenaltyBuilder.length_average">length_average() (mammoth.translate.penalties.PenaltyBuilder method)</a>
@@ -672,13 +735,25 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.penalties.PenaltyBuilder.length_wu">length_wu() (mammoth.translate.penalties.PenaltyBuilder method)</a>
 </li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.mammoth_hub.MammothHub.list_components">list_components() (mammoth.hf_integration.to_hf.mammoth_hub.MammothHub static method)</a>
+</li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.mammoth_hub.MammothHub.list_tasks">list_tasks() (mammoth.hf_integration.to_hf.mammoth_hub.MammothHub static method)</a>
+</li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ModelSource.load_component">load_component() (mammoth.serving.ModelSource method)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.TranslationServer.list_models">list_models() (mammoth.translate.translation_server.TranslationServer method)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.TranslationServer.load_model">load_model() (mammoth.translate.translation_server.TranslationServer method)</a>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.inference.load_model">load_model() (in module mammoth.hf_integration.to_hf.inference)</a>
 </li>
       <li><a href="mammoth.html#mammoth.utils.optimizers.MultipleOptimizer.load_state_dict">load_state_dict() (mammoth.utils.optimizers.MultipleOptimizer method)</a>
+</li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ModelSource.load_tokenizer">load_tokenizer() (mammoth.serving.ModelSource method)</a>
+</li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ComponentPool.loaded_components">loaded_components() (mammoth.serving.ComponentPool method)</a>
+</li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ComponentPool.loaded_tasks">loaded_tasks() (mammoth.serving.ComponentPool method)</a>
+</li>
+      <li><a href="mammoth.serving.html#mammoth.serving.LoadedTask">LoadedTask (class in mammoth.serving)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.Translation.log">log() (mammoth.translate.Translation method)</a>
 </li>
@@ -699,29 +774,23 @@ window.runMermaid = runMermaid;</script>
         <li><a href="mammoth.html#module-mammoth.utils.optimizers">module</a>
 </li>
       </ul></li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.configuration_mammoth.MammothConfig">MammothConfig (class in mammoth.hf_integration.to_hf.configuration_mammoth)</a>
+</li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.modeling_mammoth.MammothForConditionalGeneration">MammothForConditionalGeneration (class in mammoth.hf_integration.to_hf.modeling_mammoth)</a>
+</li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.mammoth_hub.MammothHub">MammothHub (class in mammoth.hf_integration.to_hf.mammoth_hub)</a>
+</li>
       <li><a href="mammoth.html#mammoth.utils.Statistics.materialize">materialize() (mammoth.utils.Statistics method)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.maybe_convert_align">maybe_convert_align() (mammoth.translate.translation_server.ServerModel method)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.maybe_detokenize">maybe_detokenize() (mammoth.translate.translation_server.ServerModel method)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.maybe_detokenize_with_align">maybe_detokenize_with_align() (mammoth.translate.translation_server.ServerModel method)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.maybe_postprocess">maybe_postprocess() (mammoth.translate.translation_server.ServerModel method)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.maybe_preprocess">maybe_preprocess() (mammoth.translate.translation_server.ServerModel method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.maybe_tokenize">maybe_tokenize() (mammoth.translate.translation_server.ServerModel method)</a>
-</li>
       <li><a href="mammoth.translation.html#mammoth.translate.DecodeStrategy.maybe_update_forbidden_tokens">maybe_update_forbidden_tokens() (mammoth.translate.DecodeStrategy method)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.DecodeStrategy.maybe_update_target_prefix">maybe_update_target_prefix() (mammoth.translate.DecodeStrategy method)</a>
 </li>
-      <li><a href="mammoth.modules.html#mammoth.modules.mean_encoder.MeanEncoder">MeanEncoder (class in mammoth.modules.mean_encoder)</a>
-</li>
       <li><a href="mammoth.inputters.html#mammoth.inputters.vocab.Vocab.merge">merge() (mammoth.inputters.vocab.Vocab class method)</a>
+</li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ModelSource">ModelSource (class in mammoth.serving)</a>
 </li>
       <li>
     module
@@ -730,7 +799,7 @@ window.runMermaid = runMermaid;</script>
         <li><a href="mammoth.html#module-mammoth.utils.optimizers">mammoth.utils.optimizers</a>
 </li>
       </ul></li>
-      <li><a href="mammoth.modules.html#mammoth.modules.multi_headed_attn.MultiHeadedAttention">MultiHeadedAttention (class in mammoth.modules.multi_headed_attn)</a>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.MultiHeadAttention">MultiHeadAttention (class in mammoth.modules.transformer)</a>
 </li>
       <li><a href="mammoth.html#mammoth.utils.optimizers.MultipleOptimizer">MultipleOptimizer (class in mammoth.utils.optimizers)</a>
 </li>
@@ -740,6 +809,8 @@ window.runMermaid = runMermaid;</script>
 <h2 id="N">N</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.NativeTransformerWrapper">NativeTransformerWrapper (class in mammoth.modules.transformer)</a>
+</li>
       <li><a href="mammoth.html#mammoth.models.NMTModel">NMTModel (class in mammoth.models)</a>
 </li>
   </ul></td>
@@ -748,11 +819,17 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="mammoth.html#mammoth.utils.optimizers.noamwd_decay">noamwd_decay() (in module mammoth.utils.optimizers)</a>
 </li>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.NativeTransformerWrapper.num_layers">num_layers (mammoth.modules.transformer.NativeTransformerWrapper property)</a>
+</li>
   </ul></td>
 </tr></table>
 
 <h2 id="O">O</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="mammoth.serving.html#mammoth.serving.open_source">open_source() (in module mammoth.serving)</a>
+</li>
+  </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.html#mammoth.utils.Statistics.output">output() (mammoth.utils.Statistics method)</a>
 </li>
@@ -764,21 +841,13 @@ window.runMermaid = runMermaid;</script>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.inputters.html#mammoth.inputters.dataset.ParallelCorpus">ParallelCorpus (class in mammoth.inputters.dataset)</a>
 </li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.parse_opt">parse_opt() (mammoth.translate.translation_server.ServerModel method)</a>
-</li>
       <li><a href="mammoth.translation.html#mammoth.translate.penalties.PenaltyBuilder">PenaltyBuilder (class in mammoth.translate.penalties)</a>
-</li>
-      <li><a href="mammoth.modules.html#mammoth.modules.position_ffn.PositionwiseFeedForward">PositionwiseFeedForward (class in mammoth.modules.position_ffn)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.postprocess">postprocess() (mammoth.translate.translation_server.ServerModel method)</a>
-</li>
       <li><a href="mammoth.html#mammoth.utils.Statistics.ppl">ppl() (mammoth.utils.Statistics method)</a>
 </li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.TranslationServer.preload_model">preload_model() (mammoth.translate.translation_server.TranslationServer method)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.preprocess">preprocess() (mammoth.translate.translation_server.ServerModel method)</a>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.push_to_hub.push">push() (in module mammoth.hf_integration.to_hf.push_to_hub)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -786,15 +855,23 @@ window.runMermaid = runMermaid;</script>
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.rebuild_seg_packages">rebuild_seg_packages() (mammoth.translate.translation_server.ServerModel method)</a>
+      <li><a href="mammoth.serving.html#mammoth.serving.ModelSource.record_download">record_download() (mammoth.serving.ModelSource method)</a>
+</li>
+      <li><a href="mammoth.serving.html#mammoth.serving.ComponentPool.remove_task">remove_task() (mammoth.serving.ComponentPool method)</a>
+</li>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.KVCache.reorder_beams">reorder_beams() (mammoth.modules.transformer.KVCache method)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.DecodeStrategy.reorder_cache">reorder_cache() (mammoth.translate.DecodeStrategy method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.html#mammoth.utils.optimizers.rsqrt_decay">rsqrt_decay() (in module mammoth.utils.optimizers)</a>
+      <li><a href="mammoth.html#mammoth.model_builder.resolve_frozen_components">resolve_frozen_components() (in module mammoth.model_builder)</a>
 </li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.TranslationServer.run">run() (mammoth.translate.translation_server.TranslationServer method)</a>
+      <li><a href="mammoth.serving.html#mammoth.serving.resolve_task">resolve_task() (in module mammoth.serving)</a>
+</li>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.RotaryEmbedding">RotaryEmbedding (class in mammoth.modules.transformer)</a>
+</li>
+      <li><a href="mammoth.html#mammoth.utils.optimizers.rsqrt_decay">rsqrt_decay() (in module mammoth.utils.optimizers)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -804,20 +881,14 @@ window.runMermaid = runMermaid;</script>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.translation.html#mammoth.translate.greedy_search.sample_with_temperature">sample_with_temperature() (in module mammoth.translate.greedy_search)</a>
 </li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel">ServerModel (class in mammoth.translate.translation_server)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModelError">ServerModelError</a>
-</li>
       <li><a href="mammoth.inputters.html#mammoth.inputters.dataloader.SimpleLookAheadBucketing">SimpleLookAheadBucketing (class in mammoth.inputters.dataloader)</a>
 </li>
       <li><a href="mammoth.modules.html#mammoth.modules.layer_stack.StackXcoder">StackXcoder (class in mammoth.modules.layer_stack)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.TranslationServer.start">start() (mammoth.translate.translation_server.TranslationServer method)</a>
-</li>
       <li><a href="mammoth.html#mammoth.utils.optimizers.MultipleOptimizer.state_dict">state_dict() (mammoth.utils.optimizers.MultipleOptimizer method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.html#mammoth.utils.Statistics">Statistics (class in mammoth.utils)</a>
 </li>
       <li><a href="mammoth.html#mammoth.utils.optimizers.AdaFactorFairSeq.step">step() (mammoth.utils.optimizers.AdaFactorFairSeq method)</a>
@@ -838,35 +909,37 @@ window.runMermaid = runMermaid;</script>
 </li>
       <li><a href="mammoth.html#mammoth.utils.Statistics.tflops">tflops() (mammoth.utils.Statistics method)</a>
 </li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.Timer">Timer (class in mammoth.translate.translation_server)</a>
+      <li><a href="mammoth.inputters.html#mammoth.inputters.vocab.HFTokenizerVocab.tokenize">tokenize() (mammoth.inputters.vocab.HFTokenizerVocab method)</a>
 </li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.to_gpu">to_gpu() (mammoth.translate.translation_server.ServerModel method)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.tokenize">tokenize() (mammoth.translate.translation_server.ServerModel method)</a>
-</li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.ServerModel.tokenizer_marker">tokenizer_marker() (mammoth.translate.translation_server.ServerModel method)</a>
+      <li><a href="mammoth.inputters.html#mammoth.inputters.vocab.HFTokenizerVocab.tokenize_example">tokenize_example() (mammoth.inputters.vocab.HFTokenizerVocab method)</a>
 </li>
       <li><a href="mammoth.html#mammoth.Trainer.train">train() (mammoth.Trainer method)</a>
 </li>
       <li><a href="mammoth.html#mammoth.Trainer">Trainer (class in mammoth)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.html#mammoth.utils.optimizers.MultipleOptimizer.training_step">training_step (mammoth.utils.optimizers.MultipleOptimizer property)</a>
 
       <ul>
         <li><a href="mammoth.html#mammoth.utils.optimizers.SubOptimizer.training_step">(mammoth.utils.optimizers.SubOptimizer property)</a>
 </li>
       </ul></li>
-      <li><a href="mammoth.modules.html#mammoth.modules.transformer_encoder.TransformerEncoder">TransformerEncoder (class in mammoth.modules.transformer_encoder)</a>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="mammoth.modules.html#mammoth.modules.transformer.TransformerStack">TransformerStack (class in mammoth.modules.transformer)</a>
 </li>
+      <li><a href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.inference.translate">translate() (in module mammoth.hf_integration.to_hf.inference)</a>
+
+      <ul>
+        <li><a href="mammoth.serving.html#mammoth.serving.TranslationEngine.translate">(mammoth.serving.TranslationEngine method)</a>
+</li>
+      </ul></li>
       <li><a href="mammoth.translation.html#mammoth.translate.Translator.translate_batch">translate_batch() (mammoth.translate.Translator method)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.Translation">Translation (class in mammoth.translate)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.TranslationBuilder">TranslationBuilder (class in mammoth.translate)</a>
 </li>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.TranslationServer">TranslationServer (class in mammoth.translate.translation_server)</a>
+      <li><a href="mammoth.serving.html#mammoth.serving.TranslationEngine">TranslationEngine (class in mammoth.serving)</a>
 </li>
       <li><a href="mammoth.translation.html#mammoth.translate.Translator">Translator (class in mammoth.translate)</a>
 </li>
@@ -876,18 +949,16 @@ window.runMermaid = runMermaid;</script>
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="mammoth.translate.translation_server.html#mammoth.translate.translation_server.TranslationServer.unload_model">unload_model() (mammoth.translate.translation_server.TranslationServer method)</a>
-</li>
       <li><a href="mammoth.html#mammoth.utils.Statistics.update">update() (mammoth.utils.Statistics method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.translation.html#mammoth.translate.DecodeStrategy.update_finished">update_finished() (mammoth.translate.DecodeStrategy method)</a>
 
       <ul>
         <li><a href="mammoth.translation.html#mammoth.translate.GreedySearch.update_finished">(mammoth.translate.GreedySearch method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="mammoth.translation.html#mammoth.translate.DecodeStrategy.update_finished_in_cache">update_finished_in_cache() (mammoth.translate.DecodeStrategy method)</a>
 </li>
   </ul></td>

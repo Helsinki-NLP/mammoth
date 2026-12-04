@@ -1,3 +1,5 @@
+# Exporting to Hugging Face
+
 We provide scripts to convert Mammoth pre-trained models to Hugging Face Model Hub compatible format, so users can download Mammoth models from Model Hub for inference without setting up Mammoth.
 
 **This guide covers:** model conversion → pushing to Hub → running inference → downloading locally.
@@ -12,15 +14,28 @@ Mammoth uses **separate source and target vocabularies**, so each artifact conta
 
 ## Model Conversion
 
+`mammoth_export_hf` writes one of three formats; the flags are mutually exclusive:
+
+| Flag | Format |
+|---|---|
+| `--modular` (default) | Every component stored once; a model is assembled per task at load time ([Modular](#modular)) |
+| `--standalone` | One standalone Hugging Face model per task ([Single-Task Model](#single-task-model), [Per-Task Standalone](#per-task-standalone)) |
+| `--single-artifact` | All tasks in one directory, one weight file per task ([Single Artifact](#single-artifact)) |
+
+`--task` selects one task and only works with `--standalone`.
+
 ### Single-Task Model
 
 If the pre-trained Mammoth model has only one task, you can convert it into a standalone NMT model:
 
 ```bash
-python mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py \
+mammoth_export_hf \
   --checkpoint-dir <path> \
-  --output-dir <path>
+  --output-dir <path> \
+  --standalone
 ```
+
+Without `--standalone`, a single-task model is exported in the modular format, like a multi-task one.
 
 By default, the script loads the best checkpoint (`_best_frame.pt`) if one exists; otherwise it falls back to the checkpoint with the highest step number. You can also use `--step` to load a specific checkpoint step.
 
@@ -32,15 +47,15 @@ hf_single_task_model/
 ├── config.json                   # model architecture hyperparameters (HF format)
 ├── configuration_mammoth.py      # custom HF Config class definition for Mammoth
 ├── generation_config.json        # special token ids (bos/eos/pad/decoder start) for generate()
+├── inference.py                  # command-line / Python inference script (see Inference below)
 ├── model.safetensors             # model weights
+├── model_downloader.py           # download script (see Download Models for Local Use below)
 ├── modeling_mammoth.py           # custom HF Model class (forward pass and generate)
 ├── native_transformer.py         # vendored: self-contained copy of Mammoth's native transformer modules
 ├── src_tokenizer/                # source language tokenizer
-│   ├── special_tokens_map.json   # maps special token names to their string values
 │   ├── tokenizer_config.json     # tokenizer class and settings
 │   └── tokenizer.json            # full vocabulary and tokenization rules
 └── tgt_tokenizer/                # target language tokenizer (same structure as above)
-    ├── special_tokens_map.json
     ├── tokenizer_config.json
     └── tokenizer.json
 ```
@@ -49,17 +64,18 @@ hf_single_task_model/
 
 If the pre-trained Mammoth model has more than one task, there are three approaches:
 
-- **Modular** — Every Mammoth component (language embedding, encoder/decoder layer stack, wrapper) is stored once; a model is assembled at load time from the components a task needs, exactly like Mammoth inference does. Shared components are not duplicated, and users can combine components into untrained (zero-shot) directions.
+- **Modular** (default) — Every Mammoth component (language embedding, encoder/decoder layer stack, wrapper) is stored once; a model is assembled at load time from the components a task needs, exactly like Mammoth inference does. Shared components are not duplicated, and users can combine components into untrained (zero-shot) directions.
 - **Per-task standalone** — Each task is converted as a separate, standalone model.
 - **Single artifact** — All tasks are bundled into one artifact; users specify `--task` to select the model for inference. Shared components are copied into every task's weight file.
 
 #### Modular
 
+This is the default format; `--modular` may be given but is not needed:
+
 ```bash
-python mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py \
+mammoth_export_hf \
   --checkpoint-dir <path> \
-  --output-dir <path> \
-  --modular
+  --output-dir <path>
 ```
 
 The output directory will have the following structure:
@@ -69,17 +85,19 @@ hf_modular/
 ├── README.md                          # model card: trained tasks and usage
 ├── config.json                        # manifest: architecture, components, tokenizers, trained tasks
 ├── configuration_mammoth.py
+├── inference.py
 ├── mammoth_hub.py                     # entry point: assembles a model from components
+├── model_downloader.py
 ├── modeling_mammoth.py
 ├── native_transformer.py
 ├── components/                        # each component stored once, whichever tasks share it
-│   ├── src_emb__eng.safetensors       # source embedding per language
-│   ├── tgt_emb__spa.safetensors       # target embedding per language
+│   ├── src_emb__eng.safetensors       # source embedding per language (+ its post-embedding norm)
+│   ├── tgt_emb__spa.safetensors       # target embedding per language (+ its post-embedding norm)
 │   ├── enc__0__eng.safetensors        # encoder layer stack <index>__<xcoder_id>
 │   ├── enc__1__all.safetensors
 │   ├── dec__0__spa.safetensors        # decoder layer stack <index>__<xcoder_id>
-│   ├── enc_wrapper__eng__all.safetensors   # post_emb_norm for an encoder path
-│   ├── dec_wrapper__spa__all.safetensors   # post_emb_norm + to_logits for a decoder path
+│   ├── enc_wrapper__eng__all.safetensors   # encoder path: no parameters
+│   ├── dec_wrapper__spa__all.safetensors   # decoder path: to_logits
 │   └── ...
 └── tokenizers/
     ├── src/eng/                       # one tokenizer per side and language
@@ -96,16 +114,17 @@ model = MammothHub.from_pretrained("org/repo", src="deu", tgt="fra",
 MammothHub.list_tasks("org/repo"); MammothHub.list_components("org/repo")
 ```
 
-Only the components the model needs are downloaded. **Limitation:** the wrapper modules (`post_emb_norm`, `to_logits`) are trained per complete encoder/decoder path, so an encoder path and a decoder path can only be used if some trained task used them. Any trained encoder path can be combined with any trained decoder path; a path no task trained (e.g. a new mix of layer stacks) is rejected with an error listing the trained paths. Adapters are not exported.
+Only the components the model needs are downloaded. **Limitation:** the wrapper modules (`to_logits`) are trained per complete encoder/decoder path, so an encoder path and a decoder path can only be used if some trained task used them. Any trained encoder path can be combined with any trained decoder path; a path no task trained (e.g. a new mix of layer stacks) is rejected with an error listing the trained paths. Adapters are not exported.
 
 #### Per-Task Standalone
 
 Each task is converted as a standalone model (same structure as single-task above). By default, the script converts all tasks:
 
 ```bash
-python mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py \
+mammoth_export_hf \
   --checkpoint-dir <path> \
-  --output-dir <path>
+  --output-dir <path> \
+  --standalone
 ```
 
 Each task gets its own subdirectory:
@@ -117,28 +136,28 @@ hf_multi_task/
 │   ├── config.json
 │   ├── configuration_mammoth.py
 │   ├── generation_config.json
+│   ├── inference.py
 │   ├── model.safetensors
+│   ├── model_downloader.py
 │   ├── modeling_mammoth.py
 │   ├── native_transformer.py
 │   ├── src_tokenizer/
-│   │   ├── special_tokens_map.json
 │   │   ├── tokenizer_config.json
 │   │   └── tokenizer.json
 │   └── tgt_tokenizer/
-│       ├── special_tokens_map.json
 │       ├── tokenizer_config.json
 │       └── tokenizer.json
 └── task2/                        # same structure as task1
     └── ...
 ```
 
-Use the `--task` flag to convert only a specific task:
+Use the `--task` flag to convert only a specific task. The output still goes into the task's subdirectory (`<output-dir>/eng-spa/`):
 
 ```bash
-python mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py \
+mammoth_export_hf \
   --checkpoint-dir <path> \
   --output-dir <path> \
-  --task eng-spa
+  --standalone --task eng-spa
 ```
 
 #### Single Artifact
@@ -146,7 +165,7 @@ python mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py \
 All submodels are bundled into one artifact:
 
 ```bash
-python mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py \
+mammoth_export_hf \
   --checkpoint-dir <path> \
   --output-dir <path> \
   --single-artifact
@@ -159,16 +178,16 @@ hf_single_artifact/
 ├── README.md                         # model card: available tasks and usage
 ├── config.json                       # manifest: per-task architecture config for all tasks
 ├── configuration_mammoth.py
+├── inference.py
 ├── mammoth_hub.py                    # entry point: routes inference to the correct task
+├── model_downloader.py
 ├── modeling_mammoth.py
 ├── native_transformer.py
 ├── bul-eng.safetensors               # weights for bul-eng (one .safetensors per task)
 ├── bul-eng_src_tokenizer/            # source tokenizer for bul-eng
-│   ├── special_tokens_map.json
 │   ├── tokenizer_config.json
 │   └── tokenizer.json
 ├── bul-eng_tgt_tokenizer/            # target tokenizer for bul-eng
-│   ├── special_tokens_map.json
 │   ├── tokenizer_config.json
 │   └── tokenizer.json
 ├── task2.safetensors                 # same pattern repeated for task2
@@ -180,7 +199,7 @@ hf_single_artifact/
 ## Push the Converted Model to Model Hub
 
 ```bash
-python mammoth/hf_integration/to_hf/push_to_hub.py \
+mammoth_upload \
   --model-dir <path> \
   --repo-id <org/model-name> \
   [--private] \
@@ -189,9 +208,11 @@ python mammoth/hf_integration/to_hf/push_to_hub.py \
 
 This script uploads the entire directory, so it works for single-task, multi-task, single-artifact, and modular models alike.
 
-Every converted directory contains a `README.md` model card, generated from its `config.json`. It is the page users see on the Hub: a self-contained guide listing the trained tasks with ready-to-run commands. The converter cannot know the repo id, so the card uses a `<repo_id>` placeholder; `push_to_hub.py` fills in `--repo-id` before uploading. Edit the README before pushing if you want to add details such as training data, evaluation scores or a license.
+Every converted directory contains a `README.md` model card, generated from its `config.json`. It is the page users see on the Hub: a self-contained guide listing the trained tasks with ready-to-run commands. The converter cannot know the repo id, so the card uses a `<repo_id>` placeholder; `mammoth_upload` fills in `--repo-id` before uploading. Edit the README before pushing if you want to add details such as training data, evaluation scores or a license.
 
 ## Inference
+
+This section is for running a converted model. If you have MAMMOTH installed and the original checkpoint, you can translate with `mammoth_translate` directly instead (see the [quickstart](quickstart.md)).
 
 No Mammoth installation is required. Set up a fresh environment with the minimum dependencies:
 
@@ -256,7 +277,9 @@ print(translate(src_tok, tgt_tok, model, ["Helsinki is the capital of Finland."]
 
 ## Download Models for Local Use
 
-By default, Hugging Face Transformers downloads the model to its cache directory. To download the model to a specific path for repeated use, use `model_downloader.py`, which is also shipped in every artifact:
+By default, Hugging Face Transformers downloads the model to its cache directory. To download the model to a specific path for repeated use, use `model_downloader.py`, which is also shipped in every artifact. If you have MAMMOTH installed, `mammoth_download` takes the same options and needs no separate download.
+
+Without MAMMOTH, fetch the script first:
 
 ```bash
 hf download <repo_id_on_HF> model_downloader.py --local-dir .

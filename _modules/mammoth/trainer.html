@@ -6,9 +6,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>mammoth.trainer &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="../../_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -397,47 +401,58 @@ window.runMermaid = runMermaid;</script>
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../ref.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../../FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../attention_bridges.html">Attention Bridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../../prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../options/train.html">Train</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../mammoth.html">Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -488,6 +503,8 @@ window.runMermaid = runMermaid;</script>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.utils.loss</span><span class="w"> </span><span class="kn">import</span> <span class="n">build_loss_function</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.utils.statistics</span><span class="w"> </span><span class="kn">import</span> <span class="n">Statistics</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.utils.flops</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_transformer_flops</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.distributed.components</span><span class="w"> </span><span class="kn">import</span> <span class="n">Side</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.model_builder</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_ff_mult</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.inputters.vocab</span><span class="w"> </span><span class="kn">import</span> <span class="n">HFTokenizerVocab</span>
 
 <span class="k">try</span><span class="p">:</span>
@@ -583,8 +600,14 @@ window.runMermaid = runMermaid;</script>
     <span class="n">dropout_steps</span> <span class="o">=</span> <span class="n">opts</span><span class="o">.</span><span class="n">dropout_steps</span>
     <span class="n">gpu_verbose_level</span> <span class="o">=</span> <span class="n">opts</span><span class="o">.</span><span class="n">gpu_verbose_level</span>
 
+    <span class="n">best_metric</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'metric_for_best_model'</span><span class="p">,</span> <span class="s1">'mean_ppl'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">best_metric</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'mean_bleu'</span><span class="p">,</span> <span class="s1">'mean_chrf'</span><span class="p">):</span>
+        <span class="n">needed</span> <span class="o">=</span> <span class="n">best_metric</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'_'</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">needed</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">valid_metrics</span> <span class="ow">or</span> <span class="p">[]):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"--metric_for_best_model </span><span class="si">{</span><span class="n">best_metric</span><span class="si">}</span><span class="s2"> requires '</span><span class="si">{</span><span class="n">needed</span><span class="si">}</span><span class="s2">' in --valid_metrics"</span><span class="p">)</span>
+
     <span class="n">earlystopper</span> <span class="o">=</span> <span class="p">(</span>
-        <span class="n">mammoth</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">EarlyStopping</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">early_stopping</span><span class="p">,</span> <span class="n">scorers</span><span class="o">=</span><span class="n">mammoth</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">scorers_from_opts</span><span class="p">(</span><span class="n">opts</span><span class="p">))</span>
+        <span class="n">mammoth</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">EarlyStopping</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">early_stopping</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">early_stopping</span> <span class="o">&gt;</span> <span class="mi">0</span>
         <span class="k">else</span> <span class="kc">None</span>
     <span class="p">)</span>
@@ -595,7 +618,8 @@ window.runMermaid = runMermaid;</script>
         <span class="s1">'enc_layers'</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">enc_layers</span><span class="p">)</span> <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">enc_layers</span> <span class="k">else</span> <span class="mi">6</span><span class="p">,</span>
         <span class="s1">'dec_layers'</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">dec_layers</span><span class="p">)</span> <span class="k">if</span> <span class="n">opts</span><span class="o">.</span><span class="n">dec_layers</span> <span class="k">else</span> <span class="mi">6</span><span class="p">,</span>
         <span class="s1">'vocab_size'</span><span class="p">:</span> <span class="n">opts</span><span class="o">.</span><span class="n">tgt_vocab_size</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="s1">'ff_mult'</span><span class="p">:</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'ff_mult'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="mf">4.0</span> <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="s1">'ff_activation'</span><span class="p">,</span> <span class="s1">'swiglu'</span><span class="p">)</span> <span class="o">==</span> <span class="s1">'gelu'</span> <span class="k">else</span> <span class="mf">2.67</span><span class="p">),</span>
+        <span class="s1">'enc_ff_mult'</span><span class="p">:</span> <span class="n">resolve_ff_mult</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">Side</span><span class="o">.</span><span class="n">encoder</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
+        <span class="s1">'dec_ff_mult'</span><span class="p">:</span> <span class="n">resolve_ff_mult</span><span class="p">(</span><span class="n">opts</span><span class="p">,</span> <span class="n">Side</span><span class="o">.</span><span class="n">decoder</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span>
         <span class="s1">'use_glu'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">}</span>
 
@@ -975,9 +999,9 @@ window.runMermaid = runMermaid;</script>
                             <span class="n">step</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_data_state</span><span class="p">,</span> <span class="n">valid_stats</span><span class="p">,</span> <span class="n">device_context</span><span class="p">,</span> <span class="n">moving_average</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">moving_average</span>
                         <span class="p">)</span>
 
-                <span class="c1"># Early stopping: driven by aggregated is_new_best from model_saver so that</span>
-                <span class="c1"># all tasks across all GPUs inform the patience counter, not just the master's</span>
-                <span class="c1"># local tasks. Master keeps count, then broadcasts stop decision.</span>
+                <span class="c1"># Early stopping: driven by is_new_best from model_saver (--metric_for_best_model,</span>
+                <span class="c1"># averaged over all tasks on all GPUs), so stopping and best-checkpoint selection</span>
+                <span class="c1"># always agree. Master keeps count, then broadcasts stop decision.</span>
                 <span class="n">should_stop</span> <span class="o">=</span> <span class="kc">False</span>
                 <span class="k">if</span> <span class="n">device_context</span><span class="o">.</span><span class="n">is_master</span><span class="p">():</span>
                     <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">earlystopper</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">model_saver</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>

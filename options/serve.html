@@ -1,0 +1,260 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serve &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9d8fcbe7" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Build vocab" href="build_vocab.html" />
+    <link rel="prev" title="Translate" href="translate.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            MAMMOTH
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translate.html">Translate</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Serve</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_serve-named-arguments">Named Arguments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_serve-file-mode-translate-a-file-and-exit-instead-of-starting-the-server">file mode (translate a file and exit instead of starting the server)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_serve-generation-defaults-requests-may-lower-max_new_tokens-or-change-num_beams">generation defaults (requests may lower max_new_tokens or change num_beams)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTING.html">Contributors</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">MAMMOTH</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Serve</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/options/serve.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="serve">
+<h1>Serve<a class="headerlink" href="#serve" title="Link to this heading"></a></h1>
+<p><p>mammoth_serve: run a local Mammoth translation server.</p>
+<blockquote>
+<div><p>mammoth_serve –model path/to/checkpoint_dir                 # training checkpoint
+mammoth_serve –model ./model                                # folder made by mammoth_download
+mammoth_serve –model org/mammoth-modular –tasks eng-spa,deu-fra
+mammoth_serve –model path/to/checkpoint_dir –tasks eng-spa –src in.txt.gz –output out.txt</p>
+</div></blockquote>
+<p>–model takes a training checkpoint directory or any HF export (modular, –single-artifact
+bundle, standalone; local directory or Hub repo id). By default only directions whose files
+are already on disk are loaded, so a folder made by mammoth_download serves what was
+downloaded into it, and nothing is downloaded at start. Other directions can be loaded
+(and, if needed, downloaded) later from the web page or with POST /api/tasks.
+API: see mammoth/serving/app.py.</p>
+<p>With –src the server does not start: the file is translated with the one direction in
+–tasks and the command exits. One segment per line, as in training data; the output has
+exactly one line per input line, in order (empty lines stay empty).</p>
+</p>
+<div class="highlight-default notranslate" id="mammoth_serve"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">mammoth_serve</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="o">--</span><span class="n">model</span> <span class="n">MODEL</span> <span class="p">[</span><span class="o">--</span><span class="n">tasks</span> <span class="n">TASKS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">step</span> <span class="n">STEP</span><span class="p">]</span>
+                     <span class="p">[</span><span class="o">--</span><span class="n">device</span> <span class="n">DEVICE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">dtype</span> <span class="p">{</span><span class="n">bf16</span><span class="p">,</span><span class="n">fp16</span><span class="p">,</span><span class="n">fp32</span><span class="p">}]</span>
+                     <span class="p">[</span><span class="o">--</span><span class="n">threads</span> <span class="n">THREADS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">host</span> <span class="n">HOST</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">port</span> <span class="n">PORT</span><span class="p">]</span>
+                     <span class="p">[</span><span class="o">--</span><span class="n">src</span> <span class="n">SRC</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">OUTPUT</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">num</span><span class="o">-</span><span class="n">beams</span> <span class="n">NUM_BEAMS</span><span class="p">]</span>
+                     <span class="p">[</span><span class="o">--</span><span class="nb">max</span><span class="o">-</span><span class="n">new</span><span class="o">-</span><span class="n">tokens</span> <span class="n">MAX_NEW_TOKENS</span><span class="p">]</span>
+                     <span class="p">[</span><span class="o">--</span><span class="nb">max</span><span class="o">-</span><span class="n">length</span><span class="o">-</span><span class="n">factor</span> <span class="n">MAX_LENGTH_FACTOR</span><span class="p">]</span>
+                     <span class="p">[</span><span class="o">--</span><span class="nb">max</span><span class="o">-</span><span class="n">batch</span><span class="o">-</span><span class="n">size</span> <span class="n">MAX_BATCH_SIZE</span><span class="p">]</span>
+                     <span class="p">[</span><span class="o">--</span><span class="nb">max</span><span class="o">-</span><span class="n">batch</span><span class="o">-</span><span class="n">tokens</span> <span class="n">MAX_BATCH_TOKENS</span><span class="p">]</span>
+</pre></div>
+</div>
+<section id="mammoth_serve-named-arguments">
+<span id="get_parser-named-arguments"></span><h2>Named Arguments<a class="headerlink" href="#mammoth_serve-named-arguments" title="Link to this heading"></a></h2>
+<dl class="option-list">
+<dt><kbd>--model</kbd></dt>
+<dd><p>Training checkpoint directory, or HF export: local directory or Hub repo id</p>
+</dd>
+<dt><kbd>--tasks</kbd></dt>
+<dd><p>Directions to load at start: comma-separated ‘src-tgt’ list, ‘downloaded’ (default: the trained tasks, plus the directions downloaded with mammoth_download, whose files are on disk), ‘trained’ (every trained task), ‘all’ (also every zero-shot direction) or ‘none’</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'downloaded'</span></code></p>
+</dd>
+<dt><kbd>--step</kbd></dt>
+<dd><p>Checkpoint step to load (training checkpoints; default: best, else latest)</p>
+</dd>
+<dt><kbd>--device</kbd></dt>
+<dd><p>cpu, cuda, cuda:N or mps; auto = cuda if available, else cpu</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'auto'</span></code></p>
+</dd>
+<dt><kbd>--dtype</kbd></dt>
+<dd><p>Possible choices: bf16, fp16, fp32</p>
+<p>Weight dtype (default fp32; bf16 halves memory)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'fp32'</span></code></p>
+</dd>
+<dt><kbd>--threads</kbd></dt>
+<dd><p>CPU threads for torch (default: torch’s choice)</p>
+</dd>
+<dt><kbd>--host</kbd></dt>
+<dd><p>Interface to listen on (default: this machine only; 0.0.0.0 for all)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'127.0.0.1'</span></code></p>
+</dd>
+<dt><kbd>--port</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">8888</span></code></p>
+</dd>
+</dl>
+</section>
+<section id="mammoth_serve-file-mode-translate-a-file-and-exit-instead-of-starting-the-server">
+<span id="get_parser-file-mode-(translate-a-file-and-exit-instead-of-starting-the-server)"></span><h2>file mode (translate a file and exit instead of starting the server)<a class="headerlink" href="#mammoth_serve-file-mode-translate-a-file-and-exit-instead-of-starting-the-server" title="Link to this heading"></a></h2>
+<dl class="option-list">
+<dt><kbd>--src</kbd></dt>
+<dd><p>Input file, one segment per line; .gz is read as gzip, ‘-’ is stdin. Needs exactly one direction in –tasks</p>
+</dd>
+<dt><kbd>--output</kbd></dt>
+<dd><p>Output file, one translation per line; .gz is written as gzip (default: stdout)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'-'</span></code></p>
+</dd>
+</dl>
+</section>
+<section id="mammoth_serve-generation-defaults-requests-may-lower-max_new_tokens-or-change-num_beams">
+<span id="get_parser-generation-defaults-(requests-may-lower-max_new_tokens-or-change-num_beams)"></span><h2>generation defaults (requests may lower max_new_tokens or change num_beams)<a class="headerlink" href="#mammoth_serve-generation-defaults-requests-may-lower-max_new_tokens-or-change-num_beams" title="Link to this heading"></a></h2>
+<dl class="option-list">
+<dt><kbd>--num-beams</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">4</span></code></p>
+</dd>
+<dt><kbd>--max-new-tokens</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">512</span></code></p>
+</dd>
+<dt><kbd>--max-length-factor</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">2.0</span></code></p>
+</dd>
+<dt><kbd>--max-batch-size</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">32</span></code></p>
+</dd>
+<dt><kbd>--max-batch-tokens</kbd></dt>
+<dd><p>Default: <code class="docutils literal notranslate"><span class="pre">4096</span></code></p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="translate.html" class="btn btn-neutral float-left" title="Translate" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="build_vocab.html" class="btn btn-neutral float-right" title="Build vocab" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, HelsinkiNLP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

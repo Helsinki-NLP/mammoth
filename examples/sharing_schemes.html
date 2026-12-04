@@ -7,17 +7,21 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MAMMOTH Sharing Schemes &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="How We Convert the Model" href="../exporting_to_huggingface.html" />
-    <link rel="prev" title="Training MAMMOTH 101" href="train_mammoth_101.html" /> 
+    <link rel="next" title="Training MAMMOTH 101" href="train_mammoth_101.html" />
+    <link rel="prev" title="Component-level Modularity" href="../modular_model.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,27 +46,13 @@
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../main.html">Overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../attention_bridges.html">Attention Bridge</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
-<ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="train_mammoth_101.html">Training MAMMOTH 101</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../modular_model.html">Component-level Modularity</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">MAMMOTH Sharing Schemes</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#data-and-tokenizers">Data and Tokenizers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#sharing-schemes-overview">Sharing Schemes Overview</a><ul>
@@ -74,28 +64,52 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#example-configuration">Example Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#notes">Notes:</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../options/train.html">Train</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.html">Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -123,7 +137,7 @@
            <div itemprop="articleBody">
              
   <section id="mammoth-sharing-schemes">
-<h1>MAMMOTH Sharing Schemes<a class="headerlink" href="#mammoth-sharing-schemes" title="Link to this heading">¶</a></h1>
+<h1>MAMMOTH Sharing Schemes<a class="headerlink" href="#mammoth-sharing-schemes" title="Link to this heading"></a></h1>
 <p>MAMMOTH is designed as a flexible modular system, allowing users to configure, train, and test various sharing schemes. This tutorial walks through setting up and experimenting with different sharing schemes, including:</p>
 <ul class="simple">
 <li><p>fully shared</p></li>
@@ -133,19 +147,19 @@
 <li><p>modular (partially shared) stacks</p></li>
 </ul>
 <p>The scheme is controlled entirely by the YAML config, so switching between schemes never requires a code change.</p>
-<p>The commands below follow the ready-to-use setups in <code class="docutils literal notranslate"><span class="pre">csc_env/</span></code> for the CSC supercomputers (<a class="reference external" href="https://docs.lumi-supercomputer.eu/">LUMI</a> with AMD MI250X, and Roihu with NVIDIA GH200). The same configs work on any SLURM cluster, or on a single workstation GPU, once you adapt the paths.</p>
+<p>The commands below follow the ready-to-use setups in <a class="reference external" href="https://github.com/Helsinki-NLP/mammoth/tree/main/csc_env"><code class="docutils literal notranslate"><span class="pre">csc_env/</span></code></a> for the CSC supercomputers (<a class="reference external" href="https://docs.lumi-supercomputer.eu/">LUMI</a> with AMD MI250X, and Roihu with NVIDIA GH200). The same configs work on any SLURM cluster, or on a single workstation GPU, once you adapt the paths.</p>
 <section id="data-and-tokenizers">
-<h2>Data and Tokenizers<a class="headerlink" href="#data-and-tokenizers" title="Link to this heading">¶</a></h2>
+<h2>Data and Tokenizers<a class="headerlink" href="#data-and-tokenizers" title="Link to this heading"></a></h2>
 <p>Each translation task needs:</p>
 <ul class="simple">
 <li><p><strong>Parallel training data</strong> — one source file and one target file per task (plain text or <code class="docutils literal notranslate"><span class="pre">.gz</span></code>, one sentence per line, line-aligned).</p></li>
 <li><p><strong>Validation data (Optional)</strong> — a source/target pair per task (the <code class="docutils literal notranslate"><span class="pre">csc_env</span></code> configs use <a class="reference external" href="https://github.com/openlanguagedata/flores">FLORES-200</a> <code class="docutils literal notranslate"><span class="pre">dev</span></code>).</p></li>
-<li><p><strong>One HuggingFace tokenizer per language</strong> (<code class="docutils literal notranslate"><span class="pre">tokenizer.json</span></code>). MAMMOTH uses <strong>separate source and target vocabularies</strong>: <code class="docutils literal notranslate"><span class="pre">src_vocab</span></code> tokenizes the input, <code class="docutils literal notranslate"><span class="pre">tgt_vocab</span></code> tokenizes the output. HuggingFace tokenizer is suggested while SentencePiece model is also supported as a legacy option.</p></li>
+<li><p><strong>One HuggingFace tokenizer per language</strong> (<code class="docutils literal notranslate"><span class="pre">tokenizer.json</span></code>). MAMMOTH uses <strong>separate source and target vocabularies</strong>: <code class="docutils literal notranslate"><span class="pre">src_vocab</span></code> tokenizes the input, <code class="docutils literal notranslate"><span class="pre">tgt_vocab</span></code> tokenizes the output. (SentencePiece is deprecated.)</p></li>
 </ul>
 <p>Language codes are arbitrary strings (such as <code class="docutils literal notranslate"><span class="pre">eng</span></code>, <code class="docutils literal notranslate"><span class="pre">spa</span></code>, <code class="docutils literal notranslate"><span class="pre">fin</span></code>); they are used as keys in <code class="docutils literal notranslate"><span class="pre">src_vocab</span></code>/<code class="docutils literal notranslate"><span class="pre">tgt_vocab</span></code> and inside the sharing groups.</p>
 </section>
 <section id="sharing-schemes-overview">
-<h2>Sharing Schemes Overview<a class="headerlink" href="#sharing-schemes-overview" title="Link to this heading">¶</a></h2>
+<h2>Sharing Schemes Overview<a class="headerlink" href="#sharing-schemes-overview" title="Link to this heading"></a></h2>
 <p>Think of the encoder and the decoder as a row of <strong>components</strong>, where each component holds one block of transformer layers (a “stack”). <code class="docutils literal notranslate"><span class="pre">enc_layers:</span> <span class="pre">[6]</span></code> means one component with 6 layers; <code class="docutils literal notranslate"><span class="pre">enc_layers:</span> <span class="pre">[6,6]</span></code> means two components with 6 layers each.</p>
 <p>Every task then puts a <strong>name tag</strong> on each component, using <code class="docutils literal notranslate"><span class="pre">enc_sharing_group</span></code> for the encoder components and <code class="docutils literal notranslate"><span class="pre">dec_sharing_group</span></code> for the decoder components. The rule is:</p>
 <blockquote>
@@ -160,7 +174,7 @@
 <p>Each list needs exactly one tag per component, so its length equals the length of <code class="docutils literal notranslate"><span class="pre">enc_layers</span></code> (or <code class="docutils literal notranslate"><span class="pre">dec_layers</span></code>). With a single component, that is a list with one tag, e.g. <code class="docutils literal notranslate"><span class="pre">[&quot;eng&quot;]</span></code>.</p>
 <p>All examples below use the languages <code class="docutils literal notranslate"><span class="pre">eng</span></code>, <code class="docutils literal notranslate"><span class="pre">spa</span></code>, <code class="docutils literal notranslate"><span class="pre">fin</span></code> and <code class="docutils literal notranslate"><span class="pre">swe</span></code>, with one task per language pair. Only the sharing-group lines are shown; the rest of each task entry is identical to the full config in the next section.</p>
 <section id="fully-unshared">
-<h3>1. <strong>Fully Unshared:</strong><a class="headerlink" href="#fully-unshared" title="Link to this heading">¶</a></h3>
+<span id="1-fully-unshared"></span><h3>1. <strong>Fully Unshared:</strong><a class="headerlink" href="#fully-unshared" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Each language maintains a distinct set of parameters for both encoder and decoder.</p></li>
 <li><p>No parameter sharing occurs between languages.</p></li>
@@ -183,7 +197,7 @@
 </ul>
 </section>
 <section id="shared-encoder-separate-decoder">
-<h3>2. <strong>Shared Encoder, Separate Decoder:</strong><a class="headerlink" href="#shared-encoder-separate-decoder" title="Link to this heading">¶</a></h3>
+<span id="2-shared-encoder-separate-decoder"></span><h3>2. <strong>Shared Encoder, Separate Decoder:</strong><a class="headerlink" href="#shared-encoder-separate-decoder" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Encoder parameters are shared across all languages.</p></li>
 <li><p>Each language has a separate set of parameters for the decoder.</p></li>
@@ -201,7 +215,7 @@
 </div>
 </section>
 <section id="separate-encoder-shared-decoder">
-<h3>3. <strong>Separate Encoder, Shared Decoder:</strong><a class="headerlink" href="#separate-encoder-shared-decoder" title="Link to this heading">¶</a></h3>
+<span id="3-separate-encoder-shared-decoder"></span><h3>3. <strong>Separate Encoder, Shared Decoder:</strong><a class="headerlink" href="#separate-encoder-shared-decoder" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Each language has a separate set of parameters for the encoder.</p></li>
 <li><p>Decoder parameters are shared across all languages.</p></li>
@@ -219,7 +233,7 @@
 </div>
 </section>
 <section id="fully-shared">
-<h3>4. <strong>Fully Shared:</strong><a class="headerlink" href="#fully-shared" title="Link to this heading">¶</a></h3>
+<span id="4-fully-shared"></span><h3>4. <strong>Fully Shared:</strong><a class="headerlink" href="#fully-shared" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p>Both encoder and decoder parameters are shared across all languages.</p></li>
 <li><p>The entire transformer is shared among all language pairs.</p></li>
@@ -238,12 +252,12 @@
 <p>Note that embeddings and vocabularies stay per-language even in the fully shared scheme; only the transformer layer stacks are shared.</p>
 </section>
 <section id="modular-partially-shared-stacks">
-<h3>5. <strong>Modular (Partially Shared) Stacks:</strong><a class="headerlink" href="#modular-partially-shared-stacks" title="Link to this heading">¶</a></h3>
+<span id="5-modular-partially-shared-stacks"></span><h3>5. <strong>Modular (Partially Shared) Stacks:</strong><a class="headerlink" href="#modular-partially-shared-stacks" title="Link to this heading"></a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">enc_layers</span></code> / <code class="docutils literal notranslate"><span class="pre">dec_layers</span></code> take a list, one entry per stack, and each stack gets its own sharing id.</p></li>
 <li><p>This lets one part of the encoder be language-specific while another part is shared.</p></li>
 </ul>
-<p>The multi-node Roihu example (<code class="docutils literal notranslate"><span class="pre">csc_env/roihu/multi_nodes.yaml</span></code>) uses a two-stack encoder and a single shared-by-target decoder stack:</p>
+<p>The multi-node Roihu example (<a class="reference external" href="https://github.com/Helsinki-NLP/mammoth/blob/main/csc_env/roihu/multi_nodes.yaml"><code class="docutils literal notranslate"><span class="pre">csc_env/roihu/multi_nodes.yaml</span></code></a>) uses a two-stack encoder and a single shared-by-target decoder stack:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">enc_layers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="nv">6</span><span class="p p-Indicator">]</span><span class="w">    </span><span class="c1"># two encoder stacks of 6 layers each</span>
 <span class="nt">dec_layers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">12</span><span class="p p-Indicator">]</span><span class="w">     </span><span class="c1"># one decoder stack of 12 layers</span>
 
@@ -258,8 +272,8 @@
 </section>
 </section>
 <section id="example-configuration">
-<h2>Example Configuration<a class="headerlink" href="#example-configuration" title="Link to this heading">¶</a></h2>
-<p>A complete single-task config (<code class="docutils literal notranslate"><span class="pre">csc_env/lumi/single_node.yaml</span></code>; <code class="docutils literal notranslate"><span class="pre">csc_env/roihu/single_node.yaml</span></code> is identical apart from the paths). Adapt the paths to your machine:</p>
+<h2>Example Configuration<a class="headerlink" href="#example-configuration" title="Link to this heading"></a></h2>
+<p>A complete single-task config (<a class="reference external" href="https://github.com/Helsinki-NLP/mammoth/blob/main/csc_env/lumi/single_node.yaml"><code class="docutils literal notranslate"><span class="pre">csc_env/lumi/single_node.yaml</span></code></a>; <a class="reference external" href="https://github.com/Helsinki-NLP/mammoth/blob/main/csc_env/roihu/single_node.yaml"><code class="docutils literal notranslate"><span class="pre">csc_env/roihu/single_node.yaml</span></code></a> is identical apart from the paths). Adapt the paths to your machine:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tasks</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">eng-spa</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">src_tgt</span><span class="p">:</span><span class="w"> </span><span class="s">"eng-spa"</span>
@@ -299,7 +313,7 @@
 <span class="nt">tgt_seq_length_min</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 <span class="nt">src_seq_length_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
 <span class="nt">tgt_seq_length_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
-<span class="nt">max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
+
 
 <span class="c1"># Training</span>
 <span class="nt">train_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100000</span>
@@ -334,6 +348,7 @@
 
 <span class="c1"># Validation decoding</span>
 <span class="nt">valid_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span>
+<span class="nt">valid_max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
 <span class="nt">valid_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1500</span>
 <span class="nt">valid_metrics</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">bleu</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">chrf</span><span class="p p-Indicator">]</span>
 <span class="nt">beam_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
@@ -345,14 +360,7 @@
 <span class="nt">keep_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 </pre></div>
 </div>
-<p>The example configs also enable a BART-style denoising objective (<code class="docutils literal notranslate"><span class="pre">denoising_objective:</span> <span class="pre">bart</span></code>, <code class="docutils literal notranslate"><span class="pre">mask_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">mask_length</span></code>, <code class="docutils literal notranslate"><span class="pre">poisson_lambda</span></code>, <code class="docutils literal notranslate"><span class="pre">replace_length</span></code>); remove those keys if you only want plain translation training.</p>
-<p>For multi-GPU / multi-node runs, add one entry to <code class="docutils literal notranslate"><span class="pre">tasks</span></code> per language pair and place each on a GPU with <code class="docutils literal notranslate"><span class="pre">node_gpu:</span> <span class="pre">&quot;&lt;node&gt;:&lt;gpu&gt;&quot;</span></code>. Set <code class="docutils literal notranslate"><span class="pre">n_nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">gpu_ranks</span></code> (GPU ids per node) and <code class="docutils literal notranslate"><span class="pre">world_size</span></code> (total GPU count) to match. See <code class="docutils literal notranslate"><span class="pre">csc_env/roihu/multi_nodes.yaml</span></code> for a 2-node × 4-GPU example with eight tasks.</p>
-</section>
-<section id="notes">
-<h2>Notes:<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p>To test a different scheme, change only the <code class="docutils literal notranslate"><span class="pre">enc_sharing_group</span></code> / <code class="docutils literal notranslate"><span class="pre">dec_sharing_group</span></code> entries (and <code class="docutils literal notranslate"><span class="pre">node_gpu</span></code> if you add tasks), retrain, and point <code class="docutils literal notranslate"><span class="pre">task_id</span></code> at the task you want to decode.</p></li>
-</ul>
+<p>For multi-GPU / multi-node runs, add one entry to <code class="docutils literal notranslate"><span class="pre">tasks</span></code> per language pair and place each on a GPU with <code class="docutils literal notranslate"><span class="pre">node_gpu:</span> <span class="pre">&quot;&lt;node&gt;:&lt;gpu&gt;&quot;</span></code>. Set <code class="docutils literal notranslate"><span class="pre">n_nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">gpu_ranks</span></code> (GPU ids per node) and <code class="docutils literal notranslate"><span class="pre">world_size</span></code> (total GPU count) to match. See <a class="reference external" href="https://github.com/Helsinki-NLP/mammoth/blob/main/csc_env/roihu/multi_nodes.yaml"><code class="docutils literal notranslate"><span class="pre">csc_env/roihu/multi_nodes.yaml</span></code></a> for a 2-node × 4-GPU example with eight tasks.</p>
 </section>
 </section>
 
@@ -360,8 +368,8 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="train_mammoth_101.html" class="btn btn-neutral float-left" title="Training MAMMOTH 101" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../exporting_to_huggingface.html" class="btn btn-neutral float-right" title="How We Convert the Model" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="../modular_model.html" class="btn btn-neutral float-left" title="Component-level Modularity" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="train_mammoth_101.html" class="btn btn-neutral float-right" title="Training MAMMOTH 101" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

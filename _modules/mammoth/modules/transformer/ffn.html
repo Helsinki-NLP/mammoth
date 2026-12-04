@@ -1,17 +1,21 @@
 
 
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../../">
+<html class="writer-html5" lang="en" data-content_root="../../../../">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>mammoth.modules.mean_encoder &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="../../../_static/theme_overrides.css" type="text/css" />
+  <title>mammoth.modules.transformer.ffn &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../../_static/theme_overrides.css?v=9d8fcbe7" />
 
   
-      <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
-      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
-      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../../_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -370,9 +374,9 @@ mermaid.initialize(
 
 window.addEventListener("load", load);
 window.runMermaid = runMermaid;</script>
-    <script src="../../../_static/js/theme.js"></script>
-    <link rel="index" title="Index" href="../../../genindex.html" />
-    <link rel="search" title="Search" href="../../../search.html" /> 
+    <script src="../../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../../search.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -383,11 +387,11 @@ window.runMermaid = runMermaid;</script>
 
           
           
-          <a href="../../../index.html" class="icon icon-home">
+          <a href="../../../../index.html" class="icon icon-home">
             MAMMOTH
           </a>
 <div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+  <form id="rtd-search-form" class="wy-form" action="../../../../search.html" method="get">
     <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
     <input type="hidden" name="check_keywords" value="yes" />
     <input type="hidden" name="area" value="default" />
@@ -396,48 +400,59 @@ window.runMermaid = runMermaid;</script>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../main.html">Overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../ref.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../attention_bridges.html">Attention Bridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../options/train.html">Train</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/translate.html">Translate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../../mammoth.html">Framework</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../mammoth.modules.html">Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../mammoth.translate.translation_server.html">Server</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../../mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -446,16 +461,16 @@ window.runMermaid = runMermaid;</script>
 
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../../index.html">MAMMOTH</a>
+          <a href="../../../../index.html">MAMMOTH</a>
       </nav>
 
       <div class="wy-nav-content">
         <div class="rst-content">
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
-      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../index.html">Module code</a></li>
-      <li class="breadcrumb-item active">mammoth.modules.mean_encoder</li>
+      <li><a href="../../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../../../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">mammoth.modules.transformer.ffn</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -464,57 +479,52 @@ window.runMermaid = runMermaid;</script>
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <h1>Source code for mammoth.modules.mean_encoder</h1><div class="highlight"><pre>
-<span></span><span class="sd">"""Define a minimal encoder."""</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.modules.encoder</span><span class="w"> </span><span class="kn">import</span> <span class="n">EncoderBase</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mammoth.utils.misc</span><span class="w"> </span><span class="kn">import</span> <span class="n">sequence_mask</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+  <h1>Source code for mammoth.modules.transformer.ffn</h1><div class="highlight"><pre>
+<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tensor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Literal</span>
 
 
-<div class="viewcode-block" id="MeanEncoder">
-<a class="viewcode-back" href="../../../mammoth.modules.html#mammoth.modules.mean_encoder.MeanEncoder">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">MeanEncoder</span><span class="p">(</span><span class="n">EncoderBase</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A trivial non-recurrent encoder. Simply applies mean pooling.</span>
+<div class="viewcode-block" id="FeedForward">
+<a class="viewcode-back" href="../../../../mammoth.modules.html#mammoth.modules.transformer.FeedForward">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">FeedForward</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">dim</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+        <span class="n">ff_mult</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">2.67</span><span class="p">,</span>
+        <span class="n">ff_dropout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>
+        <span class="n">activation</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"swiglu"</span><span class="p">,</span> <span class="s2">"gelu"</span><span class="p">,</span> <span class="s2">"geglu"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"swiglu"</span>
+    <span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="n">inner</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">dim</span> <span class="o">*</span> <span class="n">ff_mult</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="o">=</span> <span class="n">activation</span>
 
-<span class="sd">    Args:</span>
-<span class="sd">       num_layers (int): number of replicated layers</span>
-<span class="sd">       embeddings (mammoth.modules.Embeddings): embedding module to use</span>
-<span class="sd">    """</span>
+        <span class="k">if</span> <span class="n">activation</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"swiglu"</span><span class="p">,</span> <span class="s2">"geglu"</span><span class="p">):</span>
+            <span class="c1"># Gated variants use three matrices: gate, up, and down</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">w1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># gate</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">w2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">inner</span><span class="p">,</span> <span class="n">dim</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># down</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">w3</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># up</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># gelu</span>
+            <span class="c1"># Standard GELU uses two matrices: up and down</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">w1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">dim</span><span class="p">,</span> <span class="n">inner</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># up</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">w2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">inner</span><span class="p">,</span> <span class="n">dim</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># down</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">w3</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># Not used for GELU</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_layers</span><span class="p">,</span> <span class="n">embeddings</span><span class="p">):</span>
-        <span class="nb">super</span><span class="p">(</span><span class="n">MeanEncoder</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span> <span class="o">=</span> <span class="n">num_layers</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">embeddings</span> <span class="o">=</span> <span class="n">embeddings</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">ff_dropout</span><span class="p">)</span>
 
-<div class="viewcode-block" id="MeanEncoder.from_opts">
-<a class="viewcode-back" href="../../../mammoth.modules.html#mammoth.modules.mean_encoder.MeanEncoder.from_opts">[docs]</a>
-    <span class="nd">@classmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">from_opts</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">opts</span><span class="p">,</span> <span class="n">embeddings</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""Alternate constructor."""</span>
-        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">opts</span><span class="o">.</span><span class="n">enc_layers</span><span class="p">,</span> <span class="n">embeddings</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="MeanEncoder.forward">
-<a class="viewcode-back" href="../../../mammoth.modules.html#mammoth.modules.mean_encoder.MeanEncoder.forward">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">src</span><span class="p">,</span> <span class="n">lengths</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">"""See :func:`EncoderBase.forward()`"""</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_check_args</span><span class="p">(</span><span class="n">src</span><span class="p">,</span> <span class="n">lengths</span><span class="p">)</span>
-
-        <span class="n">emb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">embeddings</span><span class="p">(</span><span class="n">src</span><span class="p">)</span>
-        <span class="n">_</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">emb_dim</span> <span class="o">=</span> <span class="n">emb</span><span class="o">.</span><span class="n">size</span><span class="p">()</span>
-
-        <span class="k">if</span> <span class="n">lengths</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="c1"># we avoid padding while mean pooling</span>
-            <span class="n">mask</span> <span class="o">=</span> <span class="n">sequence_mask</span><span class="p">(</span><span class="n">lengths</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
-            <span class="n">mask</span> <span class="o">=</span> <span class="n">mask</span> <span class="o">/</span> <span class="n">lengths</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
-            <span class="n">mean</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">bmm</span><span class="p">(</span><span class="n">mask</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="n">emb</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">mean</span> <span class="o">=</span> <span class="n">emb</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-
-        <span class="n">mean</span> <span class="o">=</span> <span class="n">mean</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">num_layers</span><span class="p">,</span> <span class="n">batch</span><span class="p">,</span> <span class="n">emb_dim</span><span class="p">)</span>
-        <span class="n">memory_bank</span> <span class="o">=</span> <span class="n">emb</span>
-        <span class="n">encoder_final</span> <span class="o">=</span> <span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="n">mean</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">encoder_final</span><span class="p">,</span> <span class="n">memory_bank</span><span class="p">,</span> <span class="n">lengths</span></div>
+<div class="viewcode-block" id="FeedForward.forward">
+<a class="viewcode-back" href="../../../../mammoth.modules.html#mammoth.modules.transformer.FeedForward.forward">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Tensor</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="o">==</span> <span class="s2">"swiglu"</span><span class="p">:</span>
+            <span class="c1"># SWiGLU: SiLU(gate) * up</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">w2</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">silu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">w1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">w3</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">activation</span> <span class="o">==</span> <span class="s2">"geglu"</span><span class="p">:</span>
+            <span class="c1"># GeGLU: GELU_tanh(gate) * up (Gemma3 gate_proj/up_proj/down_proj)</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">w2</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">gelu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">w1</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">approximate</span><span class="o">=</span><span class="s2">"tanh"</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">w3</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+        <span class="k">else</span><span class="p">:</span>  <span class="c1"># gelu</span>
+            <span class="c1"># GELU: standard feed-forward</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">w2</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">gelu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">w1</span><span class="p">(</span><span class="n">x</span><span class="p">))))</span></div>
 </div>
 
 </pre></div>

@@ -7,9 +7,13 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Framework &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -17,7 +21,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Modules" href="mammoth.modules.html" />
-    <link rel="prev" title="Server" href="options/server.html" /> 
+    <link rel="prev" title="References" href="ref.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,39 +46,44 @@
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="attention_bridges.html">Attention Bridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul class="current">
@@ -85,6 +94,13 @@
 <li class="toctree-l4"><a class="reference internal" href="#mammoth.models.NMTModel.forward"><code class="docutils literal notranslate"><span class="pre">NMTModel.forward()</span></code></a></li>
 </ul>
 </li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#model-building">Model building</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.model_builder.build_model"><code class="docutils literal notranslate"><span class="pre">build_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.model_builder.build_xcoder"><code class="docutils literal notranslate"><span class="pre">build_xcoder()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.model_builder.freeze_model_components"><code class="docutils literal notranslate"><span class="pre">freeze_model_components()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.model_builder.resolve_frozen_components"><code class="docutils literal notranslate"><span class="pre">resolve_frozen_components()</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#trainer">Trainer</a><ul>
@@ -144,8 +160,14 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -173,12 +195,12 @@
            <div itemprop="articleBody">
              
   <section id="framework">
-<h1>Framework<a class="headerlink" href="#framework" title="Link to this heading">¶</a></h1>
+<h1>Framework<a class="headerlink" href="#framework" title="Link to this heading"></a></h1>
 <section id="model">
-<h2>Model<a class="headerlink" href="#model" title="Link to this heading">¶</a></h2>
+<h2>Model<a class="headerlink" href="#model" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="mammoth.models.NMTModel">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.models.</span></span><span class="sig-name descname"><span class="pre">NMTModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encoder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decoder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attention_bridge</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/models/model.html#NMTModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.models.NMTModel" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.models.</span></span><span class="sig-name descname"><span class="pre">NMTModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">encoder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decoder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attention_bridge</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/models/model.html#NMTModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.models.NMTModel" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">BaseModel</span></code></p>
 <p>Core trainable object in OpenNMT. Implements a trainable interface
 for a simple, generic encoder + decoder model.
@@ -188,7 +210,7 @@ for a simple, generic encoder + decoder model.
 :type decoder: mammoth.modules.layer_stack.StackXcoder</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.models.NMTModel.count_parameters">
-<span class="sig-name descname"><span class="pre">count_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/models/model.html#NMTModel.count_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.models.NMTModel.count_parameters" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">count_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/models/model.html#NMTModel.count_parameters"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.models.NMTModel.count_parameters" title="Link to this definition"></a></dt>
 <dd><p>Count and log number of parameters in model.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
@@ -206,7 +228,7 @@ for a simple, generic encoder + decoder model.
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.models.NMTModel.forward">
-<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decoder_input</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/models/model.html#NMTModel.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.models.NMTModel.forward" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">forward</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decoder_input</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src_mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/models/model.html#NMTModel.forward"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.models.NMTModel.forward" title="Link to this definition"></a></dt>
 <dd><p>Forward propagate a <cite>src</cite> and <cite>tgt</cite> pair for training.
 Possible initialized with a beginning decoder state.</p>
 <dl class="field-list simple">
@@ -239,11 +261,94 @@ If reset then init_state</p></li>
 </dd></dl>
 
 </section>
+<section id="model-building">
+<h2>Model building<a class="headerlink" href="#model-building" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mammoth.model_builder.build_model">
+<span class="sig-prename descclassname"><span class="pre">mammoth.model_builder.</span></span><span class="sig-name descname"><span class="pre">build_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_opts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vocabs_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_queue_manager</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single_task</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/model_builder.html#build_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.model_builder.build_model" title="Link to this definition"></a></dt>
+<dd><p>Build a model from opts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model_opts</strong> – the option loaded from checkpoint. It’s important that
+the opts have been updated and validated. See
+<code class="xref py py-class docutils literal notranslate"><span class="pre">mammoth.utils.parse.ArgumentParser</span></code>.</p></li>
+<li><p><strong>opts</strong> – overriding options.</p></li>
+<li><p><strong>vocabs_dict</strong> (<em>dict</em><em>[</em><em>str</em><em>, </em><em>mammoth.inputters.Vocab</em><em>]</em>) – <cite>Vocab</cite> objects for the model.</p></li>
+<li><p><strong>task_queue_manager</strong> – TaskQueueManager</p></li>
+<li><p><strong>single_task</strong> – corpus_id of task, to create a single-task model</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the NMTModel.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mammoth.model_builder.build_xcoder">
+<span class="sig-prename descclassname"><span class="pre">mammoth.model_builder.</span></span><span class="sig-name descname"><span class="pre">build_xcoder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Side</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_opts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vocabs_dict</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">Tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="mammoth.inputters.html#mammoth.inputters.vocab.Vocab" title="mammoth.inputters.vocab.Vocab"><span class="pre">Vocab</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_queue_manager</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single_task</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">token_embs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Embedding</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="mammoth.modules.html#mammoth.modules.layer_stack.StackXcoder" title="mammoth.modules.layer_stack.StackXcoder"><span class="pre">StackXcoder</span></a></span></span><a class="reference internal" href="_modules/mammoth/model_builder.html#build_xcoder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.model_builder.build_xcoder" title="Link to this definition"></a></dt>
+<dd><p>Build a StackXcoder for use as either Encoder or Decoder.
+side: a Side enum from distributed components
+model_opts: options
+vocabs_dict: A dict mapping (‘src’|’tgt’, lang) to a Vocab.
+device: torch.device
+task_queue_manager: TaskQueueManager
+single_task: if a task_id string is given, the built model contains only the components necessary for that task.
+token_embs: to tie encoder and decoder embeddings, pass existing embeddings here.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mammoth.model_builder.freeze_model_components">
+<span class="sig-prename descclassname"><span class="pre">mammoth.model_builder.</span></span><span class="sig-name descname"><span class="pre">freeze_model_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">opts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_queue_manager</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frame_checkpoint_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/model_builder.html#freeze_model_components"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.model_builder.freeze_model_components" title="Link to this definition"></a></dt>
+<dd><p>Freeze model components based on configuration options.
+Must be called after model initialization but before optimizer creation,
+on every rank (all ranks must agree on what is frozen, see WorldGroupGradientSync).</p>
+<p>This function implements granular freezing for parameter-efficient fine-tuning,
+allowing independent control over encoder, decoder, cross-attention, embeddings,
+and attention bridge freezing. On top of that, freeze_components / train_components
+select whole DistributedComponents by name (see resolve_frozen_components).
+The result is the union of both mechanisms.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> – The NMTModel instance</p></li>
+<li><p><strong>opts</strong> – Configuration options containing freeze flags</p></li>
+<li><p><strong>task_queue_manager</strong> – TaskQueueManager for distributed component access</p></li>
+<li><p><strong>frame_checkpoint_path</strong> – the train_from frame file, needed for <code class="docutils literal notranslate"><span class="pre">&#64;pretrained</span></code></p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>Adapters are never frozen, unless a freeze_components pattern names them</p></li>
+<li><p>Frozen parameters are excluded from optimizer automatically</p></li>
+<li><p>Freezing happens before distributed initialization to ensure consistency</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mammoth.model_builder.resolve_frozen_components">
+<span class="sig-prename descclassname"><span class="pre">mammoth.model_builder.</span></span><span class="sig-name descname"><span class="pre">resolve_frozen_components</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_queue_manager</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkpoint_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/mammoth/model_builder.html#resolve_frozen_components"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.model_builder.resolve_frozen_components" title="Link to this definition"></a></dt>
+<dd><p>Names of the DistributedComponents to freeze, from opts.freeze_components / opts.train_components.</p>
+<p>Patterns are fnmatch wildcards over component names (= checkpoint shard names, e.g.
+‘encoder_0_all’, ‘src_embeddings_sme’, ‘decoder_wrapper_eng’). <code class="docutils literal notranslate"><span class="pre">&#64;pretrained</span></code> selects every
+component that has a shard in the train_from checkpoint (checkpoint_prefix).</p>
+<ul class="simple">
+<li><p>freeze_components: freeze the matched components, train the rest.</p></li>
+<li><p>train_components: train only the matched components, freeze the rest.</p></li>
+</ul>
+<p>Adapters stay trainable in both modes, unless a freeze_components pattern contains ‘adapter’.
+Matching uses the global component list, so every rank gets the same answer.
+Every pattern must match something, to catch typos.</p>
+</dd></dl>
+
+</section>
 <section id="trainer">
-<h2>Trainer<a class="headerlink" href="#trainer" title="Link to this heading">¶</a></h2>
+<h2>Trainer<a class="headerlink" href="#trainer" title="Link to this heading"></a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="mammoth.Trainer">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.</span></span><span class="sig-name descname"><span class="pre">Trainer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_functions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sents'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accum_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[1]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accum_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu_verbose_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_manager</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_saver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">average_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">average_every</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fp32'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">earlystopper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0.3]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_queue_manager</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_stats_from_parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_training_accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_max_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_max_batches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_decode_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vocabs_dict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beam_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_ngram_repeat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world_group_sync</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flops_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_tflops</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/trainer.html#Trainer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.Trainer" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.</span></span><span class="sig-name descname"><span class="pre">Trainer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loss_functions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">norm_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sents'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accum_count</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[1]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accum_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gpu_verbose_level</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_manager</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_saver</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">average_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">average_every</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_dtype</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'fp32'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">earlystopper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0.3]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropout_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task_queue_manager</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_stats_from_parameters</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_training_accuracy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_max_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_max_batches</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_decode_timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vocabs_dict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beam_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_ngram_repeat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world_group_sync</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flops_config</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report_tflops</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/trainer.html#Trainer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.Trainer" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Class that controls the training process.</p>
 <dl class="field-list simple">
@@ -266,7 +371,7 @@ Thus nothing will be saved if this parameter is None</p></li>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.Trainer.train">
-<span class="sig-name descname"><span class="pre">train</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">train_iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_checkpoint_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/trainer.html#Trainer.train"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.Trainer.train" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">train</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">train_iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">train_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_checkpoint_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_iter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valid_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_context</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/trainer.html#Trainer.train"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.Trainer.train" title="Link to this definition"></a></dt>
 <dd><p>The main training loop by iterating over <cite>train_iter</cite> and possibly
 running validation on <cite>valid_iter</cite>.</p>
 <dl class="field-list simple">
@@ -288,7 +393,7 @@ iterations.</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.Trainer.validate">
-<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">valid_iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moving_average</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/trainer.html#Trainer.validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.Trainer.validate" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">validate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">valid_iter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">moving_average</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">task</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/trainer.html#Trainer.validate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.Trainer.validate" title="Link to this definition"></a></dt>
 <dd><p>Validate model using autoregressive generation.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -311,7 +416,7 @@ iterations.</p></li>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.utils.</span></span><span class="sig-name descname"><span class="pre">Statistics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_words</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_correct</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.utils.</span></span><span class="sig-name descname"><span class="pre">Statistics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_words</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_correct</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Accumulator for loss statistics.
 Currently calculates:</p>
@@ -322,7 +427,7 @@ Currently calculates:</p>
 </ul>
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.accumulate_device">
-<span class="sig-name descname"><span class="pre">accumulate_device</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">loss</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_words</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nan_flag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_src_words</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.accumulate_device"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.accumulate_device" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">accumulate_device</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">loss</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_words</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nan_flag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_src_words</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.accumulate_device"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.accumulate_device" title="Link to this definition"></a></dt>
 <dd><p>Accumulate one window’s statistics as GPU tensors, WITHOUT syncing.</p>
 <p>Everything stays on the GPU; nothing is copied to the CPU here, so this
 adds no <cite>.item()</cite> stall to the training loop. Call <cite>materialize()</cite> to
@@ -344,13 +449,13 @@ tracked per task (src_lang_tgt_lang).</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.accuracy">
-<span class="sig-name descname"><span class="pre">accuracy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.accuracy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.accuracy" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">accuracy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.accuracy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.accuracy" title="Link to this definition"></a></dt>
 <dd><p>compute accuracy</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.all_gather_stats">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">all_gather_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4096</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.all_gather_stats"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.all_gather_stats" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">all_gather_stats</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4096</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.all_gather_stats"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.all_gather_stats" title="Link to this definition"></a></dt>
 <dd><p>Gather a <cite>Statistics</cite> object accross multiple process/nodes</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -368,7 +473,7 @@ accross all processes/nodes</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.all_gather_stats_list">
-<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">all_gather_stats_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stat_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4096</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.all_gather_stats_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.all_gather_stats_list" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">all_gather_stats_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stat_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4096</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.all_gather_stats_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.all_gather_stats_list" title="Link to this definition"></a></dt>
 <dd><p>Gather a <cite>Statistics</cite> list accross all processes/nodes</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -389,13 +494,13 @@ gather accross all processes/nodes</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.elapsed_time">
-<span class="sig-name descname"><span class="pre">elapsed_time</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.elapsed_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.elapsed_time" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">elapsed_time</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.elapsed_time"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.elapsed_time" title="Link to this definition"></a></dt>
 <dd><p>compute elapsed time</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.from_loss_logits_target">
-<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_loss_logits_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logits</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding_idx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.from_loss_logits_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.from_loss_logits_target" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_loss_logits_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">loss</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logits</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">padding_idx</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.from_loss_logits_target"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.from_loss_logits_target" title="Link to this definition"></a></dt>
 <dd><p>Alternate constructor for computing the stats from
 loss, model prediction logits, and target indices.
 Note that this is heavy. Only use for validation / debug purposes.</p>
@@ -403,13 +508,13 @@ Note that this is heavy. Only use for validation / debug purposes.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.log_tensorboard">
-<span class="sig-name descname"><span class="pre">log_tensorboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">writer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patience</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.log_tensorboard"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.log_tensorboard" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">log_tensorboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">writer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">patience</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.log_tensorboard"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.log_tensorboard" title="Link to this definition"></a></dt>
 <dd><p>display statistics to tensorboard</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.materialize">
-<span class="sig-name descname"><span class="pre">materialize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.materialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.materialize" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">materialize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.materialize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.materialize" title="Link to this definition"></a></dt>
 <dd><p>Fold the device-side accumulators into the CPU fields (one sync).</p>
 <p>This is the ONLY place the deferred statistics touch the CPU. All pending
 GPU scalars are stacked into a single tensor and read back with one
@@ -420,7 +525,7 @@ nothing is pending.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.output">
-<span class="sig-name descname"><span class="pre">output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.output" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.output" title="Link to this definition"></a></dt>
 <dd><p>Write out statistics to stdout.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -435,19 +540,19 @@ nothing is pending.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.ppl">
-<span class="sig-name descname"><span class="pre">ppl</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.ppl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.ppl" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">ppl</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.ppl"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.ppl" title="Link to this definition"></a></dt>
 <dd><p>compute perplexity</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.tflops">
-<span class="sig-name descname"><span class="pre">tflops</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.tflops"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.tflops" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">tflops</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.tflops"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.tflops" title="Link to this definition"></a></dt>
 <dd><p>compute TFLOPs/s (teraFLOPs per second)</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.update">
-<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_n_src_words</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.update" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stat</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_n_src_words</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.update" title="Link to this definition"></a></dt>
 <dd><p>Update statistics by suming values with another <cite>Statistics</cite> object</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -462,7 +567,7 @@ or not</p></li>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.Statistics.xent">
-<span class="sig-name descname"><span class="pre">xent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.xent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.xent" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">xent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/statistics.html#Statistics.xent"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.Statistics.xent" title="Link to this definition"></a></dt>
 <dd><p>compute cross entropy</p>
 </dd></dl>
 
@@ -470,11 +575,11 @@ or not</p></li>
 
 </section>
 <section id="module-mammoth.utils.optimizers">
-<span id="optimizer"></span><h2>Optimizer<a class="headerlink" href="#module-mammoth.utils.optimizers" title="Link to this heading">¶</a></h2>
+<span id="optimizer"></span><h2>Optimizer<a class="headerlink" href="#module-mammoth.utils.optimizers" title="Link to this heading"></a></h2>
 <p>Optimizers class</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.AdaFactorFairSeq">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">AdaFactorFairSeq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1e-30,</span> <span class="pre">0.001)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clip_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_parameter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warmup_init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#AdaFactorFairSeq"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.AdaFactorFairSeq" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">AdaFactorFairSeq</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lr</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(1e-30,</span> <span class="pre">0.001)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clip_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-0.8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">beta1</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight_decay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale_parameter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warmup_init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#AdaFactorFairSeq"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.AdaFactorFairSeq" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Optimizer</span></code></p>
 <p>Implements Adafactor algorithm.</p>
 <p>This implementation is based on:
@@ -511,7 +616,7 @@ whether warm-up initialization is being used (default: False)</p></li>
 </dl>
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.AdaFactorFairSeq.step">
-<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">closure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#AdaFactorFairSeq.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.AdaFactorFairSeq.step" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">closure</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#AdaFactorFairSeq.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.AdaFactorFairSeq.step" title="Link to this definition"></a></dt>
 <dd><p>Performs a single optimization step.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -525,7 +630,7 @@ and returns the loss.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.MultipleOptimizer">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">MultipleOptimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suboptimizers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grad_scaler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">MultipleOptimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">suboptimizers</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grad_scaler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Separate sub-optimizers for each distributed component.
 Handles creation of multiple optimizers, grad scaling,
@@ -533,31 +638,31 @@ restoring from checkpoint, backward, zero_grad,
 deciding which suboptimizers to step, and reporting.</p>
 <dl class="py property">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.MultipleOptimizer.amp">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amp</span></span><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.amp" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">amp</span></span><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.amp" title="Link to this definition"></a></dt>
 <dd><p>True if use torch amp mix precision training.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.MultipleOptimizer.externally_managed_step">
-<span class="sig-name descname"><span class="pre">externally_managed_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gradient_syncs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer.externally_managed_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.externally_managed_step" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">externally_managed_step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gradient_syncs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer.externally_managed_step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.externally_managed_step" title="Link to this definition"></a></dt>
 <dd><p>Step through only the trained suboptimizers</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.MultipleOptimizer.load_state_dict">
-<span class="sig-name descname"><span class="pre">load_state_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer.load_state_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.load_state_dict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">load_state_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state_dict</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer.load_state_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.load_state_dict" title="Link to this definition"></a></dt>
 <dd><p>Loads the optimizer from the state dictionary</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.MultipleOptimizer.state_dict">
-<span class="sig-name descname"><span class="pre">state_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer.state_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.state_dict" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">state_dict</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer.state_dict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.state_dict" title="Link to this definition"></a></dt>
 <dd><p>Returns the state dictionary</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.MultipleOptimizer.training_step">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">training_step</span></span><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.training_step" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">training_step</span></span><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.training_step" title="Link to this definition"></a></dt>
 <dd><p>Global training step, incremented for each minibatch.
 There may not be any actual parameters that have been trained this number of steps,
 or any optimizer stepped this number of times.</p>
@@ -565,7 +670,7 @@ or any optimizer stepped this number of times.</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.MultipleOptimizer.zero_grad">
-<span class="sig-name descname"><span class="pre">zero_grad</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer.zero_grad"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.zero_grad" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">zero_grad</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#MultipleOptimizer.zero_grad"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.MultipleOptimizer.zero_grad" title="Link to this definition"></a></dt>
 <dd><p>Reset the gradient of all sub-optimizers to zero</p>
 </dd></dl>
 
@@ -573,31 +678,31 @@ or any optimizer stepped this number of times.</p>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.SubOptimizer">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">SubOptimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">optimizer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate_decay_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_grad_norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grad_scaler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#SubOptimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">SubOptimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">optimizer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">learning_rate_decay_fn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_grad_norm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grad_scaler</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#SubOptimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer" title="Link to this definition"></a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
 <p>Wraps a base optimizer (torch.optim.Optimizer).
 Handles learning rate scheduling and grad clipping.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.SubOptimizer.learning_rate">
-<span class="sig-name descname"><span class="pre">learning_rate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#SubOptimizer.learning_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer.learning_rate" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">learning_rate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#SubOptimizer.learning_rate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer.learning_rate" title="Link to this definition"></a></dt>
 <dd><p>Returns the current learning rate.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.SubOptimizer.step">
-<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#SubOptimizer.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer.step" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#SubOptimizer.step"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer.step" title="Link to this definition"></a></dt>
 <dd><p>Update the model parameters based on current gradients.</p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.SubOptimizer.training_step">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">training_step</span></span><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer.training_step" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">training_step</span></span><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer.training_step" title="Link to this definition"></a></dt>
 <dd><p>The current training step.</p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.SubOptimizer.zero_grad">
-<span class="sig-name descname"><span class="pre">zero_grad</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#SubOptimizer.zero_grad"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer.zero_grad" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">zero_grad</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#SubOptimizer.zero_grad"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.SubOptimizer.zero_grad" title="Link to this definition"></a></dt>
 <dd><p>Zero the gradients of optimized parameters.</p>
 </dd></dl>
 
@@ -605,19 +710,19 @@ Handles learning rate scheduling and grad clipping.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.exponential_decay">
-<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">exponential_decay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#exponential_decay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.exponential_decay" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">exponential_decay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#exponential_decay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.exponential_decay" title="Link to this definition"></a></dt>
 <dd><p>A standard exponential decay, scaling the learning rate by <code class="xref py py-obj docutils literal notranslate"><span class="pre">rate</span></code>
 every <code class="xref py py-obj docutils literal notranslate"><span class="pre">decay_steps</span></code> steps.</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.get_base_optimizer">
-<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">get_base_optimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#get_base_optimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.get_base_optimizer" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">get_base_optimizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#get_base_optimizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.get_base_optimizer" title="Link to this definition"></a></dt>
 <dd><p>Builds the PyTorch optimizer factory.</p>
 <p>We use the default parameters for Adam that are suggested by
 the original paper <a class="reference external" href="https://arxiv.org/pdf/1412.6980.pdf">https://arxiv.org/pdf/1412.6980.pdf</a>
 These values are also used by other established implementations,
-e.g. <a class="reference external" href="https://www.tensorflow.org/api_docs/python/tf/train/AdamOptimizer">https://www.tensorflow.org/api_docs/python/tf/train/AdamOptimizer</a>
+e.g. <a class="reference external" href="https://www.tensorflow.org/api_docs/python/tf/compat/v1/train/AdamOptimizer">https://www.tensorflow.org/api_docs/python/tf/compat/v1/train/AdamOptimizer</a>
 <a class="reference external" href="https://keras.io/optimizers/">https://keras.io/optimizers/</a>
 Recently there are slightly different values used in the paper
 “Attention is all you need”
@@ -636,26 +741,26 @@ established value, so we use that here as well</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.make_learning_rate_decay_fn">
-<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">make_learning_rate_decay_fn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#make_learning_rate_decay_fn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.make_learning_rate_decay_fn" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">make_learning_rate_decay_fn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#make_learning_rate_decay_fn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.make_learning_rate_decay_fn" title="Link to this definition"></a></dt>
 <dd><p>Returns the learning decay function from options.</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.noam_decay">
-<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">noam_decay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warmup_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_dim</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#noam_decay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.noam_decay" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">noam_decay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warmup_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_dim</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#noam_decay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.noam_decay" title="Link to this definition"></a></dt>
 <dd><p>Learning rate schedule described in
 <a class="reference external" href="https://arxiv.org/pdf/1706.03762.pdf">https://arxiv.org/pdf/1706.03762.pdf</a>.</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.noamwd_decay">
-<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">noamwd_decay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warmup_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#noamwd_decay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.noamwd_decay" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">noamwd_decay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warmup_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_dim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rate</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">decay_steps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_step</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#noamwd_decay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.noamwd_decay" title="Link to this definition"></a></dt>
 <dd><p>Learning rate schedule optimized for huge batches</p>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="mammoth.utils.optimizers.rsqrt_decay">
-<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">rsqrt_decay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warmup_steps</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#rsqrt_decay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.rsqrt_decay" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">mammoth.utils.optimizers.</span></span><span class="sig-name descname"><span class="pre">rsqrt_decay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warmup_steps</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/utils/optimizers.html#rsqrt_decay"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.utils.optimizers.rsqrt_decay" title="Link to this definition"></a></dt>
 <dd><p>Decay based on the reciprocal of the step square root.</p>
 </dd></dl>
 
@@ -666,7 +771,7 @@ established value, so we use that here as well</p>
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="options/server.html" class="btn btn-neutral float-left" title="Server" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ref.html" class="btn btn-neutral float-left" title="References" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="mammoth.modules.html" class="btn btn-neutral float-right" title="Modules" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

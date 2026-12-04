@@ -7,17 +7,21 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Installation &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="LUMI &amp; Roihu Quickstart" href="CSC_quickstart.html" />
-    <link rel="prev" title="Attention Bridge" href="attention_bridges.html" /> 
+    <link rel="next" title="Quickstart" href="quickstart.html" />
+    <link rel="prev" title="Overview" href="main.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -40,60 +44,72 @@
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
-<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="attention_bridges.html">Attention Bridge</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Installation</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#install-from-source-recommended">Install from source (recommended)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-pypi-recommended">Install from PyPI (recommended)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#choosing-the-right-pytorch-build">Choosing the right PyTorch build</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="#install-from-pypi">Install from PyPI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#install-from-source">Install from source</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#verify-the-installation">Verify the installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#optional-dependencies">Optional dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#next-steps">Next steps</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -121,19 +137,38 @@
            <div itemprop="articleBody">
              
   <section id="installation">
-<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h1>
-<p>This guide covers installing MAMMOTH on a local machine or a generic GPU server. For the CSC supercomputers (LUMI and Roihu), which need cluster-specific modules or a container, see the <a class="reference internal" href="CSC_quickstart.html"><span class="doc">LUMI &amp; Roihu quickstart</span></a>.</p>
+<h1>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<p>This guide covers installing MAMMOTH on a local machine or a generic GPU server. For the CSC supercomputers (LUMI and Roihu), which need cluster-specific modules or a container, see the <a class="reference internal" href="CSC_quickstart.html"><span class="std std-doc">LUMI &amp; Roihu quickstart</span></a>.</p>
 <section id="requirements">
-<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">¶</a></h2>
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Python 3.10 or newer</p></li>
-<li><p>PyTorch 2.8 or newer (the test suite is verified on 2.8.0). A GPU build is needed for real training. CPU-only is fine for tests and small experiments.</p></li>
+<li><p>Python 3.11 or newer</p></li>
+<li><p>PyTorch 2.8 or newer (the test suite is verified on 2.8.0). A GPU build is needed for real training. A CPU-only build is enough for inference: Mammoth trains big and runs small. Training a multilingual model needs many GPUs, but translating one direction loads only the encoder and decoder components that direction uses, so a single task runs comfortably on a laptop CPU (see <a class="reference internal" href="serving.html"><span class="std std-doc">Running a Translation Server</span></a>). CPU-only is also fine for tests and small experiments.</p></li>
 <li><p>A Unix-like OS (Linux or macOS)</p></li>
 </ul>
 </section>
-<section id="install-from-source-recommended">
-<h2>Install from source (recommended)<a class="headerlink" href="#install-from-source-recommended" title="Link to this heading">¶</a></h2>
-<p>Installing from source gives you the latest code and lets you edit it.</p>
+<section id="install-from-pypi-recommended">
+<h2>Install from PyPI (recommended)<a class="headerlink" href="#install-from-pypi-recommended" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+<span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+
+pip<span class="w"> </span>install<span class="w"> </span>mammoth-nlp
+</pre></div>
+</div>
+<p>This installs MAMMOTH, its dependencies and its command-line tools.</p>
+<section id="choosing-the-right-pytorch-build">
+<h3>Choosing the right PyTorch build<a class="headerlink" href="#choosing-the-right-pytorch-build" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mammoth-nlp</span></code> asks for <code class="docutils literal notranslate"><span class="pre">torch&gt;=2.8</span></code>, which pip resolves to the default PyPI build. For a specific CUDA or ROCm version, install PyTorch first by following the selector at <a class="reference external" href="https://pytorch.org/get-started/locally/">pytorch.org</a>, then install MAMMOTH:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># example: CUDA 12.6 wheels</span>
+pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cu126
+pip<span class="w"> </span>install<span class="w"> </span>mammoth-nlp<span class="w">   </span><span class="c1"># keeps the torch you just installed if it satisfies torch&gt;=2.8</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="install-from-source">
+<h2>Install from source<a class="headerlink" href="#install-from-source" title="Link to this heading"></a></h2>
+<p>Install from source if you want the latest unreleased code or want to edit MAMMOTH itself.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Helsinki-NLP/mammoth.git
 <span class="nb">cd</span><span class="w"> </span>mammoth
 
@@ -144,75 +179,95 @@ pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </s
 pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </pre></div>
 </div>
-<section id="choosing-the-right-pytorch-build">
-<h3>Choosing the right PyTorch build<a class="headerlink" href="#choosing-the-right-pytorch-build" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> asks for <code class="docutils literal notranslate"><span class="pre">torch&gt;=2.8</span></code>, which pip resolves to the default PyPI build. For a specific CUDA or ROCm version, install PyTorch first by following the selector at <a class="reference external" href="https://pytorch.org/get-started/locally/">pytorch.org</a>, then install the rest:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># example: CUDA 12.6 wheels</span>
-pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>--index-url<span class="w"> </span>https://download.pytorch.org/whl/cu126
-pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w">   </span><span class="c1"># keeps the torch you just installed if it satisfies torch&gt;=2.8</span>
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
-</pre></div>
-</div>
-<p>If you need a torch older than 2.8, skip that line with <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-v</span> <span class="pre">'^torch'</span> <span class="pre">requirements.txt</span> <span class="pre">|</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-r</span> <span class="pre">/dev/stdin</span></code>.</p>
-</section>
-</section>
-<section id="install-from-pypi">
-<h2>Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Link to this heading">¶</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>mammoth-nlp
-</pre></div>
-</div>
-<p>This installs the package and its console scripts, but not the dependencies (see the note above). Install PyTorch and the packages from <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> separately.</p>
+<p>To pick a PyTorch build, install it first as shown above. If you need a torch older than 2.8, skip the torch line with <code class="docutils literal notranslate"><span class="pre">grep</span> <span class="pre">-v</span> <span class="pre">'^torch'</span> <span class="pre">requirements.txt</span> <span class="pre">|</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-r</span> <span class="pre">/dev/stdin</span></code>.</p>
 </section>
 <section id="verify-the-installation">
-<h2>Verify the installation<a class="headerlink" href="#verify-the-installation" title="Link to this heading">¶</a></h2>
+<h2>Verify the installation<a class="headerlink" href="#verify-the-installation" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import mammoth, torch; print('torch', torch.__version__, '| cuda', torch.cuda.is_available())"</span>
 mammoth_train<span class="w"> </span>--help
 </pre></div>
 </div>
-<p>The command-line tools installed by <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code> are:</p>
-<table border="1" class="docutils">
+<p>The command-line tools installed with the package are:</p>
+<table class="docutils align-default">
 <thead>
-<tr>
-<th>Command</th>
-<th>Purpose</th>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Purpose</p></th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><code>mammoth_train</code></td>
-<td>train a model (equivalent to <code>python train.py</code>)</td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_train</span></code></p></td>
+<td><p>train a model</p></td>
 </tr>
-<tr>
-<td><code>mammoth_translate</code></td>
-<td>translate with a trained model</td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code></p></td>
+<td><p>translate with a trained model</p></td>
 </tr>
-<tr>
-<td><code>mammoth_config_config</code></td>
-<td>generate multi-task configs, see <a href="config_config.md">config_config</a></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_build_vocab</span></code></p></td>
+<td><p>train a BPE tokenizer</p></td>
 </tr>
-<tr>
-<td><code>mammoth_iterate_tasks</code></td>
-<td>list the tasks in a config, optionally as <code>--task_id</code> arguments with <code>--src</code>/<code>--output</code> path templates (handy for translation scripts)</td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_export_hf</span></code></p></td>
+<td><p>convert a trained model to Hugging Face format</p></td>
 </tr>
-<tr>
-<td><code>mammoth_generate_synth_data</code></td>
-<td>generate synthetic toy data for the <a href="quickstart.md">quickstart</a></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_upload</span></code></p></td>
+<td><p>upload a converted model to the Hugging Face Hub</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_download</span></code></p></td>
+<td><p>download a model (or one task of a bundle) from the Hugging Face Hub</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code></p></td>
+<td><p>run a local translation server with a web page (<a class="reference internal" href="serving.html"><span class="std std-doc">serving</span></a>); needs the <code class="docutils literal notranslate"><span class="pre">server</span></code> extra</p></td>
 </tr>
 </tbody>
-</table><p>The repository root also has <code class="docutils literal notranslate"><span class="pre">train.py</span></code> and <code class="docutils literal notranslate"><span class="pre">translate.py</span></code>, which do the same thing without installing the package.</p>
+</table>
+<p>See <a class="reference internal" href="HF_TOKENIZERS.html"><span class="std std-doc">HF tokenizers</span></a> for <code class="docutils literal notranslate"><span class="pre">mammoth_build_vocab</span></code>, the <a class="reference internal" href="quickstart.html"><span class="std std-doc">quickstart</span></a> for training and translating, and <a class="reference internal" href="exporting_to_huggingface.html"><span class="std std-doc">export to Hugging Face</span></a> for the three Hugging Face commands.</p>
+<p>In a source checkout, the repository root also has <code class="docutils literal notranslate"><span class="pre">train.py</span></code> and <code class="docutils literal notranslate"><span class="pre">translate.py</span></code>, which do the same as <code class="docutils literal notranslate"><span class="pre">mammoth_train</span></code> and <code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code>.</p>
 </section>
 <section id="optional-dependencies">
-<h2>Optional dependencies<a class="headerlink" href="#optional-dependencies" title="Link to this heading">¶</a></h2>
+<h2>Optional dependencies<a class="headerlink" href="#optional-dependencies" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>Hugging Face tokenizers and export.</strong> <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> already includes <code class="docutils literal notranslate"><span class="pre">tokenizers</span></code>, <code class="docutils literal notranslate"><span class="pre">transformers</span></code>, <code class="docutils literal notranslate"><span class="pre">huggingface-hub</span></code> and <code class="docutils literal notranslate"><span class="pre">safetensors</span></code>. See the <a class="reference internal" href="HF_TOKENIZERS.html"><span class="doc">HF tokenizers guide</span></a> and the <a class="reference internal" href="exporting_to_huggingface.html"><span class="doc">export guide</span></a>.</p></li>
+<li><p><strong>Hugging Face tokenizers and export.</strong> <code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code> already includes <code class="docutils literal notranslate"><span class="pre">tokenizers</span></code>, <code class="docutils literal notranslate"><span class="pre">transformers</span></code>, <code class="docutils literal notranslate"><span class="pre">huggingface-hub</span></code> and <code class="docutils literal notranslate"><span class="pre">safetensors</span></code>. See the <a class="reference internal" href="HF_TOKENIZERS.html"><span class="std std-doc">HF tokenizers guide</span></a> and the <a class="reference internal" href="exporting_to_huggingface.html"><span class="std std-doc">export guide</span></a>.</p></li>
+<li><p><strong>Translation server.</strong> <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'mammoth-nlp[server]'</span></code> adds FastAPI and uvicorn for <code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code>.</p></li>
 </ul>
 </section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h2>
+<p><strong><code class="docutils literal notranslate"><span class="pre">mammoth_&lt;cmd&gt;:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code>.</strong> The commands exist only after <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> (from PyPI or <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">.</span></code>), and only while that venv is active. In a source checkout without installing, run the module instead, from the repository root:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Module</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_train</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mammoth.bin.train</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mammoth.bin.translate</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_build_vocab</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mammoth.bin.build_vocab</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mammoth.bin.serve</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_export_hf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mammoth.hf_integration.to_hf.convert_mammoth_to_hf</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_upload</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mammoth.hf_integration.to_hf.push_to_hub</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mammoth_download</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mammoth.hf_integration.to_hf.model_downloader</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="next-steps">
-<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading">¶</a></h2>
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><a class="reference internal" href="quickstart.html"><span class="doc">Quickstart</span></a>: a first training run on synthetic toy data.</p></li>
-<li><p><a class="reference internal" href="CSC_quickstart.html"><span class="doc">LUMI &amp; Roihu quickstart</span></a>: running on the CSC supercomputers.</p></li>
-<li><p><a class="reference internal" href="prepare_data.html"><span class="doc">Data preparation</span></a>: preparing your own corpora.</p></li>
+<li><p><a class="reference internal" href="quickstart.html"><span class="std std-doc">Quickstart</span></a>: train and translate English→German on Multi30k.</p></li>
+<li><p><a class="reference internal" href="CSC_quickstart.html"><span class="std std-doc">LUMI &amp; Roihu quickstart</span></a>: running on the CSC supercomputers.</p></li>
+<li><p><a class="reference internal" href="prepare_data.html"><span class="std std-doc">Data preparation</span></a>: preparing your own corpora.</p></li>
 </ul>
 </section>
 </section>
@@ -221,8 +276,8 @@ mammoth_train<span class="w"> </span>--help
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="attention_bridges.html" class="btn btn-neutral float-left" title="Attention Bridge" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="CSC_quickstart.html" class="btn btn-neutral float-right" title="LUMI &amp; Roihu Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="main.html" class="btn btn-neutral float-left" title="Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

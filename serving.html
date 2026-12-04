@@ -1,0 +1,400 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Running a Translation Server &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="HuggingFace Tokenizers" href="HF_TOKENIZERS.html" />
+    <link rel="prev" title="Exporting to Hugging Face" href="exporting_to_huggingface.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MAMMOTH
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Running a Translation Server</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#install">Install</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#start-the-server">Start the server</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#which-directions-are-loaded">Which directions are loaded</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#options">Options</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#translate-a-file">Translate a file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-web-page">The web page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-http-api">The HTTP API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#opus-mt-compatible">OPUS-MT compatible</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth-extensions">Mammoth extensions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#from-python">From Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#things-to-know">Things to know</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MAMMOTH</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Running a Translation Server</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/serving.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="running-a-translation-server">
+<h1>Running a Translation Server<a class="headerlink" href="#running-a-translation-server" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code> runs a Mammoth model as a translation service on your own machine: a web page to try it out, and an HTTP API that is compatible with the <a class="reference external" href="https://github.com/Helsinki-NLP/Opus-MT">OPUS-MT server</a>. It runs on a laptop CPU; a GPU is optional.</p>
+<p>Think of a Mammoth model as a shelf of parts: language embeddings, encoder and decoder layer stacks, output layers. A translation direction such as <code class="docutils literal notranslate"><span class="pre">eng-spa</span></code> is assembled from a few of those parts, and directions that share a part use the very same copy in memory. So the server runs one process for all directions, adding a direction only loads the parts that are not on the shelf yet, and a direction the model was never trained on (zero-shot) is assembled and served just like a trained one.</p>
+<section id="install">
+<h2>Install<a class="headerlink" href="#install" title="Link to this heading"></a></h2>
+<p>The server is an optional extra of the <code class="docutils literal notranslate"><span class="pre">mammoth-nlp</span></code> package (it adds FastAPI and uvicorn):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">'mammoth-nlp[server]'</span>
+</pre></div>
+</div>
+<p>Or run it without installing anything permanently, using <a class="reference external" href="https://docs.astral.sh/uv/">uv</a>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>uvx<span class="w"> </span>--from<span class="w"> </span><span class="s1">'mammoth-nlp[server]'</span><span class="w"> </span>mammoth_serve<span class="w"> </span>--model<span class="w"> </span>&lt;model&gt;
+</pre></div>
+</div>
+<p>To pin a version, write <code class="docutils literal notranslate"><span class="pre">'mammoth-nlp[server]==&lt;version&gt;'</span></code>.</p>
+</section>
+<section id="start-the-server">
+<h2>Start the server<a class="headerlink" href="#start-the-server" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">--model</span></code> accepts every format Mammoth writes:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># A training checkpoint directory (the *_frame.pt and component files); no conversion needed</span>
+mammoth_serve<span class="w"> </span>--model<span class="w"> </span>path/to/checkpoint_dir
+
+<span class="c1"># An HF export, as a local directory or a Hub repo id: modular, --single-artifact bundle or single task</span>
+mammoth_serve<span class="w"> </span>--model<span class="w"> </span>Helsinki-NLP/&lt;repo&gt;<span class="w"> </span>--tasks<span class="w"> </span>eng-spa,deu-fra
+
+<span class="c1"># A folder made by mammoth_download: serves the directions downloaded into it</span>
+mammoth_download<span class="w"> </span>--repo-id<span class="w"> </span>Helsinki-NLP/&lt;repo&gt;<span class="w"> </span>--local-dir<span class="w"> </span>./model<span class="w"> </span>--src<span class="w"> </span>eng<span class="w"> </span>--tgt<span class="w"> </span>spa
+mammoth_serve<span class="w"> </span>--model<span class="w"> </span>./model
+</pre></div>
+</div>
+<p>For a checkpoint directory the server uses the best checkpoint (<code class="docutils literal notranslate"><span class="pre">*_best_frame.pt</span></code>), or else the one with the largest step; <code class="docutils literal notranslate"><span class="pre">--step</span> <span class="pre">N</span></code> picks a specific step. Hub repos are downloaded into the Hugging Face cache, only the files of the directions you load; for a private repo, log in first with <code class="docutils literal notranslate"><span class="pre">hf</span> <span class="pre">auth</span> <span class="pre">login</span></code>.</p>
+<p>A folder made by <code class="docutils literal notranslate"><span class="pre">mammoth_download</span></code> holds only the files of the directions you downloaded, plus a <code class="docutils literal notranslate"><span class="pre">mammoth_download.json</span></code> that records the repo and its revision. With that record, the server can download further directions into the folder when you ask for them (from the web page, or with <code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/tasks</span></code>), taking them from the same revision so that all files fit together. A folder without the record (made before the record existed, or copied by hand) works too, but more directions have to be downloaded with <code class="docutils literal notranslate"><span class="pre">mammoth_download</span></code>; running it once for any direction writes the record.</p>
+<p>Then open <a class="reference external" href="http://127.0.0.1:8888">http://127.0.0.1:8888</a> in a browser.</p>
+<section id="which-directions-are-loaded">
+<h3>Which directions are loaded<a class="headerlink" href="#which-directions-are-loaded" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">--tasks</span></code> decides what is loaded at start:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">--tasks</span></code></p></th>
+<th class="head"><p>Loads</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">downloaded</span></code> (default)</p></td>
+<td><p>the trained directions, plus the directions you downloaded with <code class="docutils literal notranslate"><span class="pre">mammoth_download</span></code> (also zero-shot ones), whose files are already on disk. Nothing is downloaded at start</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trained</span></code></p></td>
+<td><p>every direction the model was trained on, downloading what is missing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">all</span></code></p></td>
+<td><p>also every zero-shot direction: each source language with each target language</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">none</span></code></p></td>
+<td><p>nothing; load directions later from the web page or the API</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">eng-spa,deu-fra</span></code></p></td>
+<td><p>exactly these directions, trained or zero-shot</p></td>
+</tr>
+</tbody>
+</table>
+<p>With the default, a training checkpoint directory or a complete download serves every trained direction, a partial download serves what was downloaded, and a Hub repo id serves what is in the Hugging Face cache, which may be nothing on the first run; load directions from the web page then, or name them with <code class="docutils literal notranslate"><span class="pre">--tasks</span></code>.</p>
+<p>For a zero-shot direction the server uses the encoder path the source language was trained with and the decoder path the target language was trained with (the path most trained tasks use for that language, if there are several). Whether zero-shot output is any good depends on the model: a model trained on only a few directions usually produces nonsense for directions it has never seen. Each direction is marked <code class="docutils literal notranslate"><span class="pre">trained</span></code> or <code class="docutils literal notranslate"><span class="pre">zero-shot</span></code> on the web page and in the API.</p>
+</section>
+<section id="options">
+<h3>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--device</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code>, <code class="docutils literal notranslate"><span class="pre">cuda</span></code>, <code class="docutils literal notranslate"><span class="pre">cuda:N</span></code> or <code class="docutils literal notranslate"><span class="pre">mps</span></code>; <code class="docutils literal notranslate"><span class="pre">auto</span></code> = <code class="docutils literal notranslate"><span class="pre">cuda</span></code> if available, else <code class="docutils literal notranslate"><span class="pre">cpu</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--dtype</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fp32</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fp32</span></code>, <code class="docutils literal notranslate"><span class="pre">bf16</span></code> or <code class="docutils literal notranslate"><span class="pre">fp16</span></code>. <code class="docutils literal notranslate"><span class="pre">bf16</span></code> halves the memory</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--threads</span></code></p></td>
+<td><p>torch’s choice</p></td>
+<td><p>CPU threads for torch</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--host</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code></p></td>
+<td><p>interface to listen on; the default accepts connections from this machine only</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--port</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">8888</span></code></p></td>
+<td><p>port, as in OPUS-MT</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--num-beams</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4</span></code></p></td>
+<td><p>beam size</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--max-new-tokens</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">512</span></code></p></td>
+<td><p>longest translation, in tokens; also the upper limit a request may ask for</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--max-length-factor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.0</span></code></p></td>
+<td><p>a translation may also be at most this many times as long as its input (+ 10 tokens)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--max-batch-size</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>segments translated together</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--max-batch-tokens</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4096</span></code></p></td>
+<td><p>padded tokens translated together (segments × longest segment)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Run <code class="docutils literal notranslate"><span class="pre">mammoth_serve</span> <span class="pre">--help</span></code> for the full list.</p>
+</section>
+</section>
+<section id="translate-a-file">
+<h2>Translate a file<a class="headerlink" href="#translate-a-file" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">--src</span></code>, <code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code> translates a file and exits instead of starting the server. The file has one segment per line, like training data; the output has exactly one translation per input line, in the same order, and empty lines stay empty, so it lines up with a reference for evaluation. Name exactly one direction with <code class="docutils literal notranslate"><span class="pre">--tasks</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_serve<span class="w"> </span>--model<span class="w"> </span>path/to/checkpoint_dir<span class="w"> </span>--tasks<span class="w"> </span>eng-spa<span class="w"> </span>--src<span class="w"> </span>test.eng.gz<span class="w"> </span>--output<span class="w"> </span>test.spa
+</pre></div>
+</div>
+<p>A <code class="docutils literal notranslate"><span class="pre">.gz</span></code> file is read (or, for <code class="docutils literal notranslate"><span class="pre">--output</span></code>, written) as gzip; <code class="docutils literal notranslate"><span class="pre">-</span></code> means standard input. Without <code class="docutils literal notranslate"><span class="pre">--output</span></code> the translations go to standard output, and progress goes to standard error. The other options (<code class="docutils literal notranslate"><span class="pre">--device</span></code>, <code class="docutils literal notranslate"><span class="pre">--dtype</span></code>, <code class="docutils literal notranslate"><span class="pre">--num-beams</span></code>, …) apply as for the server; the server extra is not needed.</p>
+</section>
+<section id="the-web-page">
+<h2>The web page<a class="headerlink" href="#the-web-page" title="Link to this heading"></a></h2>
+<p>Pick a source and a target language, type or paste text, and press <strong>Translate</strong> (or Ctrl+Enter / ⌘+Enter). The lists hold every language of the model; languages whose files are not on disk are marked <em>(not downloaded)</em>. Next to the direction a status shows how far it is:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Button</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>grey <em>Not downloaded</em></p></td>
+<td><p>its files are not on disk</p></td>
+<td><p><strong>Download</strong>: downloads the files (into the model folder, or the Hugging Face cache for a repo id) and loads the direction</p></td>
+</tr>
+<tr class="row-odd"><td><p>amber <em>Downloaded · not loaded</em></p></td>
+<td><p>files on disk, not in memory</p></td>
+<td><p><strong>Load</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>green <em>Ready</em></p></td>
+<td><p>loaded; <strong>Translate</strong> works</p></td>
+<td><p>—</p></td>
+</tr>
+</tbody>
+</table>
+<p>Downloading can take minutes: a language embedding alone can be a few hundred MB. Each line of the input is translated as one segment and empty lines are kept, so the layout of the text survives. Hover over the <code class="docutils literal notranslate"><span class="pre">trained</span></code> / <code class="docutils literal notranslate"><span class="pre">zero-shot</span></code> mark to see which encoder and decoder path the direction uses.</p>
+</section>
+<section id="the-http-api">
+<h2>The HTTP API<a class="headerlink" href="#the-http-api" title="Link to this heading"></a></h2>
+<section id="opus-mt-compatible">
+<h3>OPUS-MT compatible<a class="headerlink" href="#opus-mt-compatible" title="Link to this heading"></a></h3>
+<p>These endpoints behave as in the OPUS-MT server, so its clients work unchanged:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Loaded directions</span>
+curl<span class="w"> </span>http://127.0.0.1:8888/api/languages
+<span class="c1"># {"languages": {"eng": ["spa"], "fra": ["ita"]}}</span>
+
+<span class="c1"># Translate</span>
+curl<span class="w"> </span>http://127.0.0.1:8888/api/translate<span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-d<span class="w"> </span><span class="s1">'{"from": "eng", "to": "spa", "source": "Where is the train station?"}'</span>
+<span class="c1"># {"translation": "¿Dónde está la estación de tren?"}</span>
+
+<span class="c1"># Ready check: 204 once a direction is loaded, 503 before</span>
+curl<span class="w"> </span>-i<span class="w"> </span>http://127.0.0.1:8888/api/ready
+</pre></div>
+</div>
+<p>Language codes are the ones the model was trained with (for example <code class="docutils literal notranslate"><span class="pre">eng</span></code>), not necessarily OPUS-MT’s (<code class="docutils literal notranslate"><span class="pre">en</span></code>). Errors come back as <code class="docutils literal notranslate"><span class="pre">{&quot;error&quot;:</span> <span class="pre">&quot;...&quot;}</span></code>.</p>
+</section>
+<section id="mammoth-extensions">
+<h3>Mammoth extensions<a class="headerlink" href="#mammoth-extensions" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">/api/translate</span></code> also takes a list, and optionally <code class="docutils literal notranslate"><span class="pre">num_beams</span></code> (1–16) and <code class="docutils literal notranslate"><span class="pre">max_new_tokens</span></code> (at most the server’s <code class="docutils literal notranslate"><span class="pre">--max-new-tokens</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>http://127.0.0.1:8888/api/translate<span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-d<span class="w"> </span><span class="s1">'{"from": "fra", "to": "ita", "source": ["Bonjour, comment allez-vous ?", "Je voudrais un café, s il vous plaît.", ""]}'</span>
+<span class="c1"># {"translation": ["Ciao, come stai?", "Vorrei un caffè, per favore.", ""]}</span>
+</pre></div>
+</div>
+<p>Directions can be listed, loaded and unloaded while the server runs:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Every direction the model can serve</span>
+curl<span class="w"> </span>http://127.0.0.1:8888/api/tasks
+<span class="c1"># {"eng-ita": {"src": "eng", "tgt": "ita", "encoder": ["eng", "all"], "decoder": ["ita", "all"],</span>
+<span class="c1">#              "trained": false, "downloaded": true, "loaded": false}, ...}</span>
+
+<span class="c1"># Load one (only parts not in memory yet are read; files not on disk are downloaded first)</span>
+curl<span class="w"> </span>http://127.0.0.1:8888/api/tasks<span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span>-d<span class="w"> </span><span class="s1">'{"task": "eng-ita"}'</span>
+
+<span class="c1"># Unload one (parts no other loaded direction uses are freed)</span>
+curl<span class="w"> </span>-X<span class="w"> </span>DELETE<span class="w"> </span>http://127.0.0.1:8888/api/tasks/eng-ita
+
+<span class="c1"># Device, dtype, loaded directions, which direction uses which part, and</span>
+<span class="c1"># can_download: whether missing files can be downloaded</span>
+curl<span class="w"> </span>http://127.0.0.1:8888/api/health
+</pre></div>
+</div>
+<p>While a direction loads, the other endpoints keep answering, and loaded directions keep translating.</p>
+<p>The interactive API reference (OpenAPI) is at <a class="reference external" href="http://127.0.0.1:8888/docs">http://127.0.0.1:8888/docs</a>.</p>
+</section>
+<section id="from-python">
+<h3>From Python<a class="headerlink" href="#from-python" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"http://127.0.0.1:8888/api/translate"</span><span class="p">,</span>
+                  <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"from"</span><span class="p">:</span> <span class="s2">"eng"</span><span class="p">,</span> <span class="s2">"to"</span><span class="p">:</span> <span class="s2">"spa"</span><span class="p">,</span> <span class="s2">"source"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Hello!"</span><span class="p">,</span> <span class="s2">"Good night."</span><span class="p">]})</span>
+<span class="n">r</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"translation"</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="things-to-know">
+<h2>Things to know<a class="headerlink" href="#things-to-know" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>No sentence splitting.</strong> Each string sent to <code class="docutils literal notranslate"><span class="pre">/api/translate</span></code> is translated as one segment (the web page sends one segment per line). Models are trained on sentences, so a long paragraph translated in one piece may come out worse, or be cut off by the length limits. Split long text into sentences before sending it.</p></li>
+<li><p><strong>One translation at a time.</strong> Requests are translated one after another; on a CPU, translating several at once would only compete for the same cores. Send a list rather than many single requests: a list is batched.</p></li>
+<li><p><strong>Memory.</strong> What counts is the set of parts in memory, not the number of directions: directions that share parts cost little extra. <code class="docutils literal notranslate"><span class="pre">/api/health</span></code> shows which parts are loaded and by whom. <code class="docutils literal notranslate"><span class="pre">--dtype</span> <span class="pre">bf16</span></code> halves the memory; on CPU it can be slower or faster depending on the processor.</p></li>
+<li><p><strong>No authentication.</strong> The server trusts everyone who can reach it, including loading and unloading directions. Keep the default <code class="docutils literal notranslate"><span class="pre">--host</span> <span class="pre">127.0.0.1</span></code> unless the machine is on a network you trust; to reach a server on a remote machine, use an SSH tunnel: <code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">-L</span> <span class="pre">8888:127.0.0.1:8888</span> <span class="pre">&lt;remote&gt;</span></code>.</p></li>
+<li><p><strong>No container image yet.</strong> Install with pip or uvx as above.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="exporting_to_huggingface.html" class="btn btn-neutral float-left" title="Exporting to Hugging Face" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="HF_TOKENIZERS.html" class="btn btn-neutral float-right" title="HuggingFace Tokenizers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, HelsinkiNLP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

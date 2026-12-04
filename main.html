@@ -7,16 +7,20 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Overview &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Quickstart" href="quickstart.html" />
+    <link rel="next" title="Installation" href="install.html" />
     <link rel="prev" title="Contents" href="index.html" /> 
 </head>
 
@@ -44,49 +48,61 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Overview</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#installation">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#citation">Citation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#acknowledgements">Acknowledgements</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="attention_bridges.html">Attention Bridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -114,36 +130,46 @@
            <div itemprop="articleBody">
              
   <section id="overview">
-<h1>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h1>
-<p>This portal provides a detailed documentation of the <strong>MAMMOTH</strong>: Modular Adaptable Massively Multilingual Open Translation &#64; Helsinki.</p>
+<h1>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h1>
+<p><strong>MAMMOTH</strong> (Massively Multilingual Modular Open Translation &#64; Helsinki) is a toolkit for training modular, massively multilingual translation models.</p>
 <section id="installation">
-<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>mammoth-nlp
 </pre></div>
 </div>
-<p>Check out the <a class="reference internal" href="install.html"><span class="doc">installation guide</span></a> to install in specific clusters.</p>
-<p>Take a look at the <a class="reference internal" href="quickstart.html"><span class="doc">quickstart</span></a> to familiarize yourself with the main training workflow.</p>
+<p>See the <a class="reference internal" href="install.html"><span class="doc std std-doc">installation guide</span></a> for PyTorch builds and installing from source, and the <a class="reference internal" href="CSC_quickstart.html"><span class="doc std std-doc">LUMI &amp; Roihu quickstart</span></a> for the CSC clusters.</p>
+<p>Take a look at the <a class="reference internal" href="quickstart.html"><span class="doc std std-doc">quickstart</span></a> to familiarize yourself with the main training workflow.</p>
 </section>
 <section id="citation">
-<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading">¶</a></h2>
-<p>This project is based on <a class="reference external" href="https://opennmt.net">OpenNMT V2</a>.
-When using OpenNMT-py for research please cite the
-<a class="reference external" href="https://doi.org/10.18653/v1/P17-4012">OpenNMT technical report</a></p>
-<p>We published <a class="reference external" href="https://github.com/Helsinki-NLP/FoTraNMT">FoTraNMT</a> the ancestor of MAMMOTH, when using MAMMOTH for research, please cite <a class="reference external" href="https://aclanthology.org/2023.nodalida-1.24">Boggia et al. (2023)</a>.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@inproceedings</span><span class="p">{</span><span class="n">opennmt</span><span class="p">,</span>
-  <span class="n">author</span>    <span class="o">=</span> <span class="p">{</span><span class="n">Guillaume</span> <span class="n">Klein</span> <span class="ow">and</span>
-               <span class="n">Yoon</span> <span class="n">Kim</span> <span class="ow">and</span>
-               <span class="n">Yuntian</span> <span class="n">Deng</span> <span class="ow">and</span>
-               <span class="n">Jean</span> <span class="n">Senellart</span> <span class="ow">and</span>
-               <span class="n">Alexander</span> <span class="n">M</span><span class="o">.</span> <span class="n">Rush</span><span class="p">},</span>
-  <span class="n">title</span>     <span class="o">=</span> <span class="p">{</span><span class="n">OpenNMT</span><span class="p">:</span> <span class="n">Open</span><span class="o">-</span><span class="n">Source</span> <span class="n">Toolkit</span> <span class="k">for</span> <span class="n">Neural</span> <span class="n">Machine</span> <span class="n">Translation</span><span class="p">},</span>
-  <span class="n">booktitle</span> <span class="o">=</span> <span class="p">{</span><span class="n">Proc</span><span class="o">.</span> <span class="n">ACL</span><span class="p">},</span>
-  <span class="n">year</span>      <span class="o">=</span> <span class="p">{</span><span class="mi">2017</span><span class="p">},</span>
-  <span class="n">url</span>       <span class="o">=</span> <span class="p">{</span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">doi</span><span class="o">.</span><span class="n">org</span><span class="o">/</span><span class="mf">10.18653</span><span class="o">/</span><span class="n">v1</span><span class="o">/</span><span class="n">P17</span><span class="o">-</span><span class="mi">4012</span><span class="p">},</span>
-  <span class="n">doi</span>       <span class="o">=</span> <span class="p">{</span><span class="mf">10.18653</span><span class="o">/</span><span class="n">v1</span><span class="o">/</span><span class="n">P17</span><span class="o">-</span><span class="mi">4012</span><span class="p">}</span>
+<h2>Citation<a class="headerlink" href="#citation" title="Link to this heading"></a></h2>
+<p>When using MAMMOTH for research, please cite <a class="reference external" href="https://aclanthology.org/2024.eacl-demo.14/">Mickus et al. (2024)</a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@inproceedings</span><span class="p">{</span><span class="n">mickus</span><span class="o">-</span><span class="n">etal</span><span class="o">-</span><span class="mi">2024</span><span class="o">-</span><span class="n">mammoth</span><span class="p">,</span>
+    <span class="n">title</span> <span class="o">=</span> <span class="s2">"</span><span class="si">{MAMMOTH}</span><span class="s2">: Massively Multilingual Modular Open Translation @ </span><span class="si">{H}</span><span class="s2">elsinki"</span><span class="p">,</span>
+    <span class="n">author</span> <span class="o">=</span> <span class="p">{</span><span class="n">Mickus</span><span class="p">,</span> <span class="n">Timothee</span>  <span class="ow">and</span>
+      <span class="n">Gr</span><span class="p">{</span>\<span class="s2">"o}nroos, Stig-Arne  and</span>
+      <span class="n">Attieh</span><span class="p">,</span> <span class="n">Joseph</span>  <span class="ow">and</span>
+      <span class="n">Boggia</span><span class="p">,</span> <span class="n">Michele</span>  <span class="ow">and</span>
+      <span class="n">De</span> <span class="n">Gibert</span><span class="p">,</span> <span class="n">Ona</span>  <span class="ow">and</span>
+      <span class="n">Ji</span><span class="p">,</span> <span class="n">Shaoxiong</span>  <span class="ow">and</span>
+      <span class="n">Loppi</span><span class="p">,</span> <span class="n">Niki</span> <span class="n">Andreas</span>  <span class="ow">and</span>
+      <span class="n">Raganato</span><span class="p">,</span> <span class="n">Alessandro</span>  <span class="ow">and</span>
+      <span class="n">V</span><span class="p">{</span>\<span class="s1">'a}zquez, Ra{</span><span class="se">\'</span><span class="s1">u}l  and</span>
+      <span class="n">Tiedemann</span><span class="p">,</span> <span class="n">J</span><span class="p">{</span>\<span class="s2">"o}rg},</span>
+    <span class="n">editor</span> <span class="o">=</span> <span class="s2">"Aletras, Nikolaos  and</span>
+      <span class="n">De</span> <span class="n">Clercq</span><span class="p">,</span> <span class="n">Orphee</span><span class="s2">",</span>
+    <span class="n">booktitle</span> <span class="o">=</span> <span class="s2">"Proceedings of the 18th Conference of the </span><span class="si">{E}</span><span class="s2">uropean Chapter of the </span><span class="si">{A}</span><span class="s2">ssociation for </span><span class="si">{C}</span><span class="s2">omputational </span><span class="si">{L}</span><span class="s2">inguistics: System Demonstrations"</span><span class="p">,</span>
+    <span class="n">month</span> <span class="o">=</span> <span class="n">mar</span><span class="p">,</span>
+    <span class="n">year</span> <span class="o">=</span> <span class="s2">"2024"</span><span class="p">,</span>
+    <span class="n">address</span> <span class="o">=</span> <span class="s2">"St. Julians, Malta"</span><span class="p">,</span>
+    <span class="n">publisher</span> <span class="o">=</span> <span class="s2">"Association for Computational Linguistics"</span><span class="p">,</span>
+    <span class="n">url</span> <span class="o">=</span> <span class="s2">"https://aclanthology.org/2024.eacl-demo.14/"</span><span class="p">,</span>
+    <span class="n">doi</span> <span class="o">=</span> <span class="s2">"10.18653/v1/2024.eacl-demo.14"</span><span class="p">,</span>
+    <span class="n">pages</span> <span class="o">=</span> <span class="s2">"127--136"</span>
 <span class="p">}</span>
-
-<span class="nd">@inproceedings</span><span class="p">{</span><span class="n">boggia</span><span class="o">-</span><span class="n">etal</span><span class="o">-</span><span class="mi">2023</span><span class="o">-</span><span class="n">dozens</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>MAMMOTH grew out of <a class="reference external" href="https://github.com/Helsinki-NLP/FoTraNMT">FoTraNMT</a>, introduced in <a class="reference external" href="https://aclanthology.org/2023.nodalida-1.24">Boggia et al. (2023)</a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@inproceedings</span><span class="p">{</span><span class="n">boggia</span><span class="o">-</span><span class="n">etal</span><span class="o">-</span><span class="mi">2023</span><span class="o">-</span><span class="n">dozens</span><span class="p">,</span>
     <span class="n">title</span> <span class="o">=</span> <span class="s2">"Dozens of Translation Directions or Millions of Shared Parameters? Comparing Two Types of Multilinguality in Modular Machine Translation"</span><span class="p">,</span>
     <span class="n">author</span> <span class="o">=</span> <span class="p">{</span><span class="n">Boggia</span><span class="p">,</span> <span class="n">Michele</span>  <span class="ow">and</span>
       <span class="n">Gr</span><span class="p">{</span>\<span class="s2">"o}nroos, Stig-Arne  and</span>
@@ -163,6 +189,24 @@ When using OpenNMT-py for research please cite the
 </pre></div>
 </div>
 </section>
+<section id="acknowledgements">
+<h2>Acknowledgements<a class="headerlink" href="#acknowledgements" title="Link to this heading"></a></h2>
+<p>MAMMOTH started as a fork of <a class="reference external" href="https://github.com/OpenNMT/OpenNMT-py">OpenNMT-py</a> (<a class="reference external" href="https://doi.org/10.18653/v1/P17-4012">Klein et al., 2017</a>). The model and training code have since been rewritten, but parts of the data pipeline and decoding still come from it:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@inproceedings</span><span class="p">{</span><span class="n">opennmt</span><span class="p">,</span>
+  <span class="n">author</span>    <span class="o">=</span> <span class="p">{</span><span class="n">Guillaume</span> <span class="n">Klein</span> <span class="ow">and</span>
+               <span class="n">Yoon</span> <span class="n">Kim</span> <span class="ow">and</span>
+               <span class="n">Yuntian</span> <span class="n">Deng</span> <span class="ow">and</span>
+               <span class="n">Jean</span> <span class="n">Senellart</span> <span class="ow">and</span>
+               <span class="n">Alexander</span> <span class="n">M</span><span class="o">.</span> <span class="n">Rush</span><span class="p">},</span>
+  <span class="n">title</span>     <span class="o">=</span> <span class="p">{</span><span class="n">OpenNMT</span><span class="p">:</span> <span class="n">Open</span><span class="o">-</span><span class="n">Source</span> <span class="n">Toolkit</span> <span class="k">for</span> <span class="n">Neural</span> <span class="n">Machine</span> <span class="n">Translation</span><span class="p">},</span>
+  <span class="n">booktitle</span> <span class="o">=</span> <span class="p">{</span><span class="n">Proc</span><span class="o">.</span> <span class="n">ACL</span><span class="p">},</span>
+  <span class="n">year</span>      <span class="o">=</span> <span class="p">{</span><span class="mi">2017</span><span class="p">},</span>
+  <span class="n">url</span>       <span class="o">=</span> <span class="p">{</span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">doi</span><span class="o">.</span><span class="n">org</span><span class="o">/</span><span class="mf">10.18653</span><span class="o">/</span><span class="n">v1</span><span class="o">/</span><span class="n">P17</span><span class="o">-</span><span class="mi">4012</span><span class="p">},</span>
+  <span class="n">doi</span>       <span class="o">=</span> <span class="p">{</span><span class="mf">10.18653</span><span class="o">/</span><span class="n">v1</span><span class="o">/</span><span class="n">P17</span><span class="o">-</span><span class="mi">4012</span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
 </section>
 
 
@@ -170,7 +214,7 @@ When using OpenNMT-py for research please cite the
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="index.html" class="btn btn-neutral float-left" title="Contents" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="quickstart.html" class="btn btn-neutral float-right" title="Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="install.html" class="btn btn-neutral float-right" title="Installation" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

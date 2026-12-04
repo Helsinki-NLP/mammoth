@@ -1,0 +1,233 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indexed Datasets (Pretokenization) &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Tips and tricks for training" href="training_tips.html" />
+    <link rel="prev" title="Prepare Data" href="prepare_data.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MAMMOTH
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Indexed Datasets (Pretokenization)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#automatic-indexing">Automatic indexing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#manual-indexing">Manual indexing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-example">Configuration example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#length-filtering">Length filtering</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MAMMOTH</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Indexed Datasets (Pretokenization)</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/indexed_datasets.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="indexed-datasets-pretokenization">
+<h1>Indexed Datasets (Pretokenization)<a class="headerlink" href="#indexed-datasets-pretokenization" title="Link to this heading"></a></h1>
+<p>By default MAMMOTH tokenizes the text while it trains. For large corpora you can tokenize once up front instead: each text file is turned into an indexed dataset, a <code class="docutils literal notranslate"><span class="pre">.bin</span></code> file with the token ids and an <code class="docutils literal notranslate"><span class="pre">.idx</span></code> file with the sentence offsets. Training then reads token ids directly.</p>
+<ul class="simple">
+<li><p>Enable it per task with <code class="docutils literal notranslate"><span class="pre">data_type:</span> <span class="pre">indexed</span></code>.</p></li>
+<li><p>Transforms (<code class="docutils literal notranslate"><span class="pre">filtertoolong</span></code>, <code class="docutils literal notranslate"><span class="pre">prefix</span></code>, <code class="docutils literal notranslate"><span class="pre">denoising</span></code>, …) do <strong>not</strong> run on indexed data; they are ignored with a warning. Filter the data before you index it (see <a class="reference internal" href="#length-filtering">Length filtering</a> below).</p></li>
+<li><p>Length filtering is not part of indexing. Keep every sentence within <code class="docutils literal notranslate"><span class="pre">max_length</span></code> tokens.</p></li>
+</ul>
+<section id="automatic-indexing">
+<h2>Automatic indexing<a class="headerlink" href="#automatic-indexing" title="Link to this heading"></a></h2>
+<p>Point <code class="docutils literal notranslate"><span class="pre">path_src</span></code> / <code class="docutils literal notranslate"><span class="pre">path_tgt</span></code> (and the validation paths) at the text files as usual and add <code class="docutils literal notranslate"><span class="pre">data_type:</span> <span class="pre">indexed</span></code>. Before training, MAMMOTH looks for <code class="docutils literal notranslate"><span class="pre">.bin</span></code> / <code class="docutils literal notranslate"><span class="pre">.idx</span></code> files next to each text file. If they are missing, it creates them there; later runs reuse them. The indexed files are named after the text file with a <code class="docutils literal notranslate"><span class="pre">.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">.gz</span></code> or <code class="docutils literal notranslate"><span class="pre">.txt.gz</span></code> extension removed, e.g. <code class="docutils literal notranslate"><span class="pre">train.ar.txt</span></code> → <code class="docutils literal notranslate"><span class="pre">train.ar.bin</span></code> + <code class="docutils literal notranslate"><span class="pre">train.ar.idx</span></code>.</p>
+</section>
+<section id="manual-indexing">
+<h2>Manual indexing<a class="headerlink" href="#manual-indexing" title="Link to this heading"></a></h2>
+<p>To index a file yourself, e.g. in a separate CPU job:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>mammoth.scripts.preprocess_indexed<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--input<span class="w"> </span>data/ar-en/train.ar.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--output_prefix<span class="w"> </span>data/ar-en/train.ar<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--vocab_path<span class="w"> </span>tokenizers/ar/tokenizer.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--workers<span class="w"> </span><span class="m">8</span>
+</pre></div>
+</div>
+<p>This writes <code class="docutils literal notranslate"><span class="pre">data/ar-en/train.ar.bin</span></code> and <code class="docutils literal notranslate"><span class="pre">data/ar-en/train.ar.idx</span></code>. In the config, give the prefix (or the original text path, which maps to the same prefix) as the data path.</p>
+</section>
+<section id="configuration-example">
+<h2>Configuration example<a class="headerlink" href="#configuration-example" title="Link to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">512</span>
+
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ar-en</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">src_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ara-eng</span>
+<span class="w">    </span><span class="nt">data_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">indexed</span><span class="w">            </span><span class="c1"># no transforms for this task</span>
+<span class="w">    </span><span class="nt">node_gpu</span><span class="p">:</span><span class="w"> </span><span class="s">"0:0"</span>
+<span class="w">    </span><span class="nt">enc_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ara</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">all</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">dec_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">all</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">eng</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">path_src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/ar-en/train.ar.txt</span>
+<span class="w">    </span><span class="nt">path_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/ar-en/train.en.txt</span>
+<span class="w">    </span><span class="nt">path_valid_src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/ar-en/val.ar.txt</span>
+<span class="w">    </span><span class="nt">path_valid_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/ar-en/val.en.txt</span>
+<span class="w">  </span><span class="nt">fi-fi</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">src_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fin-fin</span>
+<span class="w">    </span><span class="nt">node_gpu</span><span class="p">:</span><span class="w"> </span><span class="s">"0:1"</span>
+<span class="w">    </span><span class="nt">enc_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">fin</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">all</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">dec_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">all</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">fin</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">transforms</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">denoising</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">filtertoolong</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># plain text task: transforms work</span>
+<span class="w">    </span><span class="nt">path_src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/fi/train.fi.txt</span>
+<span class="w">    </span><span class="nt">path_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/fi/train.fi.txt</span>
+<span class="w">    </span><span class="nt">path_valid_src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/fi/val.fi.txt</span>
+<span class="w">    </span><span class="nt">path_valid_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/fi/val.fi.txt</span>
+</pre></div>
+</div>
+<p>Indexed and plain-text tasks can be mixed in one config.</p>
+</section>
+<section id="length-filtering">
+<h2>Length filtering<a class="headerlink" href="#length-filtering" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">filter_by_length</span></code> drops sentence pairs whose tokenized length is outside a range, using the same HuggingFace tokenizers as training:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>mammoth.scripts.filter_by_length<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--src_input<span class="w"> </span>data/ar-en/train.ar.raw<span class="w"> </span>--tgt_input<span class="w"> </span>data/ar-en/train.en.raw<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--src_output<span class="w"> </span>data/ar-en/train.ar.txt<span class="w"> </span>--tgt_output<span class="w"> </span>data/ar-en/train.en.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--src_tokenizer<span class="w"> </span>tokenizers/ar/tokenizer.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--tgt_tokenizer<span class="w"> </span>tokenizers/en/tokenizer.json<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--min_length<span class="w"> </span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--max_length<span class="w"> </span><span class="m">512</span>
+</pre></div>
+</div>
+<p>If both sides use the same tokenizer, pass <code class="docutils literal notranslate"><span class="pre">--tokenizer</span></code> once instead of <code class="docutils literal notranslate"><span class="pre">--src_tokenizer</span></code> / <code class="docutils literal notranslate"><span class="pre">--tgt_tokenizer</span></code>. Leave a little room below <code class="docutils literal notranslate"><span class="pre">max_length</span></code> for the <code class="docutils literal notranslate"><span class="pre">&lt;s&gt;</span></code> / <code class="docutils literal notranslate"><span class="pre">&lt;/s&gt;</span></code> tokens MAMMOTH adds.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="prepare_data.html" class="btn btn-neutral float-left" title="Prepare Data" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="training_tips.html" class="btn btn-neutral float-right" title="Tips and tricks for training" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, HelsinkiNLP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

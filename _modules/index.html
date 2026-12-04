@@ -6,9 +6,13 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Overview: module code &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
@@ -397,47 +401,58 @@ window.runMermaid = runMermaid;</script>
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../attention_bridges.html">Attention Bridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../options/train.html">Train</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.html">Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -464,25 +479,36 @@ window.runMermaid = runMermaid;</script>
            <div itemprop="articleBody">
              
   <h1>All modules for which code is available</h1>
-<ul><li><a href="mammoth/inputters/dataloader.html">mammoth.inputters.dataloader</a></li>
+<ul><li><a href="mammoth/hf_integration/to_hf/configuration_mammoth.html">mammoth.hf_integration.to_hf.configuration_mammoth</a></li>
+<li><a href="mammoth/hf_integration/to_hf/convert_mammoth_to_hf.html">mammoth.hf_integration.to_hf.convert_mammoth_to_hf</a></li>
+<li><a href="mammoth/hf_integration/to_hf/inference.html">mammoth.hf_integration.to_hf.inference</a></li>
+<li><a href="mammoth/hf_integration/to_hf/mammoth_hub.html">mammoth.hf_integration.to_hf.mammoth_hub</a></li>
+<li><a href="mammoth/hf_integration/to_hf/model_downloader.html">mammoth.hf_integration.to_hf.model_downloader</a></li>
+<li><a href="mammoth/hf_integration/to_hf/modeling_mammoth.html">mammoth.hf_integration.to_hf.modeling_mammoth</a></li>
+<li><a href="mammoth/hf_integration/to_hf/push_to_hub.html">mammoth.hf_integration.to_hf.push_to_hub</a></li>
+<li><a href="mammoth/inputters/dataloader.html">mammoth.inputters.dataloader</a></li>
 <li><a href="mammoth/inputters/dataset.html">mammoth.inputters.dataset</a></li>
 <li><a href="mammoth/inputters/vocab.html">mammoth.inputters.vocab</a></li>
+<li><a href="mammoth/model_builder.html">mammoth.model_builder</a></li>
 <li><a href="mammoth/models/model.html">mammoth.models.model</a></li>
-<li><a href="mammoth/modules/attention_bridge.html">mammoth.modules.attention_bridge</a></li>
-<li><a href="mammoth/modules/average_attn.html">mammoth.modules.average_attn</a></li>
-<li><a href="mammoth/modules/encoder.html">mammoth.modules.encoder</a></li>
 <li><a href="mammoth/modules/layer_stack.html">mammoth.modules.layer_stack</a></li>
-<li><a href="mammoth/modules/mean_encoder.html">mammoth.modules.mean_encoder</a></li>
-<li><a href="mammoth/modules/multi_headed_attn.html">mammoth.modules.multi_headed_attn</a></li>
-<li><a href="mammoth/modules/position_ffn.html">mammoth.modules.position_ffn</a></li>
-<li><a href="mammoth/modules/transformer_encoder.html">mammoth.modules.transformer_encoder</a></li>
+<li><a href="mammoth/modules/transformer/attention.html">mammoth.modules.transformer.attention</a></li>
+<li><a href="mammoth/modules/transformer/block.html">mammoth.modules.transformer.block</a></li>
+<li><a href="mammoth/modules/transformer/cache.html">mammoth.modules.transformer.cache</a></li>
+<li><a href="mammoth/modules/transformer/ffn.html">mammoth.modules.transformer.ffn</a></li>
+<li><a href="mammoth/modules/transformer/rotary.html">mammoth.modules.transformer.rotary</a></li>
+<li><a href="mammoth/modules/transformer/stack.html">mammoth.modules.transformer.stack</a></li>
+<li><a href="mammoth/modules/transformer/wrapper.html">mammoth.modules.transformer.wrapper</a></li>
+<li><a href="mammoth/serving/app.html">mammoth.serving.app</a></li>
+<li><a href="mammoth/serving/engine.html">mammoth.serving.engine</a></li>
+<li><a href="mammoth/serving/pool.html">mammoth.serving.pool</a></li>
+<li><a href="mammoth/serving/sources.html">mammoth.serving.sources</a></li>
 <li><a href="mammoth/trainer.html">mammoth.trainer</a></li>
 <li><a href="mammoth/translate/beam_search.html">mammoth.translate.beam_search</a></li>
 <li><a href="mammoth/translate/decode_strategy.html">mammoth.translate.decode_strategy</a></li>
 <li><a href="mammoth/translate/greedy_search.html">mammoth.translate.greedy_search</a></li>
 <li><a href="mammoth/translate/penalties.html">mammoth.translate.penalties</a></li>
 <li><a href="mammoth/translate/translation.html">mammoth.translate.translation</a></li>
-<li><a href="mammoth/translate/translation_server.html">mammoth.translate.translation_server</a></li>
 <li><a href="mammoth/translate/translator.html">mammoth.translate.translator</a></li>
 <li><a href="mammoth/utils/optimizers.html">mammoth.utils.optimizers</a></li>
 <li><a href="mammoth/utils/statistics.html">mammoth.utils.statistics</a></li>

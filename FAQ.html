@@ -7,17 +7,21 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Frequently Asked Questions &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Component-level Modularity" href="modular_model.html" />
-    <link rel="prev" title="References" href="ref.html" /> 
+    <link rel="next" title="Contributors" href="CONTRIBUTING.html" />
+    <link rel="prev" title="Hugging Face export" href="mammoth.hf_integration.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,11 +46,55 @@
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
 <li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
 <ul class="current">
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Frequently Asked Questions</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#about-mammoth">About MAMMOTH</a><ul>
@@ -62,12 +110,13 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#tokenizers-and-data">Tokenizers and Data</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#should-i-use-huggingface-tokenizers-or-sentencepiece">Should I use HuggingFace tokenizers or SentencePiece?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#which-tokenizer-should-i-use">Which tokenizer should I use?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#can-i-use-pretrained-huggingface-models-as-a-starting-point">Can I use pretrained HuggingFace models as a starting point?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-do-i-prepare-data-for-training">How do I prepare data for training?</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#exporting-and-inference">Exporting and Inference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#how-do-i-translate-with-a-trained-model">How do I translate with a trained model?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-do-i-export-a-trained-model-to-huggingface">How do I export a trained model to HuggingFace?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#can-i-run-inference-without-installing-mammoth">Can I run inference without installing MAMMOTH?</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#how-do-i-download-mammoth-or-any-models-from-huggingface-hub">How do I download Mammoth (or any) models from HuggingFace Hub?</a></li>
@@ -86,40 +135,7 @@
 </li>
 </ul>
 </li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="attention_bridges.html">Attention Bridge</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
-<li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="options/server.html">Server</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">API</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.translate.translation_server.html">Server</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -147,43 +163,45 @@
            <div itemprop="articleBody">
              
   <section id="frequently-asked-questions">
-<h1>Frequently Asked Questions<a class="headerlink" href="#frequently-asked-questions" title="Link to this heading">¶</a></h1>
+<h1>Frequently Asked Questions<a class="headerlink" href="#frequently-asked-questions" title="Link to this heading"></a></h1>
 <section id="about-mammoth">
-<h2>About MAMMOTH<a class="headerlink" href="#about-mammoth" title="Link to this heading">¶</a></h2>
+<h2>About MAMMOTH<a class="headerlink" href="#about-mammoth" title="Link to this heading"></a></h2>
 <section id="what-is-mammoth">
-<h3>What is MAMMOTH?<a class="headerlink" href="#what-is-mammoth" title="Link to this heading">¶</a></h3>
-<p>MAMMOTH (Massively Multilingual Modular Open Translation Toolkit) is an open-source toolkit for training neural machine translation (NMT) models. It is built on top of <a class="reference external" href="https://opennmt.net/OpenNMT-py/">OpenNMT-py</a> and uses its own native PyTorch transformer implementation as the transformer backend. MAMMOTH is designed for large-scale multilingual training across multiple GPUs and nodes.</p>
+<h3>What is MAMMOTH?<a class="headerlink" href="#what-is-mammoth" title="Link to this heading"></a></h3>
+<p>MAMMOTH (Massively Multilingual Modular Open Translation &#64; Helsinki) is an open-source toolkit for training neural machine translation (NMT) models from modular components: per-language embeddings, and encoder and decoder layer stacks that tasks can share or keep separate. It uses its own transformer implementation built from standard PyTorch modules. MAMMOTH is designed for large-scale multilingual training across multiple GPUs and nodes.</p>
 </section>
 <section id="what-can-i-use-mammoth-for">
-<h3>What can I use MAMMOTH for?<a class="headerlink" href="#what-can-i-use-mammoth-for" title="Link to this heading">¶</a></h3>
+<h3>What can I use MAMMOTH for?<a class="headerlink" href="#what-can-i-use-mammoth-for" title="Link to this heading"></a></h3>
 <p>You can use MAMMOTH to:</p>
 <ul class="simple">
 <li><p>Train translation models from scratch using your own parallel corpora (any language pair)</p></li>
 <li><p>Train massively multilingual models — hundreds of language pairs in a single training run</p></li>
+<li><p>Add a new language to a trained model, training only the new parts (<a class="reference internal" href="examples/extending_with_a_new_language.html"><span class="std std-doc">Extending a Trained Model with a New Language</span></a>)</p></li>
 <li><p>Fine-tune from pretrained HuggingFace models (Gemma3)</p></li>
 <li><p>Export trained models to HuggingFace format for easy sharing and inference</p></li>
 </ul>
 </section>
 <section id="how-does-mammoth-relate-to-opennmt-py">
-<h3>How does MAMMOTH relate to OpenNMT-py?<a class="headerlink" href="#how-does-mammoth-relate-to-opennmt-py" title="Link to this heading">¶</a></h3>
-<p>MAMMOTH builds on top of OpenNMT-py (the PyTorch version of OpenNMT). It inherits the core training pipeline and extends it with modular architecture, flexible parameter sharing, scalable distributed training, and HuggingFace integration.</p>
+<h3>How does MAMMOTH relate to OpenNMT-py?<a class="headerlink" href="#how-does-mammoth-relate-to-opennmt-py" title="Link to this heading"></a></h3>
+<p>MAMMOTH started as a fork of OpenNMT-py (the PyTorch version of OpenNMT). The model and training code have since been rewritten; parts of the data pipeline and decoding still come from OpenNMT-py. OpenNMT-py checkpoints cannot be loaded by MAMMOTH.</p>
 </section>
 <section id="how-can-i-contribute">
-<h3>How can I contribute?<a class="headerlink" href="#how-can-i-contribute" title="Link to this heading">¶</a></h3>
-<p>We welcome contributions from the community. Please see <a class="reference internal" href="CONTRIBUTING.html"><span class="doc">CONTRIBUTING.md</span></a> for details on how to get involved, report issues, or submit pull requests.</p>
+<h3>How can I contribute?<a class="headerlink" href="#how-can-i-contribute" title="Link to this heading"></a></h3>
+<p>We welcome contributions from the community. Please see <a class="reference internal" href="CONTRIBUTING.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">CONTRIBUTING.md</span></code></span></a> for details on how to get involved, report issues, or submit pull requests.</p>
 </section>
 </section>
 <section id="getting-started">
-<h2>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h2>
+<h2>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h2>
 <section id="how-do-i-install-mammoth-and-run-my-first-training">
-<h3>How do I install MAMMOTH and run my first training?<a class="headerlink" href="#how-do-i-install-mammoth-and-run-my-first-training" title="Link to this heading">¶</a></h3>
-<p>For installing on HPC clusters (LUMI, Roihu, etc.), see the <a class="reference internal" href="CSC_quickstart.html"><span class="doc">LUMI/Roihu quickstart guide</span></a>.</p>
-<p>The basic workflow is:</p>
-<ol class="simple">
-<li><p>Prepare your data and tokenizer.</p></li>
-<li><p>Write a config template (YAML).</p></li>
-<li><p>Run the training/inferencing job</p></li>
+<h3>How do I install MAMMOTH and run my first training?<a class="headerlink" href="#how-do-i-install-mammoth-and-run-my-first-training" title="Link to this heading"></a></h3>
+<p>For installing on HPC clusters (LUMI, Roihu, etc.), see the <a class="reference internal" href="CSC_quickstart.html"><span class="std std-doc">LUMI/Roihu quickstart guide</span></a>.</p>
+<p>Install with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">mammoth-nlp</span></code> (see the <a class="reference internal" href="install.html"><span class="std std-doc">installation guide</span></a>). The basic workflow is:</p>
+<ol class="arabic simple">
+<li><p>Prepare your data and train a tokenizer with <code class="docutils literal notranslate"><span class="pre">mammoth_build_vocab</span></code>.</p></li>
+<li><p>Write a config (YAML).</p></li>
+<li><p>Train with <code class="docutils literal notranslate"><span class="pre">mammoth_train</span></code> and translate with <code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code>.</p></li>
 </ol>
+<p>The <a class="reference internal" href="quickstart.html"><span class="std std-doc">quickstart</span></a> walks through all three steps.</p>
 <!-- ## Configuration
 
 ### What is the `config_config` tool?
@@ -194,37 +212,43 @@ Writing training configs by hand gets difficult once you have many language pair
 - Task weights and curriculum learning schedules
 - Parameter sharing groups based on language clustering
 
-See the [config_config documentation](config_config.md) for details. --></section>
+See the [config_config documentation](config_config.md) for details. -->
+</section>
 <section id="how-do-i-set-up-parameter-sharing-between-languages">
-<h3>How do I set up parameter sharing between languages?<a class="headerlink" href="#how-do-i-set-up-parameter-sharing-between-languages" title="Link to this heading">¶</a></h3>
-<p>MAMMOTH supports dynamic parameter sharing, configured per LayerStack via <code class="docutils literal notranslate"><span class="pre">enc_sharing_groups</span></code> and <code class="docutils literal notranslate"><span class="pre">dec_sharing_groups</span></code>:</p>
-<p>You can mix these across layers. For example:</p>
-<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">enc_sharing_groups</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">Language</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">FULL</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># Language-specific layers + fully shared layers</span>
-<span class="nt">dec_sharing_groups</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">FULL</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">Language</span><span class="p p-Indicator">]</span><span class="w">  </span><span class="c1"># Fully shared layers + language-specific layers </span>
-<span class="nt">enc_layers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3</span><span class="p p-Indicator">]</span>
-<span class="nt">dec_layers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3</span><span class="p p-Indicator">]</span>
+<h3>How do I set up parameter sharing between languages?<a class="headerlink" href="#how-do-i-set-up-parameter-sharing-between-languages" title="Link to this heading"></a></h3>
+<p>Each task lists one sharing-group name per layer stack, with <code class="docutils literal notranslate"><span class="pre">enc_sharing_group</span></code> and <code class="docutils literal notranslate"><span class="pre">dec_sharing_group</span></code>. Tasks that use the same name for the same stack share its weights. For example, with two encoder stacks, a per-language stack followed by a shared one:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">enc_layers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3</span><span class="p p-Indicator">]</span>
+<span class="nt">dec_layers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6</span><span class="p p-Indicator">]</span>
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">fin-eng</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">src_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">fin-eng</span>
+<span class="w">    </span><span class="nt">enc_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">fin</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">all</span><span class="p p-Indicator">]</span><span class="w">   </span><span class="c1"># fin-only stack, then a stack shared by all tasks</span>
+<span class="w">    </span><span class="nt">dec_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">eng</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">swe-eng</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">src_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">swe-eng</span>
+<span class="w">    </span><span class="nt">enc_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">swe</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">all</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">dec_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">eng</span><span class="p p-Indicator">]</span>
 </pre></div>
 </div>
-<p>See the <a class="reference internal" href="examples/sharing_schemes.html"><span class="doc">sharing schemes example</span></a> for more patterns.</p>
+<p>See <a class="reference internal" href="modular_model.html"><span class="std std-doc">Modular model</span></a> and the <a class="reference internal" href="examples/sharing_schemes.html"><span class="std std-doc">sharing schemes example</span></a> for more patterns.</p>
 </section>
 </section>
 <section id="tokenizers-and-data">
-<h2>Tokenizers and Data<a class="headerlink" href="#tokenizers-and-data" title="Link to this heading">¶</a></h2>
-<section id="should-i-use-huggingface-tokenizers-or-sentencepiece">
-<h3>Should I use HuggingFace tokenizers or SentencePiece?<a class="headerlink" href="#should-i-use-huggingface-tokenizers-or-sentencepiece" title="Link to this heading">¶</a></h3>
-<p>Both work, but we recommend HuggingFace tokenizers for new projects. They are faster (implemented in Rust), working on-the-fly (you don’t need to pre-tokenize the data), easier to set up, and integrate smoothly with the HuggingFace ecosystem. See the <a class="reference internal" href="HF_TOKENIZERS.html"><span class="doc">HF tokenizers guide</span></a> for instructions.</p>
-<p>SentencePiece is still supported if you prefer it or have existing models.</p>
+<h2>Tokenizers and Data<a class="headerlink" href="#tokenizers-and-data" title="Link to this heading"></a></h2>
+<section id="which-tokenizer-should-i-use">
+<h3>Which tokenizer should I use?<a class="headerlink" href="#which-tokenizer-should-i-use" title="Link to this heading"></a></h3>
+<p>HuggingFace tokenizers (<code class="docutils literal notranslate"><span class="pre">tokenizer.json</span></code>, one per language and side). They tokenize on the fly during training, so you do not need to pre-tokenize the data. See the <a class="reference internal" href="HF_TOKENIZERS.html"><span class="std std-doc">HF tokenizers guide</span></a>. SentencePiece support is deprecated and will be removed.</p>
 </section>
 <section id="can-i-use-pretrained-huggingface-models-as-a-starting-point">
-<h3>Can I use pretrained HuggingFace models as a starting point?<a class="headerlink" href="#can-i-use-pretrained-huggingface-models-as-a-starting-point" title="Link to this heading">¶</a></h3>
+<h3>Can I use pretrained HuggingFace models as a starting point?<a class="headerlink" href="#can-i-use-pretrained-huggingface-models-as-a-starting-point" title="Link to this heading"></a></h3>
 <p>Yes. MAMMOTH can convert pretrained HuggingFace models into MAMMOTH checkpoints for fine-tuning:</p>
 <ul class="simple">
-<li><p><strong>Gemma3</strong> — use as decoder (a new encoder is randomly initialized)</p></li>
+<li><p><strong>Gemma3 (270M)</strong>: either as a decoder-only model, or as the decoder of an encoder-decoder model with a small new encoder whose cross-attention starts at zero, so the converted model initially behaves exactly like Gemma3. The converters are scripts in the repository (<code class="docutils literal notranslate"><span class="pre">mammoth/hf_integration/from_hf/gemma3/</span></code>), not <code class="docutils literal notranslate"><span class="pre">mammoth_*</span></code> commands.</p></li>
 </ul>
 <p>If you need a model that is not yet supported, please <a class="reference external" href="https://github.com/Helsinki-NLP/mammoth/issues">open an issue</a> — we also welcome contributions for new model converters.</p>
 </section>
 <section id="how-do-i-prepare-data-for-training">
-<h3>How do I prepare data for training?<a class="headerlink" href="#how-do-i-prepare-data-for-training" title="Link to this heading">¶</a></h3>
+<h3>How do I prepare data for training?<a class="headerlink" href="#how-do-i-prepare-data-for-training" title="Link to this heading"></a></h3>
 <p>You need parallel text files (one sentence per line) for each language pair. For example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>data/
 ├── eng-fin/
@@ -239,67 +263,80 @@ See the [config_config documentation](config_config.md) for details. --></sectio
 </pre></div>
 </div>
 <p>Your training files can be plain, untokenized text. With a HuggingFace tokenizer (the .json path in your vocab config), MAMMOTH tokenizes on the fly during training, so you don’t need to pre-process anything. Use transforms for other on-the-fly steps such as filtertoolong, prefix or denoising.</p>
-<p>To tokenize once up front instead, set data_type: indexed. This writes .bin/.idx files next to your text, which removes tokenization cost during training. Transforms don’t work with indexed data, so filter your data first. See <a class="reference internal" href="INDEXED_DATASET_GUIDE.html"><span class="doc">INDEXED_DATASET_GUIDE.md</span></a>.</p>
-<p>See <a class="reference internal" href="prepare_data.html"><span class="doc">prepare_data.md</span></a> for full details.</p>
+<p>To tokenize once up front instead, set data_type: indexed. This writes .bin/.idx files next to your text, which removes tokenization cost during training. Transforms don’t work with indexed data, so filter your data first. See <a class="reference internal" href="indexed_datasets.html"><span class="std std-doc">Indexed datasets</span></a>.</p>
+<p>See <a class="reference internal" href="prepare_data.html"><span class="std std-doc">prepare_data.md</span></a> for full details.</p>
 </section>
 </section>
 <section id="exporting-and-inference">
-<h2>Exporting and Inference<a class="headerlink" href="#exporting-and-inference" title="Link to this heading">¶</a></h2>
+<h2>Exporting and Inference<a class="headerlink" href="#exporting-and-inference" title="Link to this heading"></a></h2>
+<section id="how-do-i-translate-with-a-trained-model">
+<h3>How do I translate with a trained model?<a class="headerlink" href="#how-do-i-translate-with-a-trained-model" title="Link to this heading"></a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code> on the checkpoint directory. It loads the best checkpoint if there is one, and otherwise the latest:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_translate<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--config<span class="w"> </span>/path/to/train_config.yaml<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--model<span class="w"> </span>/path/to/checkpoints/<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--task_id<span class="w"> </span>&lt;task-id&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--src<span class="w"> </span>input.txt<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--output<span class="w"> </span>output.txt
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--task_id</span></code> picks the language pair. See the <a class="reference internal" href="quickstart.html"><span class="std std-doc">quickstart</span></a> for details. To share a model with people who do not have MAMMOTH installed, export it to Hugging Face (below).</p>
+</section>
 <section id="how-do-i-export-a-trained-model-to-huggingface">
-<h3>How do I export a trained model to HuggingFace?<a class="headerlink" href="#how-do-i-export-a-trained-model-to-huggingface" title="Link to this heading">¶</a></h3>
+<h3>How do I export a trained model to HuggingFace?<a class="headerlink" href="#how-do-i-export-a-trained-model-to-huggingface" title="Link to this heading"></a></h3>
 <p>Use the conversion script:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_export_hf<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--checkpoint-dir<span class="w"> </span>/path/to/checkpoints<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--output-dir<span class="w"> </span>/path/to/hf_model
 </pre></div>
 </div>
-<p>For multi-task models, you can convert each task separately (per-task) or bundle everything into a single artifact. See the <a class="reference internal" href="exporting_to_huggingface.html"><span class="doc">exporting guide</span></a> for all options.</p>
+<p>By default this writes the modular format: every component is stored once, and a model is assembled for a task (or an untrained zero-shot direction) at load time. <code class="docutils literal notranslate"><span class="pre">--standalone</span></code> instead writes one standalone model per task, and <code class="docutils literal notranslate"><span class="pre">--single-artifact</span></code> bundles all tasks into one directory. See the <a class="reference internal" href="exporting_to_huggingface.html"><span class="std std-doc">exporting guide</span></a> for all options.</p>
 </section>
 <section id="can-i-run-inference-without-installing-mammoth">
-<h3>Can I run inference without installing MAMMOTH?<a class="headerlink" href="#can-i-run-inference-without-installing-mammoth" title="Link to this heading">¶</a></h3>
-<p>Yes. Once you convert a model to HuggingFace format, anyone can run inference using standard HuggingFace dependencies plus extra dependencies (<code class="docutils literal notranslate"><span class="pre">transformers</span></code>, <code class="docutils literal notranslate"><span class="pre">torch</span></code>). No MAMMOTH installation needed.</p>
+<h3>Can I run inference without installing MAMMOTH?<a class="headerlink" href="#can-i-run-inference-without-installing-mammoth" title="Link to this heading"></a></h3>
+<p>Yes. Once you convert a model to HuggingFace format, anyone can run inference with only <code class="docutils literal notranslate"><span class="pre">transformers</span></code> and <code class="docutils literal notranslate"><span class="pre">torch</span></code> installed. No MAMMOTH installation needed.</p>
 </section>
 <section id="how-do-i-download-mammoth-or-any-models-from-huggingface-hub">
-<h3>How do I download Mammoth (or any) models from HuggingFace Hub?<a class="headerlink" href="#how-do-i-download-mammoth-or-any-models-from-huggingface-hub" title="Link to this heading">¶</a></h3>
+<h3>How do I download Mammoth (or any) models from HuggingFace Hub?<a class="headerlink" href="#how-do-i-download-mammoth-or-any-models-from-huggingface-hub" title="Link to this heading"></a></h3>
 <p>Use the provided downloader:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mammoth/hf_integration/to_hf/model_downloader.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_download<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--repo-id<span class="w"> </span>org/my-model<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--local-dir<span class="w"> </span>./my_model
 </pre></div>
 </div>
 <p>For multi-task single artifact, you can download just one task to save space (Mammoth model only):</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mammoth/hf_integration/to_hf/model_downloader.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_download<span class="w"> </span><span class="se">\</span>
 <span class="w">    </span>--repo-id<span class="w"> </span>org/my-bundle<span class="w"> </span>--local-dir<span class="w"> </span>./eng_spa<span class="w"> </span>--task<span class="w"> </span>eng-spa
 </pre></div>
 </div>
 </section>
 </section>
 <section id="training-tips">
-<h2>Training Tips<a class="headerlink" href="#training-tips" title="Link to this heading">¶</a></h2>
+<h2>Training Tips<a class="headerlink" href="#training-tips" title="Link to this heading"></a></h2>
 <section id="how-do-i-speed-up-training">
-<h3>How do I speed up training?<a class="headerlink" href="#how-do-i-speed-up-training" title="Link to this heading">¶</a></h3>
+<h3>How do I speed up training?<a class="headerlink" href="#how-do-i-speed-up-training" title="Link to this heading"></a></h3>
 <p>Several options:</p>
 <ul class="simple">
 <li><p>Use <strong>token-based batching</strong>: <code class="docutils literal notranslate"><span class="pre">batch_type:</span> <span class="pre">tokens</span></code> (balances workload across GPUs better than sentence-based)</p></li>
 <li><p>Use <strong>gradient accumulation</strong>: <code class="docutils literal notranslate"><span class="pre">accum_count:</span> <span class="pre">10</span></code> (do more work before communicating gradients between GPUs)</p></li>
 <li><p>Sort by length with <code class="docutils literal notranslate"><span class="pre">lookahead_minibatches</span></code> (reduces padding waste, set <code class="docutils literal notranslate"><span class="pre">lookahead_minibatches</span></code> equals <code class="docutils literal notranslate"><span class="pre">accum_count</span></code> )</p></li>
 </ul>
-<p>See <a class="reference internal" href="training_tips.html"><span class="doc">training_tips.md</span></a> for a full guide.</p>
+<p>See <a class="reference internal" href="training_tips.html"><span class="std std-doc">training_tips.md</span></a> for a full guide.</p>
 </section>
 <section id="i-m-getting-cuda-out-of-memory-what-should-i-do">
-<h3>I’m getting <code class="docutils literal notranslate"><span class="pre">CUDA</span> <span class="pre">out</span> <span class="pre">of</span> <span class="pre">memory</span></code>. What should I do?<a class="headerlink" href="#i-m-getting-cuda-out-of-memory-what-should-i-do" title="Link to this heading">¶</a></h3>
+<span id="im-getting-cuda-out-of-memory-what-should-i-do"></span><h3>I’m getting <code class="docutils literal notranslate"><span class="pre">CUDA</span> <span class="pre">out</span> <span class="pre">of</span> <span class="pre">memory</span></code>. What should I do?<a class="headerlink" href="#i-m-getting-cuda-out-of-memory-what-should-i-do" title="Link to this heading"></a></h3>
 <p>Try these in order:</p>
-<ol class="simple">
+<ol class="arabic simple">
 <li><p>Reduce <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> (e.g., from 8192 to 4096 tokens)</p></li>
 <li><p>Increase <code class="docutils literal notranslate"><span class="pre">accum_count</span></code> to keep the same effective batch size with smaller per-step memory (set <code class="docutils literal notranslate"><span class="pre">lookahead_minibatches</span></code> equals <code class="docutils literal notranslate"><span class="pre">accum_count</span></code>)</p></li>
 </ol>
 </section>
 <section id="what-learning-rate-schedule-should-i-use">
-<h3>What learning rate schedule should I use?<a class="headerlink" href="#what-learning-rate-schedule-should-i-use" title="Link to this heading">¶</a></h3>
-<p>We recommend <code class="docutils literal notranslate"><span class="pre">decay_method:</span> <span class="pre">linear_warmup</span></code>. It ramps the learning rate up over <code class="docutils literal notranslate"><span class="pre">warmup_steps</span></code>, then decays it linearly until <code class="docutils literal notranslate"><span class="pre">train_steps</span></code>. Other schedules exist but have inconsistent scaling behavior. See <a class="reference internal" href="training_tips.html"><span class="doc">training_tips.md</span></a> for details.</p>
+<h3>What learning rate schedule should I use?<a class="headerlink" href="#what-learning-rate-schedule-should-i-use" title="Link to this heading"></a></h3>
+<p>We recommend <code class="docutils literal notranslate"><span class="pre">decay_method:</span> <span class="pre">linear_warmup</span></code>. It ramps the learning rate up over <code class="docutils literal notranslate"><span class="pre">warmup_steps</span></code>, then decays it linearly until <code class="docutils literal notranslate"><span class="pre">train_steps</span></code>. Other schedules exist but have inconsistent scaling behavior. See <a class="reference internal" href="training_tips.html"><span class="std std-doc">training_tips.md</span></a> for details.</p>
 </section>
 <section id="how-do-i-monitor-training">
-<h3>How do I monitor training?<a class="headerlink" href="#how-do-i-monitor-training" title="Link to this heading">¶</a></h3>
+<h3>How do I monitor training?<a class="headerlink" href="#how-do-i-monitor-training" title="Link to this heading"></a></h3>
 <p>Enable TensorBoard in your config:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tensorboard</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 <span class="nt">report_every</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
@@ -313,9 +350,9 @@ See the [config_config documentation](config_config.md) for details. --></sectio
 </section>
 </section>
 <section id="distributed-training">
-<h2>Distributed Training<a class="headerlink" href="#distributed-training" title="Link to this heading">¶</a></h2>
+<h2>Distributed Training<a class="headerlink" href="#distributed-training" title="Link to this heading"></a></h2>
 <section id="how-does-distributed-training-work-in-mammoth">
-<h3>How does distributed training work in MAMMOTH?<a class="headerlink" href="#how-does-distributed-training-work-in-mammoth" title="Link to this heading">¶</a></h3>
+<h3>How does distributed training work in MAMMOTH?<a class="headerlink" href="#how-does-distributed-training-work-in-mammoth" title="Link to this heading"></a></h3>
 <p>MAMMOTH distributes training across multiple GPUs and nodes. Each GPU handles a subset of the language pairs (tasks). After each training step, the GPUs share (synchronize) their gradient updates so the model stays consistent.</p>
 <p>You control this with:</p>
 <ul class="simple">
@@ -332,8 +369,8 @@ See the [config_config documentation](config_config.md) for details. --></sectio
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="ref.html" class="btn btn-neutral float-left" title="References" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="modular_model.html" class="btn btn-neutral float-right" title="Component-level Modularity" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="mammoth.hf_integration.html" class="btn btn-neutral float-left" title="Hugging Face export" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="CONTRIBUTING.html" class="btn btn-neutral float-right" title="Contributors" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

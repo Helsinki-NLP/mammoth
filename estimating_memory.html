@@ -1,0 +1,312 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estimating GPU Memory &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Freezing Components" href="freezing_components.html" />
+    <link rel="prev" title="Choosing Sequence Lengths" href="choosing_sequence_lengths.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MAMMOTH
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Estimating GPU Memory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#how-the-estimate-works">How the estimate works</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#reading-the-report">Reading the report</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#validation-batch-size">Validation batch size</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#things-to-keep-in-mind">Things to keep in mind</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#options">Options</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MAMMOTH</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Estimating GPU Memory</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/estimating_memory.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="estimating-gpu-memory">
+<h1>Estimating GPU Memory<a class="headerlink" href="#estimating-gpu-memory" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">batch_size</span></code> decides how much GPU memory training uses, and the only sure way to find the largest value that fits is to try it and see whether it runs out of memory. <code class="docutils literal notranslate"><span class="pre">memory_profiler</span></code> gives you a good starting point without trying. It reads a training config, estimates how much memory the busiest GPU needs, and suggests the largest <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> that should fit. It only does arithmetic on the config, so it needs no GPU and no data, and finishes in seconds.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>mammoth.scripts.memory_profiler<span class="w"> </span>config.yaml<span class="w"> </span><span class="m">64</span>
+</pre></div>
+</div>
+<p>The second argument is the memory of <strong>one</strong> GPU in GB: 64 for one MI250X GCD on LUMI, 96 for a GH200 on Roihu.</p>
+<section id="how-the-estimate-works">
+<h2>How the estimate works<a class="headerlink" href="#how-the-estimate-works" title="Link to this heading"></a></h2>
+<p>Think of the GPU as a suitcase. Some things always go in, whatever the trip: the model weights and the optimizer state. What is left is space for the batch, and every token in the batch takes the same amount of it. The profiler measures both parts and divides.</p>
+<ol class="arabic simple">
+<li><p><strong>The busiest GPU.</strong> In MAMMOTH, each GPU holds only the components its tasks use. The profiler reads <code class="docutils literal notranslate"><span class="pre">node_gpu</span></code>, <code class="docutils literal notranslate"><span class="pre">enc_sharing_group</span></code> and <code class="docutils literal notranslate"><span class="pre">dec_sharing_group</span></code> from the <code class="docutils literal notranslate"><span class="pre">tasks</span></code> section, and finds the GPU with the most encoders, decoders and embeddings. All the numbers below are for that GPU.</p></li>
+<li><p><strong>Fixed cost.</strong> Parameters of those components times the bytes each parameter needs with its gradient and optimizer state (8 bytes for bf16/fp16 with Adam, 16 for fp32 with Adam). MAMMOTH trains a bf16 model fully in bf16, without an fp32 copy of the weights, so the Adam state is bf16 too. The dtype is <code class="docutils literal notranslate"><span class="pre">model_dtype</span></code> in the config (<code class="docutils literal notranslate"><span class="pre">bf16</span></code> if unset, the training default).</p></li>
+<li><p><strong>Cost per token.</strong> The activations stored for the backward pass in every encoder and decoder layer, plus the output logits, which grow with the vocabulary size.</p></li>
+<li><p><strong>Budget.</strong> Only 80% of the GPU counts as usable, and the total is multiplied by 1.5 for allocator fragmentation and communication buffers. The 1.5 was measured on LUMI MI250X, where it matched real out-of-memory errors.</p></li>
+</ol>
+</section>
+<section id="reading-the-report">
+<h2>Reading the report<a class="headerlink" href="#reading-the-report" title="Link to this heading"></a></h2>
+<p>The report for the 21-language, 5-node config from <a class="reference internal" href="examples/train_mammoth_101.html"><span class="std std-doc">Training MAMMOTH 101</span></a>, <code class="docutils literal notranslate"><span class="pre">europarl_21langs_5nodes.yaml</span></code>, with <code class="docutils literal notranslate"><span class="pre">batch_size:</span> <span class="pre">20000</span></code>, <code class="docutils literal notranslate"><span class="pre">src_seq_length_max</span></code> / <code class="docutils literal notranslate"><span class="pre">tgt_seq_length_max:</span> <span class="pre">480</span></code> and <code class="docutils literal notranslate"><span class="pre">valid_batch_size:</span> <span class="pre">16</span></code>, ends like this (64 GB GPU, bf16, 210,000-token vocabulary):</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>──────────────────────────────────────────────────────────────
+  GPU Memory Budget
+──────────────────────────────────────────────────────────────
+  GPU total            : 64 GB
+  Usable (80% headroom) : 51.2 GB
+  Allocator overhead   : ×1.50  (fragmentation + NCCL/RCCL buffers + DDP buckets, empirical on LUMI)
+  Safe active budget   : 34.1 GB
+  Weight + opt         : 5.46 GB
+  Available for acts   : 28.67 GB
+
+──────────────────────────────────────────────────────────────
+  Batch Size Table  (per-forward-pass, seq_length=480)
+──────────────────────────────────────────────────────────────
+    batch_size    Seqs    Act (GB)   Peak* (GB)  Status
+  ────────────  ──────  ──────────  ───────────  ──────
+         5,000      10        6.45        17.87  likely OK
+         8,000      16       10.32        23.68  likely OK
+        11,000      22       14.19        29.48  likely OK
+        14,000      29       18.06        35.28  likely OK
+        17,000      35       21.93        41.09  likely OK
+        20,000      41       25.80        46.89  likely OK
+        23,000      47       29.67        52.70  may OOM
+
+  * Peak = (weight+opt + activation) × 1.50 overhead
+
+  Suggested batch_size : ~22,225 tokens  (46 seqs × 480)  [rough estimate]
+  Est. grad batch      : ~444,500 tokens  (× accum 1 × 20 GPUs)
+
+──────────────────────────────────────────────────────────────
+  Config Validation
+──────────────────────────────────────────────────────────────
+  batch_size=20000 tokens  (per forward pass per GPU)
+  accum_count=1  (gradient accumulation steps, no memory impact)
+  → forward-pass tokens : 20,000  (41 seqs)
+  Active memory (est.)  : 31.26 GB
+  Peak incl. overhead   : 46.89 GB  →  likely OK
+  GPU utilization       : 73.3%  (tight)
+
+──────────────────────────────────────────────────────────────
+  Validation  (valid_batch_size)
+──────────────────────────────────────────────────────────────
+  valid_batch_size=16  →  counted in SENTENCES (validation ignores batch_type=tokens)
+  valid files      : 60 task(s), largest has 1,000 lines
+  → sents per batch : 16  (worst case, padded to tgt_seq_length_max=480)
+  Logits peak/token : 2,461 KB  (logits + reshape copy + fp32 log_softmax, V=210000)
+  Logits peak/batch : 18.02 GB
+  Peak incl. overhead : 35.23 GB  →  likely OK
+  Suggested valid_batch_size : ≤ 25 sentences  [worst-case length]
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Batch Size Table</strong>: the estimated peak memory for increasing <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> values, until one may not fit.</p></li>
+<li><p><strong>Suggested batch_size</strong>: the largest batch (in tokens, per GPU) that fits the budget.</p></li>
+<li><p><strong>Est. grad batch</strong>: how many tokens one optimizer step sees, over all GPUs and accumulation steps.</p></li>
+<li><p><strong>Config Validation</strong>: the estimate for the <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> currently in the config. Here 20,000 tokens use about 73% of the GPU.</p></li>
+<li><p><strong>Validation</strong>: the estimate for <code class="docutils literal notranslate"><span class="pre">valid_batch_size</span></code>, shown when the config has validation data (<code class="docutils literal notranslate"><span class="pre">path_valid_src</span></code>). See the next section.</p></li>
+</ul>
+<p>Treat the suggestion as an upper bound. Set <code class="docutils literal notranslate"><span class="pre">batch_size</span></code> a little below it (here <code class="docutils literal notranslate"><span class="pre">20000</span></code>, a bit under the suggested 22,225) and watch the memory use in the first steps of training.</p>
+</section>
+<section id="validation-batch-size">
+<h2>Validation batch size<a class="headerlink" href="#validation-batch-size" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">valid_batch_size</span></code> works differently from <code class="docutils literal notranslate"><span class="pre">batch_size</span></code>, and it is easy to get wrong. Validation always counts it in <strong>sentences</strong>, even when training uses <code class="docutils literal notranslate"><span class="pre">batch_type:</span> <span class="pre">tokens</span></code>. So <code class="docutils literal notranslate"><span class="pre">valid_batch_size:</span> <span class="pre">16</span></code> means 16 sentences per batch, not 16 tokens.</p>
+<p>Think of validation as grading a pile of exams. Training keeps notes for every page (the activations for the backward pass), so its cost grows with the model. Validation keeps no notes, but for every word in the batch it writes out a score for every word in the vocabulary (the logits). With 210,000 tokens in the vocabulary, that is about 2.4 MB per target token, because the logits exist in several copies at once: the bf16 output, a bf16 reshaped copy, and two fp32 copies for the loss. A batch is padded to its longest target sentence. The <code class="docutils literal notranslate"><span class="pre">filtertoolong</span></code> transform also runs on validation data and drops pairs longer than <code class="docutils literal notranslate"><span class="pre">tgt_seq_length_max</span></code>, so in the worst case one sentence costs <code class="docutils literal notranslate"><span class="pre">tgt_seq_length_max</span></code> × 2.4 MB, about 1.2 GB at 480 tokens. This bound holds only for tasks that list <code class="docutils literal notranslate"><span class="pre">filtertoolong</span></code> in their <code class="docutils literal notranslate"><span class="pre">transforms</span></code>. Indexed datasets (<code class="docutils literal notranslate"><span class="pre">data_type:</span> <span class="pre">indexed</span></code>) ignore transforms, so their validation sentences are not limited.</p>
+<p>The profiler reads the validation files (<code class="docutils literal notranslate"><span class="pre">path_valid_tgt</span></code>, or <code class="docutils literal notranslate"><span class="pre">path_valid_src</span></code> if unset) to count their lines. A batch can never hold more sentences than the file has lines, so the worst case is <code class="docutils literal notranslate"><span class="pre">min(valid_batch_size,</span> <span class="pre">lines</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">largest</span> <span class="pre">validation</span> <span class="pre">file)</span></code>. If it cannot read the files, it assumes full batches.</p>
+<p>With the old value <code class="docutils literal notranslate"><span class="pre">valid_batch_size:</span> <span class="pre">4096</span></code>, training fits but validation does not, and the profiler warns:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>  valid_batch_size=4096  →  counted in SENTENCES (validation ignores batch_type=tokens)
+  valid files      : 60 task(s), largest has 1,000 lines
+  → sents per batch : 1,000  (worst case, padded to tgt_seq_length_max=480)
+  Logits peak/token : 2,461 KB  (logits + reshape copy + fp32 log_softmax, V=210000)
+  Logits peak/batch : 1,126.53 GB
+  Peak incl. overhead : 1,697.99 GB  →  may OOM
+  Suggested valid_batch_size : ≤ 25 sentences  [worst-case length]
+
+  *** WARNING: validation will likely OOM even though training fits. ***
+  Lower valid_batch_size to ~25 (sentences).
+
+  Note: valid_batch_size=4096 looks like a token count, but validation
+  batches by sentences. It is NOT tied to batch_type: tokens.
+</pre></div>
+</div>
+<p>Such a run trains normally and then crashes at the first validation step, after <code class="docutils literal notranslate"><span class="pre">valid_steps</span></code> steps. Set <code class="docutils literal notranslate"><span class="pre">valid_batch_size</span></code> below the suggestion (the 21-language config uses <code class="docutils literal notranslate"><span class="pre">16</span></code>). The suggestion assumes every sentence is <code class="docutils literal notranslate"><span class="pre">tgt_seq_length_max</span></code> tokens long, so it is safe but pessimistic. Validation speed matters little, so there is no need to push it to the limit.</p>
+</section>
+<section id="things-to-keep-in-mind">
+<h2>Things to keep in mind<a class="headerlink" href="#things-to-keep-in-mind" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">batch_size</span></code> is per GPU and per forward pass (with <code class="docutils literal notranslate"><span class="pre">batch_type:</span> <span class="pre">tokens</span></code>). <code class="docutils literal notranslate"><span class="pre">accum_count</span></code> adds forward passes before each optimizer step but does not change memory.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">valid_batch_size</span></code> is always counted in sentences (default <code class="docutils literal notranslate"><span class="pre">32</span></code>), whatever <code class="docutils literal notranslate"><span class="pre">batch_type</span></code> says. See <a class="reference internal" href="#validation-batch-size">Validation batch size</a>.</p></li>
+<li><p>The vocabulary size is read from the tokenizer files in <code class="docutils literal notranslate"><span class="pre">src_vocab</span></code> / <code class="docutils literal notranslate"><span class="pre">tgt_vocab</span></code>, so run the profiler from the directory where those paths exist. If it cannot read them, it assumes 32,000. A larger vocabulary makes the output layer bigger and the suggested batch smaller.</p></li>
+<li><p>The sequence length is the larger of <code class="docutils literal notranslate"><span class="pre">src_seq_length_max</span></code> and <code class="docutils literal notranslate"><span class="pre">tgt_seq_length_max</span></code> from the config (200 if unset, the <code class="docutils literal notranslate"><span class="pre">filtertoolong</span></code> default), shown as <code class="docutils literal notranslate"><span class="pre">seq_length</span></code> in the table title. It only converts tokens to sentences in the <code class="docutils literal notranslate"><span class="pre">Seqs</span></code> column, and adds a small attention term per token. To choose these limits, see <a class="reference internal" href="choosing_sequence_lengths.html"><span class="std std-doc">Choosing Sequence Lengths</span></a>.</p></li>
+<li><p>The FFN size follows <code class="docutils literal notranslate"><span class="pre">ff_activation</span></code> and <code class="docutils literal notranslate"><span class="pre">ff_mult</span></code> like training does: if <code class="docutils literal notranslate"><span class="pre">ff_mult</span></code> is unset it is 2.67 for <code class="docutils literal notranslate"><span class="pre">swiglu</span></code> (the default) and 4.0 for <code class="docutils literal notranslate"><span class="pre">gelu</span></code>. The output layer (<code class="docutils literal notranslate"><span class="pre">to_logits</span></code>) is always counted separately from the target embedding, because MAMMOTH does not tie them. With <code class="docutils literal notranslate"><span class="pre">share_encoder_decoder_embeddings:</span> <span class="pre">true</span></code>, a target language that is also a source language on the same GPU reuses the source embedding and is not counted again.</p></li>
+<li><p>Attention is assumed to run as a fused kernel (flash or memory-efficient), which does not store the attention matrix. If your GPU falls back to the plain math kernel, add <code class="docutils literal notranslate"><span class="pre">--no_fused_attn</span></code>.</p></li>
+<li><p>The estimate is per token and does not model padding. Long sentences next to short ones in the same batch use more memory than the estimate.</p></li>
+<li><p>A bigger batch changes the training dynamics, so the learning rate and warmup may need adjusting. See <a class="reference internal" href="training_tips.html"><span class="std std-doc">Training tips</span></a>.</p></li>
+</ul>
+</section>
+<section id="options">
+<h2>Options<a class="headerlink" href="#options" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">config</span></code></p></td>
+<td><p>The training YAML (positional).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gpu_memory_gb</span></code></p></td>
+<td><p>Memory of one GPU in GB (positional).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--vocab_size</span> <span class="pre">N</span></code></p></td>
+<td><p>Use this vocabulary size instead of reading the tokenizer files.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no_fused_attn</span></code></p></td>
+<td><p>Also count the attention matrix, for when attention does not run as a fused kernel.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--headroom</span> <span class="pre">F</span></code></p></td>
+<td><p>Fraction of GPU memory treated as usable (default <code class="docutils literal notranslate"><span class="pre">0.80</span></code>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--allocator_overhead</span> <span class="pre">F</span></code></p></td>
+<td><p>Multiplier for allocator and communication overhead (default <code class="docutils literal notranslate"><span class="pre">1.50</span></code>).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="choosing_sequence_lengths.html" class="btn btn-neutral float-left" title="Choosing Sequence Lengths" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="freezing_components.html" class="btn btn-neutral float-right" title="Freezing Components" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, HelsinkiNLP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

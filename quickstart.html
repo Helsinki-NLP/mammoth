@@ -7,17 +7,21 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quickstart &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Contributors" href="CONTRIBUTING.html" />
-    <link rel="prev" title="Overview" href="main.html" /> 
+    <link rel="next" title="LUMI &amp; Roihu Quickstart" href="CSC_quickstart.html" />
+    <link rel="prev" title="Installation" href="install.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,6 +46,7 @@
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Quickstart</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#before-you-start">Before you start</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#step-1-download-the-data">Step 1: Download the data</a></li>
@@ -49,52 +54,63 @@
 <li class="toctree-l2"><a class="reference internal" href="#step-3-write-the-training-config">Step 3: Write the training config</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#step-4-train">Step 4: Train</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#step-5-translate">Step 5: Translate</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#several-tasks-in-one-run">Several tasks in one run</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#score-the-output">Score the output</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="#where-to-go-next">Where to go next</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="attention_bridges.html">Attention Bridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -122,9 +138,9 @@
            <div itemprop="articleBody">
              
   <section id="quickstart">
-<h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading">¶</a></h1>
+<h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h1>
 <p>This quickstart trains a small English→German translation model on <a class="reference external" href="https://github.com/multi30k/dataset">Multi30k</a> on a single GPU (or on CPU, only to test your setup). It covers the whole workflow:</p>
-<ol class="simple">
+<ol class="arabic simple">
 <li><p>Download the data.</p></li>
 <li><p>Train a tokenizer for each language.</p></li>
 <li><p>Write a training config.</p></li>
@@ -132,17 +148,17 @@
 <li><p>Translate and score.</p></li>
 </ol>
 <p>The result is a small baseline, not a production model. The point is to see how the pieces fit together.</p>
-<p>For running on the CSC supercomputers (LUMI, Roihu), see the <a class="reference internal" href="CSC_quickstart.html"><span class="doc">LUMI &amp; Roihu quickstart</span></a> instead.</p>
+<p>For running on the CSC supercomputers (LUMI, Roihu), see the <a class="reference internal" href="CSC_quickstart.html"><span class="std std-doc">LUMI &amp; Roihu quickstart</span></a> instead.</p>
 <section id="before-you-start">
-<h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading">¶</a></h2>
+<h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Install MAMMOTH from source by following the <a class="reference internal" href="install.html"><span class="doc">installation guide</span></a>. Activate the environment you created there.</p></li>
+<li><p>Install MAMMOTH with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">mammoth-nlp</span></code> (see the <a class="reference internal" href="install.html"><span class="std std-doc">installation guide</span></a>) and activate that environment.</p></li>
 <li><p>A GPU (NVIDIA or AMD) is recommended. MAMMOTH also trains and translates on CPU, which is enough to check your setup but too slow for a useful model. To use the CPU, change the hardware settings as shown in Step 3.</p></li>
-<li><p>Run every command below from the root of the MAMMOTH repository.</p></li>
+<li><p>Run every command below from the same working directory, for example a new empty folder. All paths are relative to it.</p></li>
 </ul>
 </section>
 <section id="step-1-download-the-data">
-<h2>Step 1: Download the data<a class="headerlink" href="#step-1-download-the-data" title="Link to this heading">¶</a></h2>
+<h2>Step 1: Download the data<a class="headerlink" href="#step-1-download-the-data" title="Link to this heading"></a></h2>
 <p>Multi30k is a small parallel corpus of image captions (about 29,000 training sentences per language).</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>data/multi30k
 <span class="nb">cd</span><span class="w"> </span>data/multi30k
@@ -154,14 +170,14 @@
 <span class="nb">cd</span><span class="w"> </span>../..
 </pre></div>
 </div>
-<p>This gives you <code class="docutils literal notranslate"><span class="pre">train</span></code>, <code class="docutils literal notranslate"><span class="pre">val</span></code> (validation) and <code class="docutils literal notranslate"><span class="pre">test_2016_flickr</span></code> files for each language. The files are gzipped, one sentence per line, and MAMMOTH reads <code class="docutils literal notranslate"><span class="pre">.gz</span></code> files directly.</p>
+<p>On macOS without <code class="docutils literal notranslate"><span class="pre">wget</span></code>, use <code class="docutils literal notranslate"><span class="pre">curl</span> <span class="pre">-LO</span></code> instead. This gives you <code class="docutils literal notranslate"><span class="pre">train</span></code>, <code class="docutils literal notranslate"><span class="pre">val</span></code> (validation) and <code class="docutils literal notranslate"><span class="pre">test_2016_flickr</span></code> files for each language. The files are gzipped, one sentence per line, and MAMMOTH reads <code class="docutils literal notranslate"><span class="pre">.gz</span></code> files directly.</p>
 </section>
 <section id="step-2-train-the-tokenizers">
-<h2>Step 2: Train the tokenizers<a class="headerlink" href="#step-2-train-the-tokenizers" title="Link to this heading">¶</a></h2>
-<p>MAMMOTH uses <a class="reference internal" href="HF_TOKENIZERS.html"><span class="doc">Hugging Face tokenizers</span></a>. Each language gets its own tokenizer, trained with <code class="docutils literal notranslate"><span class="pre">mammoth/bin/build_vocab.py</span></code>. The script reads plain text, so decompress the training data first (<code class="docutils literal notranslate"><span class="pre">gzip</span> <span class="pre">-dc</span></code> works on both Linux and macOS):</p>
+<h2>Step 2: Train the tokenizers<a class="headerlink" href="#step-2-train-the-tokenizers" title="Link to this heading"></a></h2>
+<p>MAMMOTH uses <a class="reference internal" href="HF_TOKENIZERS.html"><span class="std std-doc">Hugging Face tokenizers</span></a>. Each language gets its own tokenizer, trained with the <code class="docutils literal notranslate"><span class="pre">mammoth_build_vocab</span></code> command. The script reads plain text, so decompress the training data first (<code class="docutils literal notranslate"><span class="pre">gzip</span> <span class="pre">-dc</span></code> works on both Linux and macOS):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="k">for</span><span class="w"> </span>language<span class="w"> </span><span class="k">in</span><span class="w"> </span>en<span class="w"> </span>de<span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">    </span>gzip<span class="w"> </span>-dc<span class="w"> </span>data/multi30k/train.<span class="si">${</span><span class="nv">language</span><span class="si">}</span>.gz<span class="w"> </span>&gt;<span class="w"> </span>data/multi30k/train.<span class="si">${</span><span class="nv">language</span><span class="si">}</span>.txt
-<span class="w">    </span>python<span class="w"> </span>mammoth/bin/build_vocab.py<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>mammoth_build_vocab<span class="w"> </span><span class="se">\</span>
 <span class="w">        </span>--input_file<span class="w"> </span>data/multi30k/train.<span class="si">${</span><span class="nv">language</span><span class="si">}</span>.txt<span class="w"> </span><span class="se">\</span>
 <span class="w">        </span>--output_dir<span class="w"> </span>models/tokenizers/<span class="si">${</span><span class="nv">language</span><span class="si">}</span><span class="w"> </span><span class="se">\</span>
 <span class="w">        </span>--vocab_size<span class="w"> </span><span class="m">8000</span>
@@ -172,7 +188,7 @@
 <p>A tokenizer only splits text into subwords. MAMMOTH adds the beginning and end of sequence tokens itself.</p>
 </section>
 <section id="step-3-write-the-training-config">
-<h2>Step 3: Write the training config<a class="headerlink" href="#step-3-write-the-training-config" title="Link to this heading">¶</a></h2>
+<h2>Step 3: Write the training config<a class="headerlink" href="#step-3-write-the-training-config" title="Link to this heading"></a></h2>
 <p>Save the following as <code class="docutils literal notranslate"><span class="pre">multi30k_en_de.yaml</span></code>. It defines one translation task and a small Transformer.</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># ---- Task ----</span>
 <span class="nt">tasks</span><span class="p">:</span>
@@ -217,9 +233,10 @@
 <span class="nt">batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">4096</span>
 <span class="nt">batch_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tokens</span>
 <span class="nt">normalization</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tokens</span>
-<span class="nt">valid_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2048</span>
-<span class="nt">src_seq_length_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
-<span class="nt">tgt_seq_length_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="nt">valid_batch_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1024</span>
+<span class="nt">valid_max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="nt">src_seq_length_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
+<span class="nt">tgt_seq_length_max</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span>
 
 <span class="c1"># ---- Optimization ----</span>
 <span class="nt">optim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">adam</span>
@@ -229,21 +246,20 @@
 <span class="nt">decay_method</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear_warmup</span>
 <span class="nt">warmup_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
 <span class="nt">max_grad_norm</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
-<span class="nt">train_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10000</span>
-<span class="nt">valid_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+<span class="nt">train_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2500</span>
+<span class="nt">valid_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500</span>
 <span class="nt">report_every</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
-<span class="nt">save_checkpoint_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">2500</span>
+<span class="nt">save_checkpoint_steps</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">500</span>
 <span class="nt">keep_checkpoint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 <span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3435</span>
 
 <span class="c1"># ---- Output ----</span>
 <span class="nt">save_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">models/multi30k_en_de</span>
-<span class="nt">max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span>
 </pre></div>
 </div>
 <p>The keys worth knowing about:</p>
 <ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">tasks</span></code></strong>: every translation direction is a task. The task id (<code class="docutils literal notranslate"><span class="pre">en-de</span></code>) is what you pass to <code class="docutils literal notranslate"><span class="pre">--task_id</span></code> when translating. A multilingual setup lists many tasks, and tasks that name the same sharing group share parameters. That sharing is MAMMOTH’s main feature. See <a class="reference internal" href="modular_model.html"><span class="doc">Modular model</span></a> and <a class="reference internal" href="examples/sharing_schemes.html"><span class="doc">Sharing schemes</span></a>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">tasks</span></code></strong>: every translation direction is a task. The task id (<code class="docutils literal notranslate"><span class="pre">en-de</span></code>) is what you pass to <code class="docutils literal notranslate"><span class="pre">--task_id</span></code> when translating. A multilingual setup lists many tasks, and tasks that name the same sharing group share parameters. That sharing is MAMMOTH’s main feature. See <a class="reference internal" href="modular_model.html"><span class="std std-doc">Modular model</span></a> and <a class="reference internal" href="examples/sharing_schemes.html"><span class="std std-doc">Sharing schemes</span></a>.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">enc_sharing_group</span></code> / <code class="docutils literal notranslate"><span class="pre">dec_sharing_group</span></code></strong>: one entry per layer stack. Here there is one encoder stack (<code class="docutils literal notranslate"><span class="pre">en</span></code>) and one decoder stack (<code class="docutils literal notranslate"><span class="pre">de</span></code>), so <code class="docutils literal notranslate"><span class="pre">enc_layers</span></code> and <code class="docutils literal notranslate"><span class="pre">dec_layers</span></code> each have one number.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">src_vocab</span></code> / <code class="docutils literal notranslate"><span class="pre">tgt_vocab</span></code></strong>: one tokenizer per language. The tokenizer for a language must be the same one used at translation time.</p></li>
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">gpu_ranks</span></code>, <code class="docutils literal notranslate"><span class="pre">world_size</span></code>, <code class="docutils literal notranslate"><span class="pre">n_nodes</span></code></strong>: these must describe the same hardware. <code class="docutils literal notranslate"><span class="pre">gpu_ranks:</span> <span class="pre">[0]</span></code> means one GPU in this node. An empty <code class="docutils literal notranslate"><span class="pre">gpu_ranks</span></code> with <code class="docutils literal notranslate"><span class="pre">world_size:</span> <span class="pre">0</span></code> selects the CPU, and both training and translation then run on CPU.</p></li>
@@ -252,7 +268,7 @@
 <p>On a small GPU, lower <code class="docutils literal notranslate"><span class="pre">batch_size</span></code>. To check that everything works before a full run (or when using the CPU), set <code class="docutils literal notranslate"><span class="pre">train_steps:</span> <span class="pre">200</span></code> and <code class="docutils literal notranslate"><span class="pre">save_checkpoint_steps:</span> <span class="pre">200</span></code>. A model trained for so few steps will produce poor or empty translations, which is expected.</p>
 </section>
 <section id="step-4-train">
-<h2>Step 4: Train<a class="headerlink" href="#step-4-train" title="Link to this heading">¶</a></h2>
+<h2>Step 4: Train<a class="headerlink" href="#step-4-train" title="Link to this heading"></a></h2>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_train<span class="w"> </span>--config<span class="w"> </span>multi30k_en_de.yaml<span class="w"> </span>--node_rank<span class="w"> </span><span class="m">0</span>
 </pre></div>
 </div>
@@ -260,7 +276,7 @@
 <p>Training prints statistics every <code class="docutils literal notranslate"><span class="pre">report_every</span></code> steps and runs validation every <code class="docutils literal notranslate"><span class="pre">valid_steps</span></code>. Checkpoints are written under <code class="docutils literal notranslate"><span class="pre">models/</span></code>, named from <code class="docutils literal notranslate"><span class="pre">save_model</span></code> and the step number. The tokenizer files in <code class="docutils literal notranslate"><span class="pre">models/tokenizers/</span></code> are also updated in place if the config adds language tokens, so keep them next to the model.</p>
 </section>
 <section id="step-5-translate">
-<h2>Step 5: Translate<a class="headerlink" href="#step-5-translate" title="Link to this heading">¶</a></h2>
+<h2>Step 5: Translate<a class="headerlink" href="#step-5-translate" title="Link to this heading"></a></h2>
 <p>Point <code class="docutils literal notranslate"><span class="pre">--model</span></code> at the checkpoint directory. MAMMOTH loads the best checkpoint if there is one, and otherwise the latest.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>translations
 mammoth_translate<span class="w"> </span><span class="se">\</span>
@@ -278,8 +294,51 @@ mammoth_translate<span class="w"> </span><span class="se">\</span>
 <li><p><code class="docutils literal notranslate"><span class="pre">--random_sampling_topk</span> <span class="pre">1</span></code> switches to greedy decoding (instead of beam search).</p></li>
 <li><p>If you get <code class="docutils literal notranslate"><span class="pre">CUDA</span> <span class="pre">out</span> <span class="pre">of</span> <span class="pre">memory</span></code>, add <code class="docutils literal notranslate"><span class="pre">--batch_size</span> <span class="pre">50</span></code>.</p></li>
 </ul>
+<section id="several-tasks-in-one-run">
+<h3>Several tasks in one run<a class="headerlink" href="#several-tasks-in-one-run" title="Link to this heading"></a></h3>
+<p>With several tasks, put the inference settings in their own config and give each task its <code class="docutils literal notranslate"><span class="pre">src</span></code> and <code class="docutils literal notranslate"><span class="pre">output</span></code> (and optionally <code class="docutils literal notranslate"><span class="pre">tgt</span></code>, a reference file):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># inference.yaml</span>
+<span class="nt">task_id</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">eng-spa</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">eng-fra</span><span class="p p-Indicator">]</span><span class="w">       </span><span class="c1"># translated one after another, in this order</span>
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">eng-spa</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">src_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eng-spa</span>
+<span class="w">    </span><span class="nt">enc_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">eng</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">dec_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">spa</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/test.eng</span>
+<span class="w">    </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">translations/test.eng-spa.spa</span>
+<span class="w">  </span><span class="nt">eng-fra</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">src_tgt</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">eng-fra</span>
+<span class="w">    </span><span class="nt">enc_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">eng</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">dec_sharing_group</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">fra</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data/test.eng</span>
+<span class="w">    </span><span class="nt">output</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">translations/test.eng-fra.fra</span>
+<span class="nt">src_vocab</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">eng</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">models/tokenizers/eng/tokenizer.json</span>
+<span class="nt">tgt_vocab</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">spa</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">models/tokenizers/spa/tokenizer.json</span>
+<span class="w">  </span><span class="nt">fra</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">models/tokenizers/fra/tokenizer.json</span>
+<span class="nt">use_hf_tokenizer</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">models/</span>
+<span class="nt">beam_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">world_size</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">gpu_ranks</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0</span><span class="p p-Indicator">]</span>
+<span class="nt">max_length</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256</span><span class="w">                   </span><span class="c1"># caps the number of generated tokens for one sentence</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_translate<span class="w"> </span>--config<span class="w"> </span>inference.yaml
+mammoth_translate<span class="w"> </span>--config<span class="w"> </span>inference.yaml<span class="w"> </span>--task_id<span class="w"> </span>eng-fra<span class="w">   </span><span class="c1"># only some of the tasks</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>A task’s own <code class="docutils literal notranslate"><span class="pre">src</span></code>, <code class="docutils literal notranslate"><span class="pre">tgt</span></code> and <code class="docutils literal notranslate"><span class="pre">output</span></code> win over the top-level ones. A task without them uses the top-level <code class="docutils literal notranslate"><span class="pre">src</span></code> / <code class="docutils literal notranslate"><span class="pre">tgt</span></code> / <code class="docutils literal notranslate"><span class="pre">output</span></code>, so the single-task form above (<code class="docutils literal notranslate"><span class="pre">--task_id</span></code>, <code class="docutils literal notranslate"><span class="pre">--src</span></code>, <code class="docutils literal notranslate"><span class="pre">--output</span></code>) works as before.</p></li>
+<li><p>Every task must end up with its own <code class="docutils literal notranslate"><span class="pre">output</span></code>. Several tasks writing to the same file is an error.</p></li>
+<li><p>If one task fails, the others still run, and <code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code> exits with an error that lists the failed tasks.</p></li>
+<li><p>Each task loads its model when it starts and frees it when it finishes.</p></li>
+</ul>
+</section>
 <section id="score-the-output">
-<h3>Score the output<a class="headerlink" href="#score-the-output" title="Link to this heading">¶</a></h3>
+<h3>Score the output<a class="headerlink" href="#score-the-output" title="Link to this heading"></a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">sacrebleu</span></code> is installed with MAMMOTH’s requirements.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gzip<span class="w"> </span>-dc<span class="w"> </span>data/multi30k/test_2016_flickr.de.gz<span class="w"> </span>&gt;<span class="w"> </span>translations/test_2016_flickr.de.ref
 sacrebleu<span class="w"> </span>translations/test_2016_flickr.de.ref<span class="w"> </span>-i<span class="w"> </span>translations/test_2016_flickr.en-de.trans
@@ -288,15 +347,15 @@ sacrebleu<span class="w"> </span>translations/test_2016_flickr.de.ref<span class
 </section>
 </section>
 <section id="where-to-go-next">
-<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p><strong>More languages.</strong> Add one entry per direction under <code class="docutils literal notranslate"><span class="pre">tasks</span></code>, one tokenizer per language under <code class="docutils literal notranslate"><span class="pre">src_vocab</span></code> / <code class="docutils literal notranslate"><span class="pre">tgt_vocab</span></code>, and choose sharing groups. For a multilingual model, add the <code class="docutils literal notranslate"><span class="pre">prefix</span></code> transform so the model knows the target language. See <a class="reference internal" href="examples/sharing_schemes.html"><span class="doc">Sharing schemes</span></a>.</p></li>
-<li><p><strong>More GPUs or nodes.</strong> Set <code class="docutils literal notranslate"><span class="pre">n_nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">world_size</span></code> and <code class="docutils literal notranslate"><span class="pre">gpu_ranks</span></code>, and give each task a <code class="docutils literal notranslate"><span class="pre">node_gpu</span></code> of the form <code class="docutils literal notranslate"><span class="pre">&quot;&lt;node&gt;:&lt;gpu&gt;&quot;</span></code>. See <a class="reference internal" href="modular_model.html"><span class="doc">Modular model</span></a>.</p></li>
-<li><p><a class="reference internal" href="training_tips.html"><span class="doc">Best practices for training</span></a>.</p></li>
-<li><p><a class="reference internal" href="prepare_data.html"><span class="doc">Preparing your own data</span></a>.</p></li>
-<li><p><a class="reference internal" href="HF_TOKENIZERS.html"><span class="doc">Hugging Face tokenizers guide</span></a>.</p></li>
-<li><p><a class="reference internal" href="exporting_to_huggingface.html"><span class="doc">Export a trained model to Hugging Face</span></a>.</p></li>
-<li><p>A multi-task, multi-GPU walkthrough on Europarl, including multi-node training: <a class="reference internal" href="examples/train_mammoth_101.html"><span class="doc">MAMMOTH 101</span></a>.</p></li>
+<li><p><strong>More languages.</strong> Add one entry per direction under <code class="docutils literal notranslate"><span class="pre">tasks</span></code>, one tokenizer per language under <code class="docutils literal notranslate"><span class="pre">src_vocab</span></code> / <code class="docutils literal notranslate"><span class="pre">tgt_vocab</span></code>, and choose sharing groups. For a multilingual model, add the <code class="docutils literal notranslate"><span class="pre">prefix</span></code> transform so the model knows the target language. See <a class="reference internal" href="examples/sharing_schemes.html"><span class="std std-doc">Sharing schemes</span></a>.</p></li>
+<li><p><strong>More GPUs or nodes.</strong> Set <code class="docutils literal notranslate"><span class="pre">n_nodes</span></code>, <code class="docutils literal notranslate"><span class="pre">world_size</span></code> and <code class="docutils literal notranslate"><span class="pre">gpu_ranks</span></code>, and give each task a <code class="docutils literal notranslate"><span class="pre">node_gpu</span></code> of the form <code class="docutils literal notranslate"><span class="pre">&quot;&lt;node&gt;:&lt;gpu&gt;&quot;</span></code>. See <a class="reference internal" href="modular_model.html"><span class="std std-doc">Modular model</span></a>.</p></li>
+<li><p><a class="reference internal" href="training_tips.html"><span class="std std-doc">Best practices for training</span></a>.</p></li>
+<li><p><a class="reference internal" href="prepare_data.html"><span class="std std-doc">Preparing your own data</span></a>.</p></li>
+<li><p><a class="reference internal" href="HF_TOKENIZERS.html"><span class="std std-doc">Hugging Face tokenizers guide</span></a>.</p></li>
+<li><p><a class="reference internal" href="exporting_to_huggingface.html"><span class="std std-doc">Export a trained model to Hugging Face</span></a>.</p></li>
+<li><p>A multi-task, multi-GPU walkthrough on Europarl, including multi-node training: <a class="reference internal" href="examples/train_mammoth_101.html"><span class="std std-doc">MAMMOTH 101</span></a>.</p></li>
 </ul>
 </section>
 </section>
@@ -305,8 +364,8 @@ sacrebleu<span class="w"> </span>translations/test_2016_flickr.de.ref<span class
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="main.html" class="btn btn-neutral float-left" title="Overview" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="CONTRIBUTING.html" class="btn btn-neutral float-right" title="Contributors" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="install.html" class="btn btn-neutral float-left" title="Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="CSC_quickstart.html" class="btn btn-neutral float-right" title="LUMI &amp; Roihu Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

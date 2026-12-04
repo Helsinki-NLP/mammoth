@@ -7,19 +7,22 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Translate &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="../_static/theme_overrides.css" type="text/css" />
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script type="text/x-mathjax-config">MathJax.Hub.Config({"tex2jax": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]]}})</script>
       <script>window.MathJax = {"tex": {"inlineMath": [["\\(", "\\)"]], "displayMath": [["\\[", "\\]"]]}}</script>
-      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Server" href="server.html" />
+    <link rel="next" title="Serve" href="serve.html" />
     <link rel="prev" title="Train" href="train.html" /> 
 </head>
 
@@ -45,72 +48,83 @@
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="../FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../attention_bridges.html">Attention Bridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#model-conversion">Model Conversion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#inference">Inference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html#download-models-for-local-use">Download Models for Local Use</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="train.html">Train</a></li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Translate</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-configuration">Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-data-tasks">Data/Tasks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-vocab">Vocab</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-denoising-ae">Transform/Denoising AE</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-inferfeats">Transform/InferFeats</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-switchout">Transform/SwitchOut</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-token_drop">Transform/Token_Drop</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-token_mask">Transform/Token_Mask</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-length-filter">Transform/Length filter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-word-ratio-filter">Transform/Word ratio filter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-repetitions-filter">Transform/Repetitions filter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-terminal-punctuation-filter">Transform/Terminal punctuation filter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-non-zero-numerals-filter">Transform/Non-zero numerals filter</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-transform-subword-common">Transform/Subword/Common</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-model">Model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-data">Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-beam-search">Beam Search</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-random-sampling">Random Sampling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-reproducibility">Reproducibility</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-penalties">Penalties</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-decoding-tricks">Decoding tricks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-logging">Logging</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#translate.py-efficiency">Efficiency</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-data-tasks">Data/Tasks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-vocab">Vocab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-switchout">Transform/SwitchOut</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-token_drop">Transform/Token_Drop</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-token_mask">Transform/Token_Mask</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-inferfeats">Transform/InferFeats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-length-filter">Transform/Length filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-word-ratio-filter">Transform/Word ratio filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-repetitions-filter">Transform/Repetitions filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-terminal-punctuation-filter">Transform/Terminal punctuation filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-non-zero-numerals-filter">Transform/Non-zero numerals filter</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-subword-common">Transform/Subword/Common</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-transform-denoising-ae">Transform/Denoising AE</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-model">Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-data">Data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-beam-search">Beam Search</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-random-sampling">Random Sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-reproducibility">Reproducibility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-penalties">Penalties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-decoding-tricks">Decoding tricks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-logging">Logging</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mammoth_translate-efficiency">Efficiency</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.html">Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -138,78 +152,84 @@
            <div itemprop="articleBody">
              
   <section id="translate">
-<h1>Translate<a class="headerlink" href="#translate" title="Link to this heading">¶</a></h1>
+<h1>Translate<a class="headerlink" href="#translate" title="Link to this heading"></a></h1>
 <p><p>translate.py</p>
 </p>
-<div class="highlight-default notranslate" id="translate.py"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">translate</span><span class="o">.</span><span class="n">py</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">config</span> <span class="n">CONFIG</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">save_config</span> <span class="n">SAVE_CONFIG</span><span class="p">]</span> <span class="o">-</span><span class="n">tasks</span>
-                    <span class="n">TASKS</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">transforms</span> <span class="p">{</span><span class="n">denoising</span><span class="p">,</span><span class="n">prefix</span><span class="p">,</span><span class="n">filterfeats</span><span class="p">,</span><span class="n">inferfeats</span><span class="p">,</span><span class="n">switchout</span><span class="p">,</span><span class="n">tokendrop</span><span class="p">,</span><span class="n">tokenmask</span><span class="p">,</span><span class="n">filtertoolong</span><span class="p">,</span><span class="n">filterwordratio</span><span class="p">,</span><span class="n">filterrepetitions</span><span class="p">,</span><span class="n">filterterminalpunct</span><span class="p">,</span><span class="n">filternonzeronumerals</span><span class="p">,</span><span class="n">sentencepiece</span><span class="p">,</span><span class="n">bpe</span><span class="p">}</span> <span class="p">[{</span><span class="n">denoising</span><span class="p">,</span><span class="n">prefix</span><span class="p">,</span><span class="n">filterfeats</span><span class="p">,</span><span class="n">inferfeats</span><span class="p">,</span><span class="n">switchout</span><span class="p">,</span><span class="n">tokendrop</span><span class="p">,</span><span class="n">tokenmask</span><span class="p">,</span><span class="n">filtertoolong</span><span class="p">,</span><span class="n">filterwordratio</span><span class="p">,</span><span class="n">filterrepetitions</span><span class="p">,</span><span class="n">filterterminalpunct</span><span class="p">,</span><span class="n">filternonzeronumerals</span><span class="p">,</span><span class="n">sentencepiece</span><span class="p">,</span><span class="n">bpe</span><span class="p">}</span> <span class="o">...</span><span class="p">]]</span>
-                    <span class="o">-</span><span class="n">src_vocab</span> <span class="n">SRC_VOCAB</span> <span class="p">[</span><span class="o">-</span><span class="n">tgt_vocab</span> <span class="n">TGT_VOCAB</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">src_vocab_size</span> <span class="n">SRC_VOCAB_SIZE</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">tgt_vocab_size</span> <span class="n">TGT_VOCAB_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">use_hf_tokenizer</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">add_language_tokens</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">decoder_start_with_eos</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">permute_sent_ratio</span> <span class="n">PERMUTE_SENT_RATIO</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">rotate_ratio</span> <span class="n">ROTATE_RATIO</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">insert_ratio</span> <span class="n">INSERT_RATIO</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">random_ratio</span> <span class="n">RANDOM_RATIO</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">mask_ratio</span> <span class="n">MASK_RATIO</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">mask_length</span> <span class="p">{</span><span class="n">subword</span><span class="p">,</span><span class="n">word</span><span class="p">,</span><span class="n">span</span><span class="o">-</span><span class="n">poisson</span><span class="p">}]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">poisson_lambda</span> <span class="n">POISSON_LAMBDA</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">replace_length</span> <span class="p">{</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">}]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">denoising_objective</span> <span class="p">{</span><span class="n">bart</span><span class="p">,</span><span class="n">mass</span><span class="p">}]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">reversible_tokenization</span> <span class="p">{</span><span class="n">joiner</span><span class="p">,</span><span class="n">spacer</span><span class="p">}]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">prior_tokenization</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">switchout_temperature</span> <span class="n">SWITCHOUT_TEMPERATURE</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">tokendrop_temperature</span> <span class="n">TOKENDROP_TEMPERATURE</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">tokenmask_temperature</span> <span class="n">TOKENMASK_TEMPERATURE</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">src_seq_length_max</span> <span class="n">SRC_SEQ_LENGTH_MAX</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">tgt_seq_length_max</span> <span class="n">TGT_SEQ_LENGTH_MAX</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">src_seq_length_min</span> <span class="n">SRC_SEQ_LENGTH_MIN</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">tgt_seq_length_min</span> <span class="n">TGT_SEQ_LENGTH_MIN</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">word_ratio_threshold</span> <span class="n">WORD_RATIO_THRESHOLD</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">rep_threshold</span> <span class="n">REP_THRESHOLD</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">rep_min_len</span> <span class="n">REP_MIN_LEN</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">rep_max_len</span> <span class="n">REP_MAX_LEN</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">punct_threshold</span> <span class="n">PUNCT_THRESHOLD</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">nonzero_threshold</span> <span class="n">NONZERO_THRESHOLD</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">src_subword_model</span> <span class="n">SRC_SUBWORD_MODEL</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_model</span> <span class="n">TGT_SUBWORD_MODEL</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">src_subword_nbest</span> <span class="n">SRC_SUBWORD_NBEST</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_nbest</span> <span class="n">TGT_SUBWORD_NBEST</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">src_subword_alpha</span> <span class="n">SRC_SUBWORD_ALPHA</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_alpha</span> <span class="n">TGT_SUBWORD_ALPHA</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">src_subword_type</span> <span class="p">{</span><span class="n">sentencepiece</span><span class="p">,</span><span class="n">bpe</span><span class="p">,</span><span class="n">none</span><span class="p">}]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_type</span> <span class="p">{</span><span class="n">sentencepiece</span><span class="p">,</span><span class="n">bpe</span><span class="p">,</span><span class="n">none</span><span class="p">}]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">src_subword_vocab</span> <span class="n">SRC_SUBWORD_VOCAB</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_vocab</span> <span class="n">TGT_SUBWORD_VOCAB</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">src_vocab_threshold</span> <span class="n">SRC_VOCAB_THRESHOLD</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">-</span><span class="n">tgt_vocab_threshold</span> <span class="n">TGT_VOCAB_THRESHOLD</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">share_vocab</span><span class="p">]</span>
-                    <span class="o">--</span><span class="n">model</span> <span class="n">MODEL</span> <span class="p">[</span><span class="n">MODEL</span> <span class="o">...</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">fp32</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">int8</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">avg_raw_probs</span><span class="p">]</span> <span class="o">--</span><span class="n">task_id</span> <span class="n">TASK_ID</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">data_type</span> <span class="n">DATA_TYPE</span><span class="p">]</span> <span class="o">--</span><span class="n">src</span> <span class="n">SRC</span> <span class="p">[</span><span class="o">-</span><span class="n">src_feats</span> <span class="n">SRC_FEATS</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">tgt</span> <span class="n">TGT</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">shard_size</span> <span class="n">SHARD_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">OUTPUT</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">report_align</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">report_time</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">beam_size</span> <span class="n">BEAM_SIZE</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">ratio</span> <span class="n">RATIO</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">random_sampling_topk</span> <span class="n">RANDOM_SAMPLING_TOPK</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">random_sampling_topp</span> <span class="n">RANDOM_SAMPLING_TOPP</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">random_sampling_temp</span> <span class="n">RANDOM_SAMPLING_TEMP</span><span class="p">]</span> <span class="o">--</span><span class="n">seed</span> <span class="n">SEED</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">length_penalty</span> <span class="p">{</span><span class="n">none</span><span class="p">,</span><span class="n">wu</span><span class="p">,</span><span class="n">avg</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">alpha</span> <span class="n">ALPHA</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">coverage_penalty</span> <span class="p">{</span><span class="n">none</span><span class="p">,</span><span class="n">wu</span><span class="p">,</span><span class="n">summary</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">beta</span> <span class="n">BETA</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">stepwise_penalty</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">min_length</span> <span class="n">MIN_LENGTH</span><span class="p">]</span>
-                    <span class="o">--</span><span class="n">max_length</span> <span class="n">MAX_LENGTH</span> <span class="p">[</span><span class="o">--</span><span class="n">max_sent_length</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">block_ngram_repeat</span> <span class="n">BLOCK_NGRAM_REPEAT</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">ignore_when_blocking</span> <span class="n">IGNORE_WHEN_BLOCKING</span> <span class="p">[</span><span class="n">IGNORE_WHEN_BLOCKING</span> <span class="o">...</span><span class="p">]]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">replace_unk</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">ban_unk_token</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">kv_cache</span> <span class="p">[</span><span class="n">KV_CACHE</span><span class="p">]]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">phrase_table</span> <span class="n">PHRASE_TABLE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">log_file</span> <span class="n">LOG_FILE</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">structured_log_file</span> <span class="n">STRUCTURED_LOG_FILE</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">log_file_level</span> <span class="p">{</span><span class="n">CRITICAL</span><span class="p">,</span><span class="n">ERROR</span><span class="p">,</span><span class="n">WARNING</span><span class="p">,</span><span class="n">INFO</span><span class="p">,</span><span class="n">DEBUG</span><span class="p">,</span><span class="n">NOTSET</span><span class="p">,</span><span class="mi">50</span><span class="p">,</span><span class="mi">40</span><span class="p">,</span><span class="mi">30</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">0</span><span class="p">}]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">verbose</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">verbose_dataloader</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">log_model_structure</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">attn_debug</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">align_debug</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">dump_beam</span> <span class="n">DUMP_BEAM</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">n_best</span> <span class="n">N_BEST</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">batch_size</span> <span class="n">BATCH_SIZE</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">batch_type</span> <span class="p">{</span><span class="n">sents</span><span class="p">,</span><span class="n">tokens</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">gpu_rank</span> <span class="n">GPU_RANK</span><span class="p">]</span>
-                    <span class="p">[</span><span class="o">--</span><span class="n">output_model</span> <span class="n">OUTPUT_MODEL</span><span class="p">]</span>
+<div class="highlight-default notranslate" id="mammoth_translate"><div class="highlight"><pre><span></span><span class="n">usage</span><span class="p">:</span> <span class="n">mammoth_translate</span> <span class="p">[</span><span class="o">-</span><span class="n">h</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">config</span> <span class="n">CONFIG</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">save_config</span> <span class="n">SAVE_CONFIG</span><span class="p">]</span>
+                         <span class="o">-</span><span class="n">tasks</span> <span class="n">TASKS</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">transforms</span> <span class="p">{</span><span class="n">switchout</span><span class="p">,</span><span class="n">tokendrop</span><span class="p">,</span><span class="n">tokenmask</span><span class="p">,</span><span class="n">filterfeats</span><span class="p">,</span><span class="n">inferfeats</span><span class="p">,</span><span class="n">filtertoolong</span><span class="p">,</span><span class="n">filterwordratio</span><span class="p">,</span><span class="n">filterrepetitions</span><span class="p">,</span><span class="n">filterterminalpunct</span><span class="p">,</span><span class="n">filternonzeronumerals</span><span class="p">,</span><span class="n">sentencepiece</span><span class="p">,</span><span class="n">bpe</span><span class="p">,</span><span class="n">denoising</span><span class="p">,</span><span class="n">prefix</span><span class="p">}</span> <span class="p">[{</span><span class="n">switchout</span><span class="p">,</span><span class="n">tokendrop</span><span class="p">,</span><span class="n">tokenmask</span><span class="p">,</span><span class="n">filterfeats</span><span class="p">,</span><span class="n">inferfeats</span><span class="p">,</span><span class="n">filtertoolong</span><span class="p">,</span><span class="n">filterwordratio</span><span class="p">,</span><span class="n">filterrepetitions</span><span class="p">,</span><span class="n">filterterminalpunct</span><span class="p">,</span><span class="n">filternonzeronumerals</span><span class="p">,</span><span class="n">sentencepiece</span><span class="p">,</span><span class="n">bpe</span><span class="p">,</span><span class="n">denoising</span><span class="p">,</span><span class="n">prefix</span><span class="p">}</span> <span class="o">...</span><span class="p">]]</span>
+                         <span class="o">-</span><span class="n">src_vocab</span> <span class="n">SRC_VOCAB</span> <span class="p">[</span><span class="o">-</span><span class="n">tgt_vocab</span> <span class="n">TGT_VOCAB</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">src_vocab_size</span> <span class="n">SRC_VOCAB_SIZE</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">tgt_vocab_size</span> <span class="n">TGT_VOCAB_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">use_hf_tokenizer</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">add_language_tokens</span><span class="p">]</span> <span class="p">[</span><span class="o">-</span><span class="n">decoder_start_with_eos</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">switchout_temperature</span> <span class="n">SWITCHOUT_TEMPERATURE</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">tokendrop_temperature</span> <span class="n">TOKENDROP_TEMPERATURE</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">tokenmask_temperature</span> <span class="n">TOKENMASK_TEMPERATURE</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">reversible_tokenization</span> <span class="p">{</span><span class="n">joiner</span><span class="p">,</span><span class="n">spacer</span><span class="p">}]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">prior_tokenization</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">src_seq_length_max</span> <span class="n">SRC_SEQ_LENGTH_MAX</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">tgt_seq_length_max</span> <span class="n">TGT_SEQ_LENGTH_MAX</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">src_seq_length_min</span> <span class="n">SRC_SEQ_LENGTH_MIN</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">tgt_seq_length_min</span> <span class="n">TGT_SEQ_LENGTH_MIN</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">word_ratio_threshold</span> <span class="n">WORD_RATIO_THRESHOLD</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">rep_threshold</span> <span class="n">REP_THRESHOLD</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">rep_min_len</span> <span class="n">REP_MIN_LEN</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">rep_max_len</span> <span class="n">REP_MAX_LEN</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">punct_threshold</span> <span class="n">PUNCT_THRESHOLD</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">nonzero_threshold</span> <span class="n">NONZERO_THRESHOLD</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">src_subword_model</span> <span class="n">SRC_SUBWORD_MODEL</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_model</span> <span class="n">TGT_SUBWORD_MODEL</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">src_subword_nbest</span> <span class="n">SRC_SUBWORD_NBEST</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_nbest</span> <span class="n">TGT_SUBWORD_NBEST</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">src_subword_alpha</span> <span class="n">SRC_SUBWORD_ALPHA</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_alpha</span> <span class="n">TGT_SUBWORD_ALPHA</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">src_subword_type</span> <span class="p">{</span><span class="n">sentencepiece</span><span class="p">,</span><span class="n">bpe</span><span class="p">,</span><span class="n">none</span><span class="p">}]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_type</span> <span class="p">{</span><span class="n">sentencepiece</span><span class="p">,</span><span class="n">bpe</span><span class="p">,</span><span class="n">none</span><span class="p">}]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">src_subword_vocab</span> <span class="n">SRC_SUBWORD_VOCAB</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">tgt_subword_vocab</span> <span class="n">TGT_SUBWORD_VOCAB</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">src_vocab_threshold</span> <span class="n">SRC_VOCAB_THRESHOLD</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">tgt_vocab_threshold</span> <span class="n">TGT_VOCAB_THRESHOLD</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">share_vocab</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">permute_sent_ratio</span> <span class="n">PERMUTE_SENT_RATIO</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">rotate_ratio</span> <span class="n">ROTATE_RATIO</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">insert_ratio</span> <span class="n">INSERT_RATIO</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">random_ratio</span> <span class="n">RANDOM_RATIO</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">mask_ratio</span> <span class="n">MASK_RATIO</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">mask_length</span> <span class="p">{</span><span class="n">subword</span><span class="p">,</span><span class="n">word</span><span class="p">,</span><span class="n">span</span><span class="o">-</span><span class="n">poisson</span><span class="p">}]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">poisson_lambda</span> <span class="n">POISSON_LAMBDA</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">replace_length</span> <span class="p">{</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">}]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">denoising_objective</span> <span class="p">{</span><span class="n">bart</span><span class="p">,</span><span class="n">mass</span><span class="p">}]</span> <span class="o">--</span><span class="n">model</span> <span class="n">MODEL</span>
+                         <span class="p">[</span><span class="n">MODEL</span> <span class="o">...</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">fp32</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">int8</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">avg_raw_probs</span><span class="p">]</span>
+                         <span class="o">--</span><span class="n">task_id</span> <span class="n">TASK_ID</span> <span class="p">[</span><span class="n">TASK_ID</span> <span class="o">...</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">data_type</span> <span class="n">DATA_TYPE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">src</span> <span class="n">SRC</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">-</span><span class="n">src_feats</span> <span class="n">SRC_FEATS</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">tgt</span> <span class="n">TGT</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">shard_size</span> <span class="n">SHARD_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">output</span> <span class="n">OUTPUT</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">report_align</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">report_time</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">beam_size</span> <span class="n">BEAM_SIZE</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">ratio</span> <span class="n">RATIO</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">random_sampling_topk</span> <span class="n">RANDOM_SAMPLING_TOPK</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">random_sampling_topp</span> <span class="n">RANDOM_SAMPLING_TOPP</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">random_sampling_temp</span> <span class="n">RANDOM_SAMPLING_TEMP</span><span class="p">]</span> <span class="o">--</span><span class="n">seed</span>
+                         <span class="n">SEED</span> <span class="p">[</span><span class="o">--</span><span class="n">length_penalty</span> <span class="p">{</span><span class="n">none</span><span class="p">,</span><span class="n">wu</span><span class="p">,</span><span class="n">avg</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">alpha</span> <span class="n">ALPHA</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">coverage_penalty</span> <span class="p">{</span><span class="n">none</span><span class="p">,</span><span class="n">wu</span><span class="p">,</span><span class="n">summary</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">beta</span> <span class="n">BETA</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">stepwise_penalty</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">min_length</span> <span class="n">MIN_LENGTH</span><span class="p">]</span>
+                         <span class="o">--</span><span class="n">max_length</span> <span class="n">MAX_LENGTH</span> <span class="p">[</span><span class="o">--</span><span class="n">max_sent_length</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">block_ngram_repeat</span> <span class="n">BLOCK_NGRAM_REPEAT</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">ignore_when_blocking</span> <span class="n">IGNORE_WHEN_BLOCKING</span> <span class="p">[</span><span class="n">IGNORE_WHEN_BLOCKING</span> <span class="o">...</span><span class="p">]]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">replace_unk</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">ban_unk_token</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">kv_cache</span> <span class="p">[</span><span class="n">KV_CACHE</span><span class="p">]]</span> <span class="p">[</span><span class="o">--</span><span class="n">phrase_table</span> <span class="n">PHRASE_TABLE</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">log_file</span> <span class="n">LOG_FILE</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">structured_log_file</span> <span class="n">STRUCTURED_LOG_FILE</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">log_file_level</span> <span class="p">{</span><span class="n">CRITICAL</span><span class="p">,</span><span class="n">ERROR</span><span class="p">,</span><span class="n">WARNING</span><span class="p">,</span><span class="n">INFO</span><span class="p">,</span><span class="n">DEBUG</span><span class="p">,</span><span class="n">NOTSET</span><span class="p">,</span><span class="mi">50</span><span class="p">,</span><span class="mi">40</span><span class="p">,</span><span class="mi">30</span><span class="p">,</span><span class="mi">20</span><span class="p">,</span><span class="mi">10</span><span class="p">,</span><span class="mi">0</span><span class="p">}]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">verbose</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">verbose_dataloader</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">log_model_structure</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">attn_debug</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">align_debug</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">dump_beam</span> <span class="n">DUMP_BEAM</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">n_best</span> <span class="n">N_BEST</span><span class="p">]</span> <span class="p">[</span><span class="o">--</span><span class="n">batch_size</span> <span class="n">BATCH_SIZE</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">batch_type</span> <span class="p">{</span><span class="n">sents</span><span class="p">,</span><span class="n">tokens</span><span class="p">}]</span> <span class="p">[</span><span class="o">--</span><span class="n">gpu_rank</span> <span class="n">GPU_RANK</span><span class="p">]</span>
+                         <span class="p">[</span><span class="o">--</span><span class="n">output_model</span> <span class="n">OUTPUT_MODEL</span><span class="p">]</span>
 </pre></div>
 </div>
-<section id="translate.py-configuration">
-<span id="_get_parser-configuration"></span><h2>Configuration<a class="headerlink" href="#translate.py-configuration" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-configuration">
+<span id="_get_parser-configuration"></span><h2>Configuration<a class="headerlink" href="#mammoth_translate-configuration" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>-config, --config</kbd></dt>
 <dd><p>Path of the main YAML config file.</p>
@@ -219,21 +239,21 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-data-tasks">
-<span id="_get_parser-data/tasks"></span><h2>Data/Tasks<a class="headerlink" href="#translate.py-data-tasks" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-data-tasks">
+<span id="_get_parser-data/tasks"></span><h2>Data/Tasks<a class="headerlink" href="#mammoth_translate-data-tasks" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>-tasks, --tasks</kbd></dt>
-<dd><p>List of datasets and their specifications. See examples/<a href="#id1"><span class="problematic" id="id2">*</span></a>.yaml for further details.</p>
+<dd><p>List of datasets and their specifications. See <code class="docutils literal notranslate"><span class="pre">examples/*.yaml</span></code> for further details.</p>
 </dd>
 <dt><kbd>-transforms, --transforms</kbd></dt>
-<dd><p>Possible choices: denoising, prefix, filterfeats, inferfeats, switchout, tokendrop, tokenmask, filtertoolong, filterwordratio, filterrepetitions, filterterminalpunct, filternonzeronumerals, sentencepiece, bpe</p>
+<dd><p>Possible choices: switchout, tokendrop, tokenmask, filterfeats, inferfeats, filtertoolong, filterwordratio, filterrepetitions, filterterminalpunct, filternonzeronumerals, sentencepiece, bpe, denoising, prefix</p>
 <p>Default transform pipeline to apply to data. Can be specified in each corpus of data to override.</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 </dl>
 </section>
-<section id="translate.py-vocab">
-<span id="_get_parser-vocab"></span><h2>Vocab<a class="headerlink" href="#translate.py-vocab" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-vocab">
+<span id="_get_parser-vocab"></span><h2>Vocab<a class="headerlink" href="#mammoth_translate-vocab" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>-src_vocab, --src_vocab</kbd></dt>
 <dd><p>Path to src (or shared) vocabulary file. Format: one &lt;word&gt; or &lt;word&gt;   &lt;count&gt; per line.</p>
@@ -261,52 +281,35 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-transform-denoising-ae">
-<span id="_get_parser-transform/denoising-ae"></span><h2>Transform/Denoising AE<a class="headerlink" href="#translate.py-transform-denoising-ae" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-transform-switchout">
+<span id="_get_parser-transform/switchout"></span><h2>Transform/SwitchOut<a class="headerlink" href="#mammoth_translate-transform-switchout" title="Link to this heading"></a></h2>
 <dl class="option-list">
-<dt><kbd>--permute_sent_ratio, -permute_sent_ratio</kbd></dt>
-<dd><p>Permute this proportion of sentences (boundaries defined by [‘.’, ‘?’, ‘!’]) in all inputs.</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
-</dd>
-<dt><kbd>--rotate_ratio, -rotate_ratio</kbd></dt>
-<dd><p>Rotate this proportion of inputs.</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
-</dd>
-<dt><kbd>--insert_ratio, -insert_ratio</kbd></dt>
-<dd><p>Insert this percentage of additional random tokens.</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
-</dd>
-<dt><kbd>--random_ratio, -random_ratio</kbd></dt>
-<dd><p>Instead of using &lt;mask&gt;, use random token this often. Incompatible with MASS</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
-</dd>
-<dt><kbd>--mask_ratio, -mask_ratio</kbd></dt>
-<dd><p>Fraction of words/subwords that will be masked.</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
-</dd>
-<dt><kbd>--mask_length, -mask_length</kbd></dt>
-<dd><p>Possible choices: subword, word, span-poisson</p>
-<p>Length of masking window to apply.</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">'subword'</span></code></p>
-</dd>
-<dt><kbd>--poisson_lambda, -poisson_lambda</kbd></dt>
-<dd><p>Lambda for Poisson distribution to sample span length if <cite>-mask_length</cite> set to span-poisson.</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">3.0</span></code></p>
-</dd>
-<dt><kbd>--replace_length, -replace_length</kbd></dt>
-<dd><p>Possible choices: -1, 0, 1</p>
-<p>When masking N tokens, replace with 0, 1, or N tokens. (use -1 for N)</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">-1</span></code></p>
-</dd>
-<dt><kbd>--denoising_objective</kbd></dt>
-<dd><p>Possible choices: bart, mass</p>
-<p>choose between BART-style or MASS-style denoising objectives</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">'bart'</span></code></p>
+<dt><kbd>-switchout_temperature, --switchout_temperature</kbd></dt>
+<dd><p>Sampling temperature for SwitchOut. <span class="math notranslate nohighlight">\(\tau^{-1}\)</span> in <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../ref.html#id43" title="Xinyi Wang, Hieu Pham, Zihang Dai, and Graham Neubig. Switchout: an efficient data augmentation algorithm for neural machine translation. CoRR, 2018. URL: http://arxiv.org/abs/1808.07512, arXiv:1808.07512.">WPDN18</a>]</span>. Smaller value makes data more diverse.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p>
 </dd>
 </dl>
 </section>
-<section id="translate.py-transform-inferfeats">
-<span id="_get_parser-transform/inferfeats"></span><h2>Transform/InferFeats<a class="headerlink" href="#translate.py-transform-inferfeats" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-transform-token_drop">
+<span id="_get_parser-transform/token_drop"></span><h2>Transform/Token_Drop<a class="headerlink" href="#mammoth_translate-transform-token_drop" title="Link to this heading"></a></h2>
+<dl class="option-list">
+<dt><kbd>-tokendrop_temperature, --tokendrop_temperature</kbd></dt>
+<dd><p>Sampling temperature for token deletion.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p>
+</dd>
+</dl>
+</section>
+<section id="mammoth_translate-transform-token_mask">
+<span id="_get_parser-transform/token_mask"></span><h2>Transform/Token_Mask<a class="headerlink" href="#mammoth_translate-transform-token_mask" title="Link to this heading"></a></h2>
+<dl class="option-list">
+<dt><kbd>-tokenmask_temperature, --tokenmask_temperature</kbd></dt>
+<dd><p>Sampling temperature for token masking.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p>
+</dd>
+</dl>
+</section>
+<section id="mammoth_translate-transform-inferfeats">
+<span id="_get_parser-transform/inferfeats"></span><h2>Transform/InferFeats<a class="headerlink" href="#mammoth_translate-transform-inferfeats" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--reversible_tokenization, -reversible_tokenization</kbd></dt>
 <dd><p>Possible choices: joiner, spacer</p>
@@ -319,35 +322,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-transform-switchout">
-<span id="_get_parser-transform/switchout"></span><h2>Transform/SwitchOut<a class="headerlink" href="#translate.py-transform-switchout" title="Link to this heading">¶</a></h2>
-<dl class="option-list">
-<dt><kbd>-switchout_temperature, --switchout_temperature</kbd></dt>
-<dd><p>Sampling temperature for SwitchOut. <span class="math notranslate nohighlight">\(\tau^{-1}\)</span> in <span class="bibtex-citation" id="id1">[<a class="reference internal" href="../ref.html#id42" title="Xinyi Wang, Hieu Pham, Zihang Dai, and Graham Neubig. Switchout: an efficient data augmentation algorithm for neural machine translation. CoRR, 2018. URL: http://arxiv.org/abs/1808.07512, arXiv:1808.07512.">WPDN18</a>]</span>. Smaller value makes data more diverse.</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p>
-</dd>
-</dl>
-</section>
-<section id="translate.py-transform-token_drop">
-<span id="_get_parser-transform/token_drop"></span><h2>Transform/Token_Drop<a class="headerlink" href="#translate.py-transform-token_drop" title="Link to this heading">¶</a></h2>
-<dl class="option-list">
-<dt><kbd>-tokendrop_temperature, --tokendrop_temperature</kbd></dt>
-<dd><p>Sampling temperature for token deletion.</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p>
-</dd>
-</dl>
-</section>
-<section id="translate.py-transform-token_mask">
-<span id="_get_parser-transform/token_mask"></span><h2>Transform/Token_Mask<a class="headerlink" href="#translate.py-transform-token_mask" title="Link to this heading">¶</a></h2>
-<dl class="option-list">
-<dt><kbd>-tokenmask_temperature, --tokenmask_temperature</kbd></dt>
-<dd><p>Sampling temperature for token masking.</p>
-<p>Default: <code class="docutils literal notranslate"><span class="pre">1.0</span></code></p>
-</dd>
-</dl>
-</section>
-<section id="translate.py-transform-length-filter">
-<span id="_get_parser-transform/length-filter"></span><h2>Transform/Length filter<a class="headerlink" href="#translate.py-transform-length-filter" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-transform-length-filter">
+<span id="_get_parser-transform/length-filter"></span><h2>Transform/Length filter<a class="headerlink" href="#mammoth_translate-transform-length-filter" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--src_seq_length_max, -src_seq_length_max</kbd></dt>
 <dd><p>Maximum source sequence length.</p>
@@ -367,8 +343,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-transform-word-ratio-filter">
-<span id="_get_parser-transform/word-ratio-filter"></span><h2>Transform/Word ratio filter<a class="headerlink" href="#translate.py-transform-word-ratio-filter" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-transform-word-ratio-filter">
+<span id="_get_parser-transform/word-ratio-filter"></span><h2>Transform/Word ratio filter<a class="headerlink" href="#mammoth_translate-transform-word-ratio-filter" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--word_ratio_threshold, -word_ratio_threshold</kbd></dt>
 <dd><p>Threshold for discarding sentences based on word ratio.</p>
@@ -376,8 +352,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-transform-repetitions-filter">
-<span id="_get_parser-transform/repetitions-filter"></span><h2>Transform/Repetitions filter<a class="headerlink" href="#translate.py-transform-repetitions-filter" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-transform-repetitions-filter">
+<span id="_get_parser-transform/repetitions-filter"></span><h2>Transform/Repetitions filter<a class="headerlink" href="#mammoth_translate-transform-repetitions-filter" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--rep_threshold, -rep_threshold</kbd></dt>
 <dd><p>Number of times the substring is repeated.</p>
@@ -393,8 +369,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-transform-terminal-punctuation-filter">
-<span id="_get_parser-transform/terminal-punctuation-filter"></span><h2>Transform/Terminal punctuation filter<a class="headerlink" href="#translate.py-transform-terminal-punctuation-filter" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-transform-terminal-punctuation-filter">
+<span id="_get_parser-transform/terminal-punctuation-filter"></span><h2>Transform/Terminal punctuation filter<a class="headerlink" href="#mammoth_translate-transform-terminal-punctuation-filter" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--punct_threshold, -punct_threshold</kbd></dt>
 <dd><p>Minimum penalty score for discarding sentences based on their terminal punctuation signs</p>
@@ -402,8 +378,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-transform-non-zero-numerals-filter">
-<span id="_get_parser-transform/non-zero-numerals-filter"></span><h2>Transform/Non-zero numerals filter<a class="headerlink" href="#translate.py-transform-non-zero-numerals-filter" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-transform-non-zero-numerals-filter">
+<span id="_get_parser-transform/non-zero-numerals-filter"></span><h2>Transform/Non-zero numerals filter<a class="headerlink" href="#mammoth_translate-transform-non-zero-numerals-filter" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--nonzero_threshold, -nonzero_threshold</kbd></dt>
 <dd><p>Threshold for discarding sentences based on numerals between the segments with zeros removed</p>
@@ -411,8 +387,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-transform-subword-common">
-<span id="_get_parser-transform/subword/common"></span><h2>Transform/Subword/Common<a class="headerlink" href="#translate.py-transform-subword-common" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-transform-subword-common">
+<span id="_get_parser-transform/subword/common"></span><h2>Transform/Subword/Common<a class="headerlink" href="#mammoth_translate-transform-subword-common" title="Link to this heading"></a></h2>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
 <p>Common options shared by all subword transforms. Including options for indicate subword model path, <a class="reference external" href="https://arxiv.org/abs/1804.10959">Subword Regularization</a>/<a class="reference external" href="https://arxiv.org/abs/1910.13267">BPE-Dropout</a>, and <a class="reference external" href="https://github.com/rsennrich/subword-nmt#best-practice-advice-for-byte-pair-encoding-in-nmt">Vocabulary Restriction</a>.</p>
@@ -472,11 +448,55 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-model">
-<span id="_get_parser-model"></span><h2>Model<a class="headerlink" href="#translate.py-model" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-transform-denoising-ae">
+<span id="_get_parser-transform/denoising-ae"></span><h2>Transform/Denoising AE<a class="headerlink" href="#mammoth_translate-transform-denoising-ae" title="Link to this heading"></a></h2>
+<dl class="option-list">
+<dt><kbd>--permute_sent_ratio, -permute_sent_ratio</kbd></dt>
+<dd><p>Permute this proportion of sentences (boundaries defined by [‘.’, ‘?’, ‘!’]) in all inputs.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
+</dd>
+<dt><kbd>--rotate_ratio, -rotate_ratio</kbd></dt>
+<dd><p>Rotate this proportion of inputs.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
+</dd>
+<dt><kbd>--insert_ratio, -insert_ratio</kbd></dt>
+<dd><p>Insert this percentage of additional random tokens.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
+</dd>
+<dt><kbd>--random_ratio, -random_ratio</kbd></dt>
+<dd><p>Instead of using &lt;mask&gt;, use random token this often. Incompatible with MASS</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
+</dd>
+<dt><kbd>--mask_ratio, -mask_ratio</kbd></dt>
+<dd><p>Fraction of words/subwords that will be masked.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">0.0</span></code></p>
+</dd>
+<dt><kbd>--mask_length, -mask_length</kbd></dt>
+<dd><p>Possible choices: subword, word, span-poisson</p>
+<p>Length of masking window to apply.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'subword'</span></code></p>
+</dd>
+<dt><kbd>--poisson_lambda, -poisson_lambda</kbd></dt>
+<dd><p>Lambda for Poisson distribution to sample span length if <cite>-mask_length</cite> set to span-poisson.</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">3.0</span></code></p>
+</dd>
+<dt><kbd>--replace_length, -replace_length</kbd></dt>
+<dd><p>Possible choices: -1, 0, 1</p>
+<p>When masking N tokens, replace with 0, 1, or N tokens. (use -1 for N)</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">-1</span></code></p>
+</dd>
+<dt><kbd>--denoising_objective</kbd></dt>
+<dd><p>Possible choices: bart, mass</p>
+<p>choose between BART-style or MASS-style denoising objectives</p>
+<p>Default: <code class="docutils literal notranslate"><span class="pre">'bart'</span></code></p>
+</dd>
+</dl>
+</section>
+<section id="mammoth_translate-model">
+<span id="_get_parser-model"></span><h2>Model<a class="headerlink" href="#mammoth_translate-model" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--model, -model</kbd></dt>
-<dd><p>Path to the checkpoint directory or model .pt file(s). Passing a directory is recommended: the best checkpoint (<a href="#id1"><span class="problematic" id="id2">*</span></a>_best_frame.pt) is loaded automatically, or the latest step checkpoint if no best checkpoint exists. Multiple models can be specified for ensemble decoding.</p>
+<dd><p>Path to the checkpoint directory or model .pt file(s). Passing a directory is recommended: the best checkpoint (<code class="docutils literal notranslate"><span class="pre">*_best_frame.pt</span></code>) is loaded automatically, or the latest step checkpoint if no best checkpoint exists. Multiple models can be specified for ensemble decoding.</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">[]</span></code></p>
 </dd>
 <dt><kbd>--fp32, -fp32</kbd></dt>
@@ -492,19 +512,19 @@
 <p>Default: <code class="docutils literal notranslate"><span class="pre">False</span></code></p>
 </dd>
 <dt><kbd>--task_id, -task_id</kbd></dt>
-<dd><p>Task id to determine components to load for translation</p>
+<dd><p>Task id(s) to translate, run one after another. Each task id selects the components to load. A task may set its own ‘src’, ‘tgt’ and ‘output’ under ‘tasks.&lt;task_id&gt;’ in the config; otherwise the top-level –src/–tgt/–output are used.</p>
 </dd>
 </dl>
 </section>
-<section id="translate.py-data">
-<span id="_get_parser-data"></span><h2>Data<a class="headerlink" href="#translate.py-data" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-data">
+<span id="_get_parser-data"></span><h2>Data<a class="headerlink" href="#mammoth_translate-data" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--data_type, -data_type</kbd></dt>
 <dd><p>Type of the source input. Options: [text].</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">'text'</span></code></p>
 </dd>
 <dt><kbd>--src, -src</kbd></dt>
-<dd><p>Source sequence to decode (one line per sequence)</p>
+<dd><p>Source sequence to decode (one line per sequence). Required unless every task sets ‘src’ in the config.</p>
 </dd>
 <dt><kbd>-src_feats, --src_feats</kbd></dt>
 <dd><p>Source sequence features (dict format). Ex: {‘feat_0’: ‘../data.txt.feats0’, ‘feat_1’: ‘../data.txt.feats1’}</p>
@@ -530,8 +550,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-beam-search">
-<span id="_get_parser-beam-search"></span><h2>Beam Search<a class="headerlink" href="#translate.py-beam-search" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-beam-search">
+<span id="_get_parser-beam-search"></span><h2>Beam Search<a class="headerlink" href="#mammoth_translate-beam-search" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--beam_size, -beam_size</kbd></dt>
 <dd><p>Beam size</p>
@@ -543,8 +563,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-random-sampling">
-<span id="_get_parser-random-sampling"></span><h2>Random Sampling<a class="headerlink" href="#translate.py-random-sampling" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-random-sampling">
+<span id="_get_parser-random-sampling"></span><h2>Random Sampling<a class="headerlink" href="#mammoth_translate-random-sampling" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--random_sampling_topk, -random_sampling_topk</kbd></dt>
 <dd><p>Set this to -1 to do random sampling from full distribution. Set this to value k&gt;1 to do random sampling restricted to the k most likely next tokens. Set this to 1 to use argmax.</p>
@@ -564,16 +584,16 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-reproducibility">
-<span id="_get_parser-reproducibility"></span><h2>Reproducibility<a class="headerlink" href="#translate.py-reproducibility" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-reproducibility">
+<span id="_get_parser-reproducibility"></span><h2>Reproducibility<a class="headerlink" href="#mammoth_translate-reproducibility" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--seed, -seed</kbd></dt>
 <dd><p>Set random seed used for better reproducibility between experiments. Mandatory for multi-gpu training, and for convenience required for all.</p>
 </dd>
 </dl>
 </section>
-<section id="translate.py-penalties">
-<span id="_get_parser-penalties"></span><h2>Penalties<a class="headerlink" href="#translate.py-penalties" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-penalties">
+<span id="_get_parser-penalties"></span><h2>Penalties<a class="headerlink" href="#mammoth_translate-penalties" title="Link to this heading"></a></h2>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Coverage Penalty is not available in sampling.</p>
@@ -603,8 +623,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-decoding-tricks">
-<span id="_get_parser-decoding-tricks"></span><h2>Decoding tricks<a class="headerlink" href="#translate.py-decoding-tricks" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-decoding-tricks">
+<span id="_get_parser-decoding-tricks"></span><h2>Decoding tricks<a class="headerlink" href="#mammoth_translate-decoding-tricks" title="Link to this heading"></a></h2>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>Following options can be used to limit the decoding length or content.</p>
@@ -615,7 +635,7 @@
 <p>Default: <code class="docutils literal notranslate"><span class="pre">0</span></code></p>
 </dd>
 <dt><kbd>--max_length, -max_length</kbd></dt>
-<dd><p>Maximum sequence length. This parameter serves three purposes: (1) sets the positional embedding size when RoPE is not used; (2) controls the maximum number of tokens generated during inference; (3) sets the padded batch length when –pad_to_max_length is enabled.</p>
+<dd><p>Maximum number of tokens generated per sentence during inference.</p>
 <p>Default: <code class="docutils literal notranslate"><span class="pre">256</span></code></p>
 </dd>
 <dt><kbd>--max_sent_length, -max_sent_length</kbd></dt>
@@ -647,8 +667,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-logging">
-<span id="_get_parser-logging"></span><h2>Logging<a class="headerlink" href="#translate.py-logging" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-logging">
+<span id="_get_parser-logging"></span><h2>Logging<a class="headerlink" href="#mammoth_translate-logging" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--log_file, -log_file</kbd></dt>
 <dd><p>Output logs to a file under this path.</p>
@@ -692,8 +712,8 @@
 </dd>
 </dl>
 </section>
-<section id="translate.py-efficiency">
-<span id="_get_parser-efficiency"></span><h2>Efficiency<a class="headerlink" href="#translate.py-efficiency" title="Link to this heading">¶</a></h2>
+<section id="mammoth_translate-efficiency">
+<span id="_get_parser-efficiency"></span><h2>Efficiency<a class="headerlink" href="#mammoth_translate-efficiency" title="Link to this heading"></a></h2>
 <dl class="option-list">
 <dt><kbd>--batch_size, -batch_size</kbd></dt>
 <dd><p>Batch size</p>
@@ -720,7 +740,7 @@
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="train.html" class="btn btn-neutral float-left" title="Train" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="server.html" class="btn btn-neutral float-right" title="Server" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="serve.html" class="btn btn-neutral float-right" title="Serve" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

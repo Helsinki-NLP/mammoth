@@ -14,9 +14,9 @@ For running on the CSC supercomputers (LUMI, Roihu), see the [LUMI & Roihu quick
 
 ## Before you start
 
-- Install MAMMOTH from source by following the [installation guide](install.md). Activate the environment you created there.
+- Install MAMMOTH with `pip install mammoth-nlp` (see the [installation guide](install.md)) and activate that environment.
 - A GPU (NVIDIA or AMD) is recommended. MAMMOTH also trains and translates on CPU, which is enough to check your setup but too slow for a useful model. To use the CPU, change the hardware settings as shown in Step 3.
-- Run every command below from the root of the MAMMOTH repository.
+- Run every command below from the same working directory, for example a new empty folder. All paths are relative to it.
 
 ## Step 1: Download the data
 
@@ -33,16 +33,16 @@ done
 cd ../..
 ```
 
-This gives you `train`, `val` (validation) and `test_2016_flickr` files for each language. The files are gzipped, one sentence per line, and MAMMOTH reads `.gz` files directly.
+On macOS without `wget`, use `curl -LO` instead. This gives you `train`, `val` (validation) and `test_2016_flickr` files for each language. The files are gzipped, one sentence per line, and MAMMOTH reads `.gz` files directly.
 
 ## Step 2: Train the tokenizers
 
-MAMMOTH uses [Hugging Face tokenizers](HF_TOKENIZERS.md). Each language gets its own tokenizer, trained with `mammoth/bin/build_vocab.py`. The script reads plain text, so decompress the training data first (`gzip -dc` works on both Linux and macOS):
+MAMMOTH uses [Hugging Face tokenizers](HF_TOKENIZERS.md). Each language gets its own tokenizer, trained with the `mammoth_build_vocab` command. The script reads plain text, so decompress the training data first (`gzip -dc` works on both Linux and macOS):
 
 ```bash
 for language in en de; do
     gzip -dc data/multi30k/train.${language}.gz > data/multi30k/train.${language}.txt
-    python mammoth/bin/build_vocab.py \
+    mammoth_build_vocab \
         --input_file data/multi30k/train.${language}.txt \
         --output_dir models/tokenizers/${language} \
         --vocab_size 8000
@@ -101,9 +101,10 @@ label_smoothing: 0.1
 batch_size: 4096
 batch_type: tokens
 normalization: tokens
-valid_batch_size: 2048
-src_seq_length_max: 100
-tgt_seq_length_max: 100
+valid_batch_size: 1024
+valid_max_length: 256
+src_seq_length_max: 256
+tgt_seq_length_max: 256
 
 # ---- Optimization ----
 optim: adam
@@ -113,16 +114,15 @@ learning_rate: 0.0005
 decay_method: linear_warmup
 warmup_steps: 1000
 max_grad_norm: 1.0
-train_steps: 10000
-valid_steps: 1000
+train_steps: 2500
+valid_steps: 500
 report_every: 100
-save_checkpoint_steps: 2500
+save_checkpoint_steps: 500
 keep_checkpoint: 3
 seed: 3435
 
 # ---- Output ----
 save_model: models/multi30k_en_de
-max_length: 200
 ```
 
 The keys worth knowing about:
@@ -165,6 +165,50 @@ Translation uses the hardware settings from the config (the GPU, or the CPU if `
 - `--task_id` selects which task's encoder, decoder and tokenizers to use.
 - `--random_sampling_topk 1` switches to greedy decoding (instead of beam search).
 - If you get `CUDA out of memory`, add `--batch_size 50`.
+
+### Several tasks in one run
+
+With several tasks, put the inference settings in their own config and give each task its `src` and `output` (and optionally `tgt`, a reference file):
+
+```yaml
+# inference.yaml
+task_id: [eng-spa, eng-fra]       # translated one after another, in this order
+tasks:
+  eng-spa:
+    src_tgt: eng-spa
+    enc_sharing_group: [eng]
+    dec_sharing_group: [spa]
+    src: data/test.eng
+    output: translations/test.eng-spa.spa
+  eng-fra:
+    src_tgt: eng-fra
+    enc_sharing_group: [eng]
+    dec_sharing_group: [fra]
+    src: data/test.eng
+    output: translations/test.eng-fra.fra
+src_vocab:
+  eng: models/tokenizers/eng/tokenizer.json
+tgt_vocab:
+  spa: models/tokenizers/spa/tokenizer.json
+  fra: models/tokenizers/fra/tokenizer.json
+use_hf_tokenizer: true
+model: models/
+beam_size: 5
+seed: 1
+world_size: 1
+gpu_ranks: [0]
+max_length: 256                   # caps the number of generated tokens for one sentence
+```
+
+```bash
+mammoth_translate --config inference.yaml
+mammoth_translate --config inference.yaml --task_id eng-fra   # only some of the tasks
+```
+
+- A task's own `src`, `tgt` and `output` win over the top-level ones. A task without them uses the top-level `src` / `tgt` / `output`, so the single-task form above (`--task_id`, `--src`, `--output`) works as before.
+- Every task must end up with its own `output`. Several tasks writing to the same file is an error.
+- If one task fails, the others still run, and `mammoth_translate` exits with an error that lists the failed tasks.
+- Each task loads its model when it starts and frees it when it finishes.
 
 ### Score the output
 

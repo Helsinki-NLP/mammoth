@@ -6,45 +6,52 @@ Contents
       :maxdepth: 2
 
       main.md
+      install.md
       quickstart.md
-      CONTRIBUTING.md
-      ref.rst
+      CSC_quickstart.md
 
 .. toctree::
-      :caption: Frequently Asked Questions
-      :maxdepth: 2
-
-      FAQ.md
-
-.. toctree::
-      :caption: MAMMOTH features
+      :caption: Concepts
       :maxdepth: 2
 
       modular_model.md
-      config_config.md
-      attention_bridges.md
+      examples/sharing_schemes.md
 
 .. toctree::
       :caption: Tutorials
       :maxdepth: 2
 
-      install.md
-      CSC_quickstart.md
-      prepare_data.md
-      HF_TOKENIZERS.md
-      INDEXED_DATASET_GUIDE.md
       examples/train_mammoth_101.md
-      examples/sharing_schemes.md
-      exporting_to_huggingface.md
+      examples/extending_with_a_new_language.md
 
 .. toctree::
-      :caption: Scripts
+      :caption: How-to Guides
       :maxdepth: 2
 
+      prepare_data.md
+      indexed_datasets.md
+      training_tips.md
+      choosing_sequence_lengths.md
+      estimating_memory.md
+      freezing_components.md
+      counting_parameters.md
+      exporting_to_huggingface.md
+      serving.md
+
+.. toctree::
+      :caption: Reference
+      :maxdepth: 2
+
+      HF_TOKENIZERS.md
       options/train.rst
       options/translate.rst
-      options/server.rst
-
+      options/serve.rst
+      options/build_vocab.rst
+      options/export_hf.rst
+      options/upload.rst
+      options/download.rst
+      CHANGELOG.md
+      ref.rst
 
 .. toctree::
       :caption: API
@@ -53,5 +60,13 @@ Contents
       mammoth.rst
       mammoth.modules.rst
       mammoth.translation.rst
-      mammoth.translate.translation_server.rst
       mammoth.inputters.rst
+      mammoth.serving.rst
+      mammoth.hf_integration.rst
+
+.. toctree::
+      :caption: Help
+      :maxdepth: 2
+
+      FAQ.md
+      CONTRIBUTING.md

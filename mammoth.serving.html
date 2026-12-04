@@ -1,0 +1,377 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serving &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Hugging Face export" href="mammoth.hf_integration.html" />
+    <link rel="prev" title="Data Loaders" href="mammoth.inputters.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MAMMOTH
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Serving</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#model-sources">Model sources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.open_source"><code class="docutils literal notranslate"><span class="pre">open_source()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.ModelSource"><code class="docutils literal notranslate"><span class="pre">ModelSource</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ModelSource.has_component"><code class="docutils literal notranslate"><span class="pre">ModelSource.has_component()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ModelSource.load_component"><code class="docutils literal notranslate"><span class="pre">ModelSource.load_component()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ModelSource.load_tokenizer"><code class="docutils literal notranslate"><span class="pre">ModelSource.load_tokenizer()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ModelSource.record_download"><code class="docutils literal notranslate"><span class="pre">ModelSource.record_download()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.CheckpointSource"><code class="docutils literal notranslate"><span class="pre">CheckpointSource</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.HFSource"><code class="docutils literal notranslate"><span class="pre">HFSource</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.ArtifactSource"><code class="docutils literal notranslate"><span class="pre">ArtifactSource</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#component-pool">Component pool</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.ComponentPool"><code class="docutils literal notranslate"><span class="pre">ComponentPool</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ComponentPool.add_task"><code class="docutils literal notranslate"><span class="pre">ComponentPool.add_task()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ComponentPool.available_tasks"><code class="docutils literal notranslate"><span class="pre">ComponentPool.available_tasks()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ComponentPool.downloaded_tasks"><code class="docutils literal notranslate"><span class="pre">ComponentPool.downloaded_tasks()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ComponentPool.loaded_components"><code class="docutils literal notranslate"><span class="pre">ComponentPool.loaded_components()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ComponentPool.loaded_tasks"><code class="docutils literal notranslate"><span class="pre">ComponentPool.loaded_tasks()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.ComponentPool.remove_task"><code class="docutils literal notranslate"><span class="pre">ComponentPool.remove_task()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.LoadedTask"><code class="docutils literal notranslate"><span class="pre">LoadedTask</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.resolve_task"><code class="docutils literal notranslate"><span class="pre">resolve_task()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.default_path"><code class="docutils literal notranslate"><span class="pre">default_path()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#translation-engine">Translation engine</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.GenerationSettings"><code class="docutils literal notranslate"><span class="pre">GenerationSettings</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.TranslationEngine"><code class="docutils literal notranslate"><span class="pre">TranslationEngine</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mammoth.serving.TranslationEngine.translate"><code class="docutils literal notranslate"><span class="pre">TranslationEngine.translate()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#http-api">HTTP API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#mammoth.serving.app.create_app"><code class="docutils literal notranslate"><span class="pre">create_app()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MAMMOTH</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Serving</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/mammoth.serving.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="serving">
+<h1>Serving<a class="headerlink" href="#serving" title="Link to this heading"></a></h1>
+<p>The translation server behind <code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code> (see <a class="reference internal" href="serving.html"><span class="doc">Running a Translation Server</span></a>).</p>
+<section id="model-sources">
+<h2>Model sources<a class="headerlink" href="#model-sources" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mammoth.serving.open_source">
+<span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">open_source</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mammoth.serving.ModelSource" title="mammoth.serving.sources.ModelSource"><span class="pre">ModelSource</span></a></span></span><a class="reference internal" href="_modules/mammoth/serving/sources.html#open_source"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.open_source" title="Link to this definition"></a></dt>
+<dd><p>Open a training checkpoint directory (has <code class="docutils literal notranslate"><span class="pre">*_frame.pt</span></code>), or an HF repo of any Mammoth format.</p>
+<p>step picks a checkpoint step.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mammoth.serving.ModelSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">ModelSource</span></span><a class="reference internal" href="_modules/mammoth/serving/sources.html#ModelSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ModelSource" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ModelSource.has_component">
+<span class="sig-name descname"><span class="pre">has_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="reference internal" href="_modules/mammoth/serving/sources.html#ModelSource.has_component"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ModelSource.has_component" title="Link to this definition"></a></dt>
+<dd><p>Whether the component’s file is on disk already (so loading it downloads nothing).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ModelSource.load_component">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="_modules/mammoth/serving/sources.html#ModelSource.load_component"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ModelSource.load_component" title="Link to this definition"></a></dt>
+<dd><p>State dict of one component, keyed as in the Mammoth shard (see component_to_hf).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ModelSource.load_tokenizer">
+<span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load_tokenizer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">TokenizersBackend</span></span></span><a class="reference internal" href="_modules/mammoth/serving/sources.html#ModelSource.load_tokenizer"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ModelSource.load_tokenizer" title="Link to this definition"></a></dt>
+<dd><p>Tokenizer of language <cite>lang</cite> on side ‘src’ or ‘tgt’.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ModelSource.record_download">
+<span class="sig-name descname"><span class="pre">record_download</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/mammoth/serving/sources.html#ModelSource.record_download"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ModelSource.record_download" title="Link to this definition"></a></dt>
+<dd><p>Note that the user downloaded this direction.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mammoth.serving.CheckpointSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">CheckpointSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ckpt_dir</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/serving/sources.html#CheckpointSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.CheckpointSource" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mammoth.serving.ModelSource" title="mammoth.serving.sources.ModelSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelSource</span></code></a></p>
+<p>A Mammoth training checkpoint directory, read shard by shard without conversion.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mammoth.serving.HFSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">HFSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">manifest</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/serving/sources.html#HFSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.HFSource" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mammoth.serving.ModelSource" title="mammoth.serving.sources.ModelSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelSource</span></code></a></p>
+<p>A modular HF repo (convert_mammoth_to_hf.py –modular); files are fetched on demand.</p>
+<p>A Hub repo id is fetched into the HF cache. A local directory is used as is; if
+mammoth_download made it (its mammoth_download.json names the repo and revision), the
+files it lacks are downloaded into it, so the folder grows like a later mammoth_download.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mammoth.serving.ArtifactSource">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">ArtifactSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">config</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/serving/sources.html#ArtifactSource"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ArtifactSource" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="#mammoth.serving.ModelSource" title="mammoth.serving.sources.ModelSource"><code class="xref py py-class docutils literal notranslate"><span class="pre">ModelSource</span></code></a></p>
+<p>Per-task HF artifacts, split back into components.</p>
+<ul class="simple">
+<li><p>standalone (config.json model_type “mammoth”): one task, model.safetensors</p></li>
+<li><p>bundle (model_type “mammoth_hub”, –single-artifact): {task}.safetensors per task</p></li>
+</ul>
+<p>Each component is named from the task’s languages and sharing groups, exactly as in a
+modular repo, and the post-embedding norm goes to the language embedding or to the
+wrapper as config.json’s post_emb_norm_scope says, so tasks of a bundle share components
+in memory and zero-shot directions work. A component found in several task files was exported from the same checkpoint
+shard, so the first task’s copy is used.</p>
+</dd></dl>
+
+</section>
+<section id="component-pool">
+<h2>Component pool<a class="headerlink" href="#component-pool" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mammoth.serving.ComponentPool">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">ComponentPool</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mammoth.serving.ModelSource" title="mammoth.serving.sources.ModelSource"><span class="pre">ModelSource</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">device</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'cpu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dtype</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dtype</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">torch.float32</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/serving/pool.html#ComponentPool"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ComponentPool" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ComponentPool.add_task">
+<span class="sig-name descname"><span class="pre">add_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">task</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#mammoth.serving.LoadedTask" title="mammoth.serving.pool.LoadedTask"><span class="pre">LoadedTask</span></a></span></span><a class="reference internal" href="_modules/mammoth/serving/pool.html#ComponentPool.add_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ComponentPool.add_task" title="Link to this definition"></a></dt>
+<dd><p>Load direction “src-tgt” (no-op if loaded); only missing components are read.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ComponentPool.available_tasks">
+<span class="sig-name descname"><span class="pre">available_tasks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="_modules/mammoth/serving/pool.html#ComponentPool.available_tasks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ComponentPool.available_tasks" title="Link to this definition"></a></dt>
+<dd><p>Every direction this model can serve: name → {src, tgt, encoder, decoder, trained}.</p>
+<p>Trained tasks plus every zero-shot src→tgt combination whose components exist.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ComponentPool.downloaded_tasks">
+<span class="sig-name descname"><span class="pre">downloaded_tasks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/mammoth/serving/pool.html#ComponentPool.downloaded_tasks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ComponentPool.downloaded_tasks" title="Link to this definition"></a></dt>
+<dd><p>The available directions whose files are all on disk, so loading downloads nothing.</p>
+<p>Checked afresh on each call: files may have been downloaded in the meantime.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ComponentPool.loaded_components">
+<span class="sig-name descname"><span class="pre">loaded_components</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span></span></span><a class="reference internal" href="_modules/mammoth/serving/pool.html#ComponentPool.loaded_components"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ComponentPool.loaded_components" title="Link to this definition"></a></dt>
+<dd><p>Loaded component name → sorted names of the tasks using it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ComponentPool.loaded_tasks">
+<span class="sig-name descname"><span class="pre">loaded_tasks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="#mammoth.serving.LoadedTask" title="mammoth.serving.pool.LoadedTask"><span class="pre">LoadedTask</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/mammoth/serving/pool.html#ComponentPool.loaded_tasks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ComponentPool.loaded_tasks" title="Link to this definition"></a></dt>
+<dd><p>A snapshot of the loaded tasks; safe to call while another thread loads one.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.ComponentPool.remove_task">
+<span class="sig-name descname"><span class="pre">remove_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">task</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="reference internal" href="_modules/mammoth/serving/pool.html#ComponentPool.remove_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.ComponentPool.remove_task" title="Link to this definition"></a></dt>
+<dd><p>Unload a task; components and tokenizers no other loaded task uses are freed.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mammoth.serving.LoadedTask">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">LoadedTask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spec</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trained</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="mammoth.hf_integration.html#mammoth.hf_integration.to_hf.modeling_mammoth.MammothForConditionalGeneration" title="mammoth.hf_integration.to_hf.modeling_mammoth.MammothForConditionalGeneration"><span class="pre">mammoth.hf_integration.to_hf.modeling_mammoth.MammothForConditionalGeneration</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">src_tokenizer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">transformers.tokenization_utils_tokenizers.TokenizersBackend</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tgt_tokenizer</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">transformers.tokenization_utils_tokenizers.TokenizersBackend</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/serving/pool.html#LoadedTask"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.LoadedTask" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mammoth.serving.resolve_task">
+<span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">resolve_task</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">manifest</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">src</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tgt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/mammoth/serving/pool.html#resolve_task"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.resolve_task" title="Link to this definition"></a></dt>
+<dd><p>(spec, trained) for direction src→tgt; spec as returned by resolve_components.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mammoth.serving.default_path">
+<span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">default_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">manifest</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lang</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span></span></span><a class="reference internal" href="_modules/mammoth/serving/pool.html#default_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.default_path" title="Link to this definition"></a></dt>
+<dd><p>The encoder (side=’src’) or decoder (side=’tgt’) path to use for <cite>lang</cite>.</p>
+<p>The path most trained tasks use for that language; ties go to the alphabetically first.</p>
+</dd></dl>
+
+</section>
+<section id="translation-engine">
+<h2>Translation engine<a class="headerlink" href="#translation-engine" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mammoth.serving.GenerationSettings">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">GenerationSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_beams</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_new_tokens</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">512</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length_factor</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_length_slack</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_batch_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">32</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_batch_tokens</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4096</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/serving/engine.html#GenerationSettings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.GenerationSettings" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mammoth.serving.TranslationEngine">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mammoth.serving.</span></span><span class="sig-name descname"><span class="pre">TranslationEngine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pool</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mammoth.serving.ComponentPool" title="mammoth.serving.pool.ComponentPool"><span class="pre">ComponentPool</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mammoth.serving.GenerationSettings" title="mammoth.serving.engine.GenerationSettings"><span class="pre">GenerationSettings</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/mammoth/serving/engine.html#TranslationEngine"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.TranslationEngine" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mammoth.serving.TranslationEngine.translate">
+<span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">task</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">overrides</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="_modules/mammoth/serving/engine.html#TranslationEngine.translate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.TranslationEngine.translate" title="Link to this definition"></a></dt>
+<dd><p>Translate one string or a list of strings with loaded task “src-tgt”.</p>
+<p>overrides: any GenerationSettings field for this call only (None = keep default).
+Returns a string for a string input and a list for a list input. Empty or
+whitespace-only segments translate to “”.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="http-api">
+<h2>HTTP API<a class="headerlink" href="#http-api" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mammoth.serving.app.create_app">
+<span class="sig-prename descclassname"><span class="pre">mammoth.serving.app.</span></span><span class="sig-name descname"><span class="pre">create_app</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#mammoth.serving.TranslationEngine" title="mammoth.serving.engine.TranslationEngine"><span class="pre">TranslationEngine</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">FastAPI</span></span></span><a class="reference internal" href="_modules/mammoth/serving/app.html#create_app"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mammoth.serving.app.create_app" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mammoth.inputters.html" class="btn btn-neutral float-left" title="Data Loaders" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mammoth.hf_integration.html" class="btn btn-neutral float-right" title="Hugging Face export" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, HelsinkiNLP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

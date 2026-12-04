@@ -1,0 +1,240 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freezing Components &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Counting Parameters" href="counting_parameters.html" />
+    <link rel="prev" title="Estimating GPU Memory" href="estimating_memory.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MAMMOTH
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Freezing Components</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#component-names">Component names</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#choosing-what-to-freeze">Choosing what to freeze</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rules">Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#checking-the-result">Checking the result</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-happens-to-frozen-components">What happens to frozen components</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MAMMOTH</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Freezing Components</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/freezing_components.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="freezing-components">
+<h1>Freezing Components<a class="headerlink" href="#freezing-components" title="Link to this heading"></a></h1>
+<p>A MAMMOTH model is made of <strong>components</strong>. A component is one checkpoint file: a language embedding, a layer stack, a wrapper (output projection), an adapter, or the attention bridge. You can freeze components by name, so their weights stay fixed while the rest of the model trains. A typical use is adding a new language to a trained model without changing what the model already knows (see <a class="reference internal" href="examples/extending_with_a_new_language.html"><span class="std std-doc">Extending a Trained Model with a New Language</span></a>).</p>
+<section id="component-names">
+<h2>Component names<a class="headerlink" href="#component-names" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>encoder / decoder layer stack</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{encoder,decoder}_{stack}_{xcoder_id}</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">encoder_0_nordic</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>language embedding (with its post-embedding norm)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{src,tgt}_embeddings_{lang}</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">src_embeddings_sme</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>wrapper (<code class="docutils literal notranslate"><span class="pre">to_logits</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{encoder,decoder}_wrapper_{xcoder_ids}</span></code>, e.g. <code class="docutils literal notranslate"><span class="pre">decoder_wrapper_eng</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>adapter</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{encoder,decoder}_adapter_{stack}_{group}_{sub_id}</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>attention bridge</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">attention_bridge</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>The names are the checkpoint file names without the <code class="docutils literal notranslate"><span class="pre">model_step_N_</span></code> prefix. To list the components of a checkpoint with their sizes, see <a class="reference internal" href="counting_parameters.html"><span class="std std-doc">Counting Parameters</span></a>.</p>
+</section>
+<section id="choosing-what-to-freeze">
+<h2>Choosing what to freeze<a class="headerlink" href="#choosing-what-to-freeze" title="Link to this heading"></a></h2>
+<p>There are two options. You can set <strong>one</strong> of them, not both:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">freeze_components:</span> <span class="pre">[&lt;pattern&gt;,</span> <span class="pre">...]</span></code> freezes the components that match and trains the rest.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">train_components:</span> <span class="pre">[&lt;pattern&gt;,</span> <span class="pre">...]</span></code> trains only the components that match and freezes the rest.</p></li>
+</ul>
+<p>Patterns are shell-style wildcards (<code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">?</span></code>, <code class="docutils literal notranslate"><span class="pre">[0-9]</span></code>), matched against the full component name. The keyword <code class="docutils literal notranslate"><span class="pre">&#64;pretrained</span></code> matches every component that has a file in the <code class="docutils literal notranslate"><span class="pre">train_from</span></code> checkpoint. Using <code class="docutils literal notranslate"><span class="pre">&#64;pretrained</span></code> without <code class="docutils literal notranslate"><span class="pre">train_from</span></code> is an error.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="c1"># Freeze all trained parts; train only new ones</span>
+<span class="nt">freeze_components</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'@pretrained'</span><span class="p p-Indicator">]</span>
+
+<span class="c1"># Train the new sme parts, and also keep fine-tuning the eng target embedding</span>
+<span class="nt">train_components</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'*_sme'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'tgt_embeddings_eng'</span><span class="p p-Indicator">]</span>
+
+<span class="c1"># Freeze only the shared encoder stack</span>
+<span class="nt">freeze_components</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'encoder_0_nordic'</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>On the command line, quote the patterns so the shell does not expand them: <code class="docutils literal notranslate"><span class="pre">--freeze_components</span> <span class="pre">'&#64;pretrained'</span></code>.</p>
+</section>
+<section id="rules">
+<h2>Rules<a class="headerlink" href="#rules" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Every pattern must match at least one component.</strong> A typo such as <code class="docutils literal notranslate"><span class="pre">encoder_0_nordc</span></code> stops training at startup and prints the available names.</p></li>
+<li><p><strong>Adapters stay trainable</strong> unless a <code class="docutils literal notranslate"><span class="pre">freeze_components</span></code> pattern contains the word <code class="docutils literal notranslate"><span class="pre">adapter</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">'*adapter*'</span></code>). With <code class="docutils literal notranslate"><span class="pre">train_components</span></code>, adapters are never frozen.</p></li>
+<li><p><strong>The <code class="docutils literal notranslate"><span class="pre">freeze_*</span></code> options still work.</strong> <code class="docutils literal notranslate"><span class="pre">freeze_encoder</span></code>, <code class="docutils literal notranslate"><span class="pre">freeze_decoder</span></code>, <code class="docutils literal notranslate"><span class="pre">freeze_cross_attention</span></code>, <code class="docutils literal notranslate"><span class="pre">freeze_{encoder,decoder}_embeddings</span></code>, etc. are applied too, and a parameter is frozen if any option freezes it. Use them for finer control than whole components, e.g. freezing only cross-attention. See the <a class="reference internal" href="options/train.html"><span class="std std-doc">training options</span></a>.</p></li>
+<li><p><strong>Every GPU must have something to train.</strong> If all components on a GPU are frozen, training stops at startup and names that GPU’s tasks. Example: with a frozen decoder, an old task such as <code class="docutils literal notranslate"><span class="pre">eng-swe</span></code> whose encoder is also frozen has nothing to learn. Remove it from the config.</p></li>
+<li><p><strong>All GPUs make the same decision.</strong> Patterns are matched against the full list of components in the config, not only the ones on one GPU, and each GPU then freezes the components it holds.</p></li>
+</ul>
+</section>
+<section id="checking-the-result">
+<h2>Checking the result<a class="headerlink" href="#checking-the-result" title="Link to this heading"></a></h2>
+<p>At startup each GPU logs every component it holds as <code class="docutils literal notranslate"><span class="pre">trainable</span></code>, <code class="docutils literal notranslate"><span class="pre">frozen</span></code>, <code class="docutils literal notranslate"><span class="pre">partial</span></code> (partly frozen by one of the <code class="docutils literal notranslate"><span class="pre">freeze_*</span></code> options) or <code class="docutils literal notranslate"><span class="pre">empty</span></code> (no parameters, e.g. an encoder wrapper), together with parameter counts. Check this list before a long run.</p>
+</section>
+<section id="what-happens-to-frozen-components">
+<h2>What happens to frozen components<a class="headerlink" href="#what-happens-to-frozen-components" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>They get no optimizer, so weight decay and learning-rate changes cannot touch them.</p></li>
+<li><p>They are not part of the gradient all-reduce.</p></li>
+<li><p>They are still saved in every checkpoint, unchanged. No optimizer state (<code class="docutils literal notranslate"><span class="pre">*_optim.pt</span></code>) is written for them.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="estimating_memory.html" class="btn btn-neutral float-left" title="Estimating GPU Memory" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="counting_parameters.html" class="btn btn-neutral float-right" title="Counting Parameters" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, HelsinkiNLP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

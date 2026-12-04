@@ -1,0 +1,304 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Changelog &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="References" href="ref.html" />
+    <link rel="prev" title="Download" href="options/download.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            MAMMOTH
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="exporting_to_huggingface.html">Exporting to Hugging Face</a></li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">0.3.0 (2026-12-04)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#highlights">Highlights</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#breaking-changes">Breaking changes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#added">Added</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changed">Changed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fixed">Fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changes-since-0-3-0rc1">Changes since 0.3.0rc1</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rc1-2026-10-26">0.3.0rc1 (2026-10-26)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">0.2.1 (2024-12-16)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">MAMMOTH</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Changelog</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/CHANGELOG.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="changelog">
+<h1>Changelog<a class="headerlink" href="#changelog" title="Link to this heading"></a></h1>
+<section id="id1">
+<span id="030-2026-12-04"></span><h2>0.3.0 (2026-12-04)<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>The first stable release since 0.2.1. MAMMOTH now runs on a native PyTorch transformer, exports
+models to Hugging Face, and ships a local translation server. Models and configs from 0.2.x need
+changes (see <em>Breaking changes</em>). If you tried 0.3.0rc1, see <em>Changes since 0.3.0rc1</em> at the end.</p>
+<section id="highlights">
+<h3>Highlights<a class="headerlink" href="#highlights" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Native PyTorch backend.</strong> The transformer is built from plain <code class="docutils literal notranslate"><span class="pre">torch.nn</span></code> modules in
+<code class="docutils literal notranslate"><span class="pre">mammoth/modules/transformer/</span></code> (RoPE, attention with KV cache and grouped-query attention,
+SwiGLU / GeGLU / GELU feed-forward, RMSNorm). The x-transformers dependency is gone.</p></li>
+<li><p><strong>Hugging Face export.</strong> <code class="docutils literal notranslate"><span class="pre">mammoth_export_hf</span></code> writes three formats: <em>modular</em> (the default; every
+component is stored once and a model is assembled per direction at load time, including
+untrained zero-shot directions), <em>standalone</em> (one model per task) and <em>single artifact</em> (all
+tasks in one directory). Exported models run with only <code class="docutils literal notranslate"><span class="pre">transformers</span></code> and <code class="docutils literal notranslate"><span class="pre">torch</span></code> installed.
+<code class="docutils literal notranslate"><span class="pre">mammoth_upload</span></code> and <code class="docutils literal notranslate"><span class="pre">mammoth_download</span></code> move them to and from the Hub.</p></li>
+<li><p><strong>Translation server.</strong> <code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code> starts a local server with an OPUS-MT compatible HTTP API
+and a web page. All directions share one pool of components, directions (zero-shot included)
+can be loaded at runtime, and <code class="docutils literal notranslate"><span class="pre">--src</span></code> / <code class="docutils literal notranslate"><span class="pre">--output</span></code> translate a file and exit. Install with
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'mammoth-nlp[server]'</span></code>.</p></li>
+<li><p><strong>Extending a trained model.</strong> Train a new language without touching the rest of the model:
+<code class="docutils literal notranslate"><span class="pre">freeze_components</span></code> / <code class="docutils literal notranslate"><span class="pre">train_components</span></code> freeze whole components by name (<code class="docutils literal notranslate"><span class="pre">&#64;pretrained</span></code> selects
+everything in the <code class="docutils literal notranslate"><span class="pre">train_from</span></code> checkpoint), each language has its own post-embedding norm, and
+every checkpoint of a <code class="docutils literal notranslate"><span class="pre">train_from</span></code> run is a complete model.</p></li>
+<li><p><strong>Tools.</strong> <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mammoth.scripts.count_params</span></code> reports parameters per component, per task
+and in total. New docs pages explain estimating GPU memory and choosing sequence lengths.</p></li>
+</ul>
+</section>
+<section id="breaking-changes">
+<h3>Breaking changes<a class="headerlink" href="#breaking-changes" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>Requirements:</strong> Python ≥ 3.11, torch ≥ 2.8, transformers ≥ 5.24 (&lt; 6). Dependencies are
+declared in the package, so <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">mammoth-nlp</span></code> installs torch, transformers and the rest.</p></li>
+<li><p><strong>Configs:</strong> the x-transformers options (<code class="docutils literal notranslate"><span class="pre">x_transformers_opts</span></code>) are removed; the model is set
+with top-level keys (<code class="docutils literal notranslate"><span class="pre">model_dim</span></code>, <code class="docutils literal notranslate"><span class="pre">heads</span></code>, <code class="docutils literal notranslate"><span class="pre">ff_mult</span></code>, <code class="docutils literal notranslate"><span class="pre">enc_layers</span></code>, <code class="docutils literal notranslate"><span class="pre">dec_layers</span></code>, …). The FFN
+default is SwiGLU, and <code class="docutils literal notranslate"><span class="pre">model_dtype</span></code> now defaults to <code class="docutils literal notranslate"><span class="pre">bf16</span></code> (was <code class="docutils literal notranslate"><span class="pre">fp32</span></code>; set <code class="docutils literal notranslate"><span class="pre">model_dtype:</span> <span class="pre">fp32</span></code>
+on GPUs without bf16, e.g. V100).</p></li>
+<li><p><strong>Checkpoints from 0.2.x</strong> (x-transformers backend) do not load.</p></li>
+<li><p><strong>Best checkpoint and early stopping:</strong> <code class="docutils literal notranslate"><span class="pre">--metric_for_best_model</span></code> takes <code class="docutils literal notranslate"><span class="pre">mean_ppl</span></code> (default),
+<code class="docutils literal notranslate"><span class="pre">mean_bleu</span></code> or <code class="docutils literal notranslate"><span class="pre">mean_chrf</span></code>, averaged over every validated task. <code class="docutils literal notranslate"><span class="pre">--greater_is_better</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--early_stopping_criteria</span></code> are removed.</p></li>
+<li><p><strong>Tokenizers:</strong> Hugging Face tokenizers are the supported path. SentencePiece is deprecated and
+only available as the <code class="docutils literal notranslate"><span class="pre">sentencepiece</span></code> extra.</p></li>
+<li><p><strong>Commands:</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">mammoth_config_config</span></code>, <code class="docutils literal notranslate"><span class="pre">mammoth_generate_synth_data</span></code> and <code class="docutils literal notranslate"><span class="pre">mammoth_iterate_tasks</span></code> are no
+longer installed. <code class="docutils literal notranslate"><span class="pre">config_config</span></code> and <code class="docutils literal notranslate"><span class="pre">generate_synth_data</span></code> still run with
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">mammoth.bin.&lt;name&gt;</span></code>; <code class="docutils literal notranslate"><span class="pre">config_config</span></code> is planned for deprecation.
+<code class="docutils literal notranslate"><span class="pre">mammoth_iterate_tasks</span></code> is replaced by several <code class="docutils literal notranslate"><span class="pre">--task_id</span></code> values in one <code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code> run.</p></li>
+<li><p>The OpenNMT translation server (<code class="docutils literal notranslate"><span class="pre">server.py</span></code>, the <code class="docutils literal notranslate"><span class="pre">/translator</span></code> API) and the Streamlit demo are
+removed; use <code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code>.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--yes_i_messed_with_the_checkpoint</span></code> is renamed <code class="docutils literal notranslate"><span class="pre">--allow_partial_checkpoint</span></code> (the old name still
+works but is deprecated).</p></li>
+</ul>
+</section>
+<section id="added">
+<h3>Added<a class="headerlink" href="#added" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code> (see <em>Highlights</em>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mammoth_export_hf</span></code>, <code class="docutils literal notranslate"><span class="pre">mammoth_upload</span></code>, <code class="docutils literal notranslate"><span class="pre">mammoth_download</span></code> and <code class="docutils literal notranslate"><span class="pre">mammoth_build_vocab</span></code> commands.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code> translates several tasks in one run: give several <code class="docutils literal notranslate"><span class="pre">--task_id</span></code> values, with
+per-task <code class="docutils literal notranslate"><span class="pre">src</span></code> / <code class="docutils literal notranslate"><span class="pre">tgt</span></code> / <code class="docutils literal notranslate"><span class="pre">output</span></code> under <code class="docutils literal notranslate"><span class="pre">tasks.&lt;id&gt;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">freeze_components</span></code> / <code class="docutils literal notranslate"><span class="pre">train_components</span></code> (see the <em>Freezing components</em> page).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rope_theta</span></code> sets the RoPE base (default 10000); it is saved in the checkpoint and in exported
+models.</p></li>
+<li><p>Gemma3-270M can be converted into MAMMOTH, with logits matching Hugging Face exactly in fp32.</p></li>
+<li><p>Training logs the MAMMOTH version, the git commit and the effective <code class="docutils literal notranslate"><span class="pre">ff_mult</span></code> at startup.</p></li>
+<li><p>Docs: install, quickstart, LUMI &amp; Roihu quickstart (pip-installed venv, CPU job templates),
+Hugging Face export, serving, extending a model with a new language, freezing components,
+counting parameters, estimating memory, choosing sequence lengths, option pages for every
+<code class="docutils literal notranslate"><span class="pre">mammoth_*</span></code> command, and an API reference for the native modules, serving and HF export.</p></li>
+</ul>
+</section>
+<section id="changed">
+<h3>Changed<a class="headerlink" href="#changed" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>New models get one post-embedding norm per language, saved with the language’s embedding.
+Older checkpoints keep one norm per encoder/decoder path and load unchanged for translation.</p></li>
+<li><p>Training: fewer GPU-to-CPU syncs, overlapped gradient all-reduce, fused AdamW by default.</p></li>
+<li><p>Freezing options apply on every rank (before, only rank 0 froze).</p></li>
+</ul>
+</section>
+<section id="fixed">
+<h3>Fixed<a class="headerlink" href="#fixed" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>RoPE base of rotary decoders: since 2026-09-17 (including 0.3.0rc1) every rotary decoder used
+base 160000 in training but 10000 in exported models. Checkpoints trained with this bug are not
+supported; retrain them.</p></li>
+<li><p>Hugging Face export of GELU / GeGLU models: they were exported as SwiGLU with a randomly
+initialised weight. Weight loading is now strict. Re-export such models.</p></li>
+<li><p>Causal self-attention with a KV cache and several new tokens could attend to later tokens
+(generation, one token per step, was not affected).</p></li>
+<li><p>The exported model on transformers 5: <code class="docutils literal notranslate"><span class="pre">use_cache</span></code> was lost and <code class="docutils literal notranslate"><span class="pre">generate()</span></code> recomputed the whole
+prefix at every step.</p></li>
+<li><p>Resuming a run with frozen components, and checkpoints of <code class="docutils literal notranslate"><span class="pre">train_from</span></code> runs that missed the
+components the run did not use.</p></li>
+<li><p>NCCL deadlocks on the final save and on early stopping.</p></li>
+</ul>
+</section>
+<section id="changes-since-0-3-0rc1">
+<span id="changes-since-030rc1"></span><h3>Changes since 0.3.0rc1<a class="headerlink" href="#changes-since-0-3-0rc1" title="Link to this heading"></a></h3>
+<p>For users of the release candidate; everything here is also covered above.</p>
+<ul class="simple">
+<li><p>Python ≥ 3.11 and transformers ≥ 5.24 (rc1: Python ≥ 3.10, transformers ≥ 4.57).</p></li>
+<li><p>Hugging Face commands renamed: <code class="docutils literal notranslate"><span class="pre">mammoth_convert2hf</span></code> → <code class="docutils literal notranslate"><span class="pre">mammoth_export_hf</span></code>, <code class="docutils literal notranslate"><span class="pre">mammoth_push2hf</span></code> →
+<code class="docutils literal notranslate"><span class="pre">mammoth_upload</span></code>, <code class="docutils literal notranslate"><span class="pre">mammoth_download_hf</span></code> → <code class="docutils literal notranslate"><span class="pre">mammoth_download</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mammoth_export_hf</span></code> writes the modular format by default. The former default (one model per
+task) is <code class="docutils literal notranslate"><span class="pre">--standalone</span></code>; <code class="docutils literal notranslate"><span class="pre">--modular</span></code>, <code class="docutils literal notranslate"><span class="pre">--standalone</span></code> and <code class="docutils literal notranslate"><span class="pre">--single-artifact</span></code> are mutually
+exclusive, and <code class="docutils literal notranslate"><span class="pre">--task</span></code> requires <code class="docutils literal notranslate"><span class="pre">--standalone</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">model_dtype</span></code> defaults to <code class="docutils literal notranslate"><span class="pre">bf16</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--metric_for_best_model</span></code> values are <code class="docutils literal notranslate"><span class="pre">mean_ppl</span></code> / <code class="docutils literal notranslate"><span class="pre">mean_bleu</span></code> / <code class="docutils literal notranslate"><span class="pre">mean_chrf</span></code>;
+<code class="docutils literal notranslate"><span class="pre">--greater_is_better</span></code> and <code class="docutils literal notranslate"><span class="pre">--early_stopping_criteria</span></code> are removed.</p></li>
+<li><p>Rotary-decoder checkpoints trained with rc1 are affected by the RoPE base bug (see <em>Fixed</em>).</p></li>
+<li><p>GELU / GeGLU models exported with rc1 must be re-exported.</p></li>
+<li><p>New: <code class="docutils literal notranslate"><span class="pre">mammoth_serve</span></code>, component freezing, per-language post-embedding norms, multi-task
+<code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code>, <code class="docutils literal notranslate"><span class="pre">count_params</span></code>, <code class="docutils literal notranslate"><span class="pre">rope_theta</span></code>.</p></li>
+</ul>
+</section>
+</section>
+<section id="rc1-2026-10-26">
+<span id="030rc1-2026-10-26"></span><h2>0.3.0rc1 (2026-10-26)<a class="headerlink" href="#rc1-2026-10-26" title="Link to this heading"></a></h2>
+<p>Release candidate for 0.3.0, published to test the release process. See the 0.3.0 entry.</p>
+</section>
+<section id="id2">
+<span id="021-2024-12-16"></span><h2>0.2.1 (2024-12-16)<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>Last release on the x-transformers backend.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="options/download.html" class="btn btn-neutral float-left" title="Download" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ref.html" class="btn btn-neutral float-right" title="References" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023, HelsinkiNLP.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

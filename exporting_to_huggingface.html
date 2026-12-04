@@ -6,18 +6,22 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>How We Convert the Model &mdash; MAMMOTH  documentation</title>
-      <link rel="stylesheet" href="_static/theme_overrides.css" type="text/css" />
+  <title>Exporting to Hugging Face &mdash; MAMMOTH  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/theme_overrides.css?v=9d8fcbe7" />
 
   
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Train" href="options/train.html" />
-    <link rel="prev" title="MAMMOTH Sharing Schemes" href="examples/sharing_schemes.html" /> 
+    <link rel="next" title="Running a Translation Server" href="serving.html" />
+    <link rel="prev" title="Counting Parameters" href="counting_parameters.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -42,63 +46,81 @@
               <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="main.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
-<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Frequently Asked Questions</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">MAMMOTH features</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="modular_model.html">Component-level Modularity</a></li>
-<li class="toctree-l1"><a class="reference internal" href="config_config.html">Config-config Tool</a></li>
-<li class="toctree-l1"><a class="reference internal" href="attention_bridges.html">Attention Bridge</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Tutorials</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="install.html">Installation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="CSC_quickstart.html">LUMI &amp; Roihu Quickstart</a></li>
-<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
-<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers Integration</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
-<li class="toctree-l1"><a class="reference internal" href="examples/sharing_schemes.html">MAMMOTH Sharing Schemes</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">How We Convert the Model</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#model-conversion">Model Conversion</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#single-task-model">Single-Task Model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#multi-task-model">Multi-Task Model</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#modular">Modular</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#per-task-standalone">Per-Task Standalone</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#single-artifact">Single Artifact</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
-<li class="toctree-l1"><a class="reference internal" href="#inference">Inference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#standalone-model">Standalone Model</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#single-task-from-a-multi-task-artifact">Single Task from a Multi-Task Artifact</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#model-from-a-modular-artifact">Model from a Modular Artifact</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#additional-parameters">Additional Parameters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#using-the-model-from-python">Using the Model from Python</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="#download-models-for-local-use">Download Models for Local Use</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Scripts</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="examples/train_mammoth_101.html">Training MAMMOTH 101</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples/extending_with_a_new_language.html">Extending a Trained Model with a New Language</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to Guides</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="prepare_data.html">Prepare Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="indexed_datasets.html">Indexed Datasets (Pretokenization)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="training_tips.html">Tips and tricks for training</a></li>
+<li class="toctree-l1"><a class="reference internal" href="choosing_sequence_lengths.html">Choosing Sequence Lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="estimating_memory.html">Estimating GPU Memory</a></li>
+<li class="toctree-l1"><a class="reference internal" href="freezing_components.html">Freezing Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="counting_parameters.html">Counting Parameters</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Exporting to Hugging Face</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#how-we-convert-the-model">How We Convert the Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#model-conversion">Model Conversion</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#single-task-model">Single-Task Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#multi-task-model">Multi-Task Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#modular">Modular</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#per-task-standalone">Per-Task Standalone</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#single-artifact">Single Artifact</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#push-the-converted-model-to-model-hub">Push the Converted Model to Model Hub</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#inference">Inference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#standalone-model">Standalone Model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#single-task-from-a-multi-task-artifact">Single Task from a Multi-Task Artifact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model-from-a-modular-artifact">Model from a Modular Artifact</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#additional-parameters">Additional Parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-the-model-from-python">Using the Model from Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#download-models-for-local-use">Download Models for Local Use</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="serving.html">Running a Translation Server</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="HF_TOKENIZERS.html">HuggingFace Tokenizers</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/train.html">Train</a></li>
 <li class="toctree-l1"><a class="reference internal" href="options/translate.html">Translate</a></li>
-<li class="toctree-l1"><a class="reference internal" href="options/server.html">Server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/serve.html">Serve</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/build_vocab.html">Build vocab</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/export_hf.html">Export to HF</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/upload.html">Upload</a></li>
+<li class="toctree-l1"><a class="reference internal" href="options/download.html">Download</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CHANGELOG.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ref.html">References</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">API</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.html">Framework</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.modules.html">Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.translation.html">Translation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mammoth.translate.translation_server.html">Server</a></li>
 <li class="toctree-l1"><a class="reference internal" href="mammoth.inputters.html">Data Loaders</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.serving.html">Serving</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mammoth.hf_integration.html">Hugging Face export</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Help</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="FAQ.html">Frequently Asked Questions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="CONTRIBUTING.html">Contributors</a></li>
 </ul>
 
         </div>
@@ -115,7 +137,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">How We Convert the Model</li>
+      <li class="breadcrumb-item active">Exporting to Hugging Face</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/exporting_to_huggingface.md.txt" rel="nofollow"> View page source</a>
       </li>
@@ -125,24 +147,48 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <p>We provide scripts to convert Mammoth pre-trained models to Hugging Face Model Hub compatible format, so users can download Mammoth models from Model Hub for inference without setting up Mammoth.</p>
+  <section id="exporting-to-hugging-face">
+<h1>Exporting to Hugging Face<a class="headerlink" href="#exporting-to-hugging-face" title="Link to this heading"></a></h1>
+<p>We provide scripts to convert Mammoth pre-trained models to Hugging Face Model Hub compatible format, so users can download Mammoth models from Model Hub for inference without setting up Mammoth.</p>
 <p><strong>This guide covers:</strong> model conversion → pushing to Hub → running inference → downloading locally.</p>
 <section id="how-we-convert-the-model">
-<h1>How We Convert the Model<a class="headerlink" href="#how-we-convert-the-model" title="Link to this heading">¶</a></h1>
+<h2>How We Convert the Model<a class="headerlink" href="#how-we-convert-the-model" title="Link to this heading"></a></h2>
 <p>Mammoth’s transformer is built from plain <code class="docutils literal notranslate"><span class="pre">torch.nn</span></code> modules (the native PyTorch backend in <code class="docutils literal notranslate"><span class="pre">mammoth/modules/transformer/</span></code>). The converter loads the sharded checkpoint, assembles the weights for one task (source embeddings, encoder and decoder stacks, target embeddings, output projection), and writes them as a <code class="docutils literal notranslate"><span class="pre">MammothForConditionalGeneration</span></code> Hugging Face model (<code class="docutils literal notranslate"><span class="pre">PreTrainedModel</span></code> + <code class="docutils literal notranslate"><span class="pre">GenerationMixin</span></code>).</p>
 <p>The model code is shipped inside the artifact, so users can run it with <code class="docutils literal notranslate"><span class="pre">trust_remote_code=True</span></code> and do not need Mammoth installed. <code class="docutils literal notranslate"><span class="pre">native_transformer.py</span></code> is a self-contained copy of <code class="docutils literal notranslate"><span class="pre">mammoth/modules/transformer/*.py</span></code> that depends only on <code class="docutils literal notranslate"><span class="pre">torch</span></code>; <code class="docutils literal notranslate"><span class="pre">modeling_mammoth.py</span></code> and <code class="docutils literal notranslate"><span class="pre">configuration_mammoth.py</span></code> wrap it in the Hugging Face interface.</p>
 <p>Mammoth uses <strong>separate source and target vocabularies</strong>, so each artifact contains two tokenizers. Always encode inputs with <code class="docutils literal notranslate"><span class="pre">src_tokenizer</span></code> and decode outputs with <code class="docutils literal notranslate"><span class="pre">tgt_tokenizer</span></code>; decoding with the wrong one produces wrong translation.</p>
 </section>
 <section id="model-conversion">
-<h1>Model Conversion<a class="headerlink" href="#model-conversion" title="Link to this heading">¶</a></h1>
+<h2>Model Conversion<a class="headerlink" href="#model-conversion" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mammoth_export_hf</span></code> writes one of three formats; the flags are mutually exclusive:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Flag</p></th>
+<th class="head"><p>Format</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--modular</span></code> (default)</p></td>
+<td><p>Every component stored once; a model is assembled per task at load time (<a class="reference internal" href="#modular"><span class="xref myst">Modular</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--standalone</span></code></p></td>
+<td><p>One standalone Hugging Face model per task (<a class="reference internal" href="#single-task-model">Single-Task Model</a>, <a class="reference internal" href="#per-task-standalone"><span class="xref myst">Per-Task Standalone</span></a>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--single-artifact</span></code></p></td>
+<td><p>All tasks in one directory, one weight file per task (<a class="reference internal" href="#single-artifact"><span class="xref myst">Single Artifact</span></a>)</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">--task</span></code> selects one task and only works with <code class="docutils literal notranslate"><span class="pre">--standalone</span></code>.</p>
 <section id="single-task-model">
-<h2>Single-Task Model<a class="headerlink" href="#single-task-model" title="Link to this heading">¶</a></h2>
+<h3>Single-Task Model<a class="headerlink" href="#single-task-model" title="Link to this heading"></a></h3>
 <p>If the pre-trained Mammoth model has only one task, you can convert it into a standalone NMT model:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_export_hf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--checkpoint-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output-dir<span class="w"> </span>&lt;path&gt;
+<span class="w">  </span>--output-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--standalone
 </pre></div>
 </div>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--standalone</span></code>, a single-task model is exported in the modular format, like a multi-task one.</p>
 <p>By default, the script loads the best checkpoint (<code class="docutils literal notranslate"><span class="pre">_best_frame.pt</span></code>) if one exists; otherwise it falls back to the checkpoint with the highest step number. You can also use <code class="docutils literal notranslate"><span class="pre">--step</span></code> to load a specific checkpoint step.</p>
 <p>The output directory will have the following structure:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>hf_single_task_model/
@@ -150,34 +196,34 @@
 ├── config.json                   # model architecture hyperparameters (HF format)
 ├── configuration_mammoth.py      # custom HF Config class definition for Mammoth
 ├── generation_config.json        # special token ids (bos/eos/pad/decoder start) for generate()
+├── inference.py                  # command-line / Python inference script (see Inference below)
 ├── model.safetensors             # model weights
+├── model_downloader.py           # download script (see Download Models for Local Use below)
 ├── modeling_mammoth.py           # custom HF Model class (forward pass and generate)
 ├── native_transformer.py         # vendored: self-contained copy of Mammoth's native transformer modules
 ├── src_tokenizer/                # source language tokenizer
-│   ├── special_tokens_map.json   # maps special token names to their string values
 │   ├── tokenizer_config.json     # tokenizer class and settings
 │   └── tokenizer.json            # full vocabulary and tokenization rules
 └── tgt_tokenizer/                # target language tokenizer (same structure as above)
-    ├── special_tokens_map.json
     ├── tokenizer_config.json
     └── tokenizer.json
 </pre></div>
 </div>
 </section>
 <section id="multi-task-model">
-<h2>Multi-Task Model<a class="headerlink" href="#multi-task-model" title="Link to this heading">¶</a></h2>
+<h3>Multi-Task Model<a class="headerlink" href="#multi-task-model" title="Link to this heading"></a></h3>
 <p>If the pre-trained Mammoth model has more than one task, there are three approaches:</p>
 <ul class="simple">
-<li><p><strong>Modular</strong> — Every Mammoth component (language embedding, encoder/decoder layer stack, wrapper) is stored once; a model is assembled at load time from the components a task needs, exactly like Mammoth inference does. Shared components are not duplicated, and users can combine components into untrained (zero-shot) directions.</p></li>
+<li><p><strong>Modular</strong> (default) — Every Mammoth component (language embedding, encoder/decoder layer stack, wrapper) is stored once; a model is assembled at load time from the components a task needs, exactly like Mammoth inference does. Shared components are not duplicated, and users can combine components into untrained (zero-shot) directions.</p></li>
 <li><p><strong>Per-task standalone</strong> — Each task is converted as a separate, standalone model.</p></li>
 <li><p><strong>Single artifact</strong> — All tasks are bundled into one artifact; users specify <code class="docutils literal notranslate"><span class="pre">--task</span></code> to select the model for inference. Shared components are copied into every task’s weight file.</p></li>
 </ul>
 <section id="modular">
-<h3>Modular<a class="headerlink" href="#modular" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py<span class="w"> </span><span class="se">\</span>
+<h4>Modular<a class="headerlink" href="#modular" title="Link to this heading"></a></h4>
+<p>This is the default format; <code class="docutils literal notranslate"><span class="pre">--modular</span></code> may be given but is not needed:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_export_hf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--checkpoint-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--modular
+<span class="w">  </span>--output-dir<span class="w"> </span>&lt;path&gt;
 </pre></div>
 </div>
 <p>The output directory will have the following structure:</p>
@@ -185,17 +231,19 @@
 ├── README.md                          # model card: trained tasks and usage
 ├── config.json                        # manifest: architecture, components, tokenizers, trained tasks
 ├── configuration_mammoth.py
+├── inference.py
 ├── mammoth_hub.py                     # entry point: assembles a model from components
+├── model_downloader.py
 ├── modeling_mammoth.py
 ├── native_transformer.py
 ├── components/                        # each component stored once, whichever tasks share it
-│   ├── src_emb__eng.safetensors       # source embedding per language
-│   ├── tgt_emb__spa.safetensors       # target embedding per language
+│   ├── src_emb__eng.safetensors       # source embedding per language (+ its post-embedding norm)
+│   ├── tgt_emb__spa.safetensors       # target embedding per language (+ its post-embedding norm)
 │   ├── enc__0__eng.safetensors        # encoder layer stack &lt;index&gt;__&lt;xcoder_id&gt;
 │   ├── enc__1__all.safetensors
 │   ├── dec__0__spa.safetensors        # decoder layer stack &lt;index&gt;__&lt;xcoder_id&gt;
-│   ├── enc_wrapper__eng__all.safetensors   # post_emb_norm for an encoder path
-│   ├── dec_wrapper__spa__all.safetensors   # post_emb_norm + to_logits for a decoder path
+│   ├── enc_wrapper__eng__all.safetensors   # encoder path: no parameters
+│   ├── dec_wrapper__spa__all.safetensors   # decoder path: to_logits
 │   └── ...
 └── tokenizers/
     ├── src/eng/                       # one tokenizer per side and language
@@ -210,14 +258,15 @@
 <span class="n">MammothHub</span><span class="o">.</span><span class="n">list_tasks</span><span class="p">(</span><span class="s2">"org/repo"</span><span class="p">);</span> <span class="n">MammothHub</span><span class="o">.</span><span class="n">list_components</span><span class="p">(</span><span class="s2">"org/repo"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Only the components the model needs are downloaded. <strong>Limitation:</strong> the wrapper modules (<code class="docutils literal notranslate"><span class="pre">post_emb_norm</span></code>, <code class="docutils literal notranslate"><span class="pre">to_logits</span></code>) are trained per complete encoder/decoder path, so an encoder path and a decoder path can only be used if some trained task used them. Any trained encoder path can be combined with any trained decoder path; a path no task trained (e.g. a new mix of layer stacks) is rejected with an error listing the trained paths. Adapters are not exported.</p>
+<p>Only the components the model needs are downloaded. <strong>Limitation:</strong> the wrapper modules (<code class="docutils literal notranslate"><span class="pre">to_logits</span></code>) are trained per complete encoder/decoder path, so an encoder path and a decoder path can only be used if some trained task used them. Any trained encoder path can be combined with any trained decoder path; a path no task trained (e.g. a new mix of layer stacks) is rejected with an error listing the trained paths. Adapters are not exported.</p>
 </section>
 <section id="per-task-standalone">
-<h3>Per-Task Standalone<a class="headerlink" href="#per-task-standalone" title="Link to this heading">¶</a></h3>
+<h4>Per-Task Standalone<a class="headerlink" href="#per-task-standalone" title="Link to this heading"></a></h4>
 <p>Each task is converted as a standalone model (same structure as single-task above). By default, the script converts all tasks:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_export_hf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--checkpoint-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--output-dir<span class="w"> </span>&lt;path&gt;
+<span class="w">  </span>--output-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--standalone
 </pre></div>
 </div>
 <p>Each task gets its own subdirectory:</p>
@@ -227,33 +276,33 @@
 │   ├── config.json
 │   ├── configuration_mammoth.py
 │   ├── generation_config.json
+│   ├── inference.py
 │   ├── model.safetensors
+│   ├── model_downloader.py
 │   ├── modeling_mammoth.py
 │   ├── native_transformer.py
 │   ├── src_tokenizer/
-│   │   ├── special_tokens_map.json
 │   │   ├── tokenizer_config.json
 │   │   └── tokenizer.json
 │   └── tgt_tokenizer/
-│       ├── special_tokens_map.json
 │       ├── tokenizer_config.json
 │       └── tokenizer.json
 └── task2/                        # same structure as task1
     └── ...
 </pre></div>
 </div>
-<p>Use the <code class="docutils literal notranslate"><span class="pre">--task</span></code> flag to convert only a specific task:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py<span class="w"> </span><span class="se">\</span>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">--task</span></code> flag to convert only a specific task. The output still goes into the task’s subdirectory (<code class="docutils literal notranslate"><span class="pre">&lt;output-dir&gt;/eng-spa/</span></code>):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_export_hf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--checkpoint-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>--task<span class="w"> </span>eng-spa
+<span class="w">  </span>--standalone<span class="w"> </span>--task<span class="w"> </span>eng-spa
 </pre></div>
 </div>
 </section>
 <section id="single-artifact">
-<h3>Single Artifact<a class="headerlink" href="#single-artifact" title="Link to this heading">¶</a></h3>
+<h4>Single Artifact<a class="headerlink" href="#single-artifact" title="Link to this heading"></a></h4>
 <p>All submodels are bundled into one artifact:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mammoth/hf_integration/to_hf/convert_mammoth_to_hf.py<span class="w"> </span><span class="se">\</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_export_hf<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--checkpoint-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--output-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--single-artifact
@@ -264,16 +313,16 @@
 ├── README.md                         # model card: available tasks and usage
 ├── config.json                       # manifest: per-task architecture config for all tasks
 ├── configuration_mammoth.py
+├── inference.py
 ├── mammoth_hub.py                    # entry point: routes inference to the correct task
+├── model_downloader.py
 ├── modeling_mammoth.py
 ├── native_transformer.py
 ├── bul-eng.safetensors               # weights for bul-eng (one .safetensors per task)
 ├── bul-eng_src_tokenizer/            # source tokenizer for bul-eng
-│   ├── special_tokens_map.json
 │   ├── tokenizer_config.json
 │   └── tokenizer.json
 ├── bul-eng_tgt_tokenizer/            # target tokenizer for bul-eng
-│   ├── special_tokens_map.json
 │   ├── tokenizer_config.json
 │   └── tokenizer.json
 ├── task2.safetensors                 # same pattern repeated for task2
@@ -286,8 +335,8 @@
 </section>
 </section>
 <section id="push-the-converted-model-to-model-hub">
-<h1>Push the Converted Model to Model Hub<a class="headerlink" href="#push-the-converted-model-to-model-hub" title="Link to this heading">¶</a></h1>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>mammoth/hf_integration/to_hf/push_to_hub.py<span class="w"> </span><span class="se">\</span>
+<h2>Push the Converted Model to Model Hub<a class="headerlink" href="#push-the-converted-model-to-model-hub" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mammoth_upload<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--model-dir<span class="w"> </span>&lt;path&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--repo-id<span class="w"> </span>&lt;org/model-name&gt;<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="o">[</span>--private<span class="o">]</span><span class="w"> </span><span class="se">\</span>
@@ -295,10 +344,11 @@
 </pre></div>
 </div>
 <p>This script uploads the entire directory, so it works for single-task, multi-task, single-artifact, and modular models alike.</p>
-<p>Every converted directory contains a <code class="docutils literal notranslate"><span class="pre">README.md</span></code> model card, generated from its <code class="docutils literal notranslate"><span class="pre">config.json</span></code>. It is the page users see on the Hub: a self-contained guide listing the trained tasks with ready-to-run commands. The converter cannot know the repo id, so the card uses a <code class="docutils literal notranslate"><span class="pre">&lt;repo_id&gt;</span></code> placeholder; <code class="docutils literal notranslate"><span class="pre">push_to_hub.py</span></code> fills in <code class="docutils literal notranslate"><span class="pre">--repo-id</span></code> before uploading. Edit the README before pushing if you want to add details such as training data, evaluation scores or a license.</p>
+<p>Every converted directory contains a <code class="docutils literal notranslate"><span class="pre">README.md</span></code> model card, generated from its <code class="docutils literal notranslate"><span class="pre">config.json</span></code>. It is the page users see on the Hub: a self-contained guide listing the trained tasks with ready-to-run commands. The converter cannot know the repo id, so the card uses a <code class="docutils literal notranslate"><span class="pre">&lt;repo_id&gt;</span></code> placeholder; <code class="docutils literal notranslate"><span class="pre">mammoth_upload</span></code> fills in <code class="docutils literal notranslate"><span class="pre">--repo-id</span></code> before uploading. Edit the README before pushing if you want to add details such as training data, evaluation scores or a license.</p>
 </section>
 <section id="inference">
-<h1>Inference<a class="headerlink" href="#inference" title="Link to this heading">¶</a></h1>
+<h2>Inference<a class="headerlink" href="#inference" title="Link to this heading"></a></h2>
+<p>This section is for running a converted model. If you have MAMMOTH installed and the original checkpoint, you can translate with <code class="docutils literal notranslate"><span class="pre">mammoth_translate</span></code> directly instead (see the <a class="reference internal" href="quickstart.html"><span class="std std-doc">quickstart</span></a>).</p>
 <p>No Mammoth installation is required. Set up a fresh environment with the minimum dependencies:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
 <span class="nb">source</span><span class="w"> </span>.venv/bin/activate
@@ -310,19 +360,19 @@ pip<span class="w"> </span>install<span class="w"> </span>transformers<span clas
 </pre></div>
 </div>
 <section id="standalone-model">
-<h2>Standalone Model<a class="headerlink" href="#standalone-model" title="Link to this heading">¶</a></h2>
+<h3>Standalone Model<a class="headerlink" href="#standalone-model" title="Link to this heading"></a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>inference.py<span class="w"> </span>--model-dir<span class="w"> </span>&lt;repo_id_on_HF&gt;<span class="w"> </span>--input-file<span class="w"> </span>&lt;path&gt;
 </pre></div>
 </div>
 </section>
 <section id="single-task-from-a-multi-task-artifact">
-<h2>Single Task from a Multi-Task Artifact<a class="headerlink" href="#single-task-from-a-multi-task-artifact" title="Link to this heading">¶</a></h2>
+<h3>Single Task from a Multi-Task Artifact<a class="headerlink" href="#single-task-from-a-multi-task-artifact" title="Link to this heading"></a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>inference.py<span class="w"> </span>--model-dir<span class="w"> </span>&lt;repo_id_on_HF&gt;<span class="w"> </span>--task<span class="w"> </span>&lt;task-id&gt;<span class="w"> </span>--input-file<span class="w"> </span>&lt;path&gt;
 </pre></div>
 </div>
 </section>
 <section id="model-from-a-modular-artifact">
-<h2>Model from a Modular Artifact<a class="headerlink" href="#model-from-a-modular-artifact" title="Link to this heading">¶</a></h2>
+<h3>Model from a Modular Artifact<a class="headerlink" href="#model-from-a-modular-artifact" title="Link to this heading"></a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>inference.py<span class="w"> </span>--model-dir<span class="w"> </span>&lt;repo_id_on_HF&gt;<span class="w"> </span>--task<span class="w"> </span>&lt;task-id&gt;<span class="w"> </span>--input-file<span class="w"> </span>&lt;path&gt;
 python<span class="w"> </span>inference.py<span class="w"> </span>--model-dir<span class="w"> </span>&lt;repo_id_on_HF&gt;<span class="w"> </span>--src<span class="w"> </span>deu<span class="w"> </span>--tgt<span class="w"> </span>fra<span class="w"> </span>--input-file<span class="w"> </span>&lt;path&gt;
 python<span class="w"> </span>inference.py<span class="w"> </span>--model-dir<span class="w"> </span>&lt;repo_id_on_HF&gt;<span class="w"> </span>--src<span class="w"> </span>deu<span class="w"> </span>--tgt<span class="w"> </span>fra<span class="w"> </span><span class="se">\</span>
@@ -332,7 +382,7 @@ python<span class="w"> </span>inference.py<span class="w"> </span>--model-dir<sp
 <p><code class="docutils literal notranslate"><span class="pre">--encoder</span></code> / <code class="docutils literal notranslate"><span class="pre">--decoder</span></code> take one <code class="docutils literal notranslate"><span class="pre">xcoder_id</span></code> per layer stack. If omitted, they are taken from the trained tasks with the same source / target language.</p>
 </section>
 <section id="additional-parameters">
-<h2>Additional Parameters<a class="headerlink" href="#additional-parameters" title="Link to this heading">¶</a></h2>
+<h3>Additional Parameters<a class="headerlink" href="#additional-parameters" title="Link to this heading"></a></h3>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>--device
 --num-beams
 --max-new-tokens
@@ -343,7 +393,7 @@ python<span class="w"> </span>inference.py<span class="w"> </span>--model-dir<sp
 </div>
 </section>
 <section id="using-the-model-from-python">
-<h2>Using the Model from Python<a class="headerlink" href="#using-the-model-from-python" title="Link to this heading">¶</a></h2>
+<h3>Using the Model from Python<a class="headerlink" href="#using-the-model-from-python" title="Link to this heading"></a></h3>
 <p>The same downloaded <code class="docutils literal notranslate"><span class="pre">inference.py</span></code> works as a module (it must be in the current directory or on <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>), for every artifact type:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">inference</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_model</span><span class="p">,</span> <span class="n">translate</span>
 
@@ -355,8 +405,9 @@ python<span class="w"> </span>inference.py<span class="w"> </span>--model-dir<sp
 </section>
 </section>
 <section id="download-models-for-local-use">
-<h1>Download Models for Local Use<a class="headerlink" href="#download-models-for-local-use" title="Link to this heading">¶</a></h1>
-<p>By default, Hugging Face Transformers downloads the model to its cache directory. To download the model to a specific path for repeated use, use <code class="docutils literal notranslate"><span class="pre">model_downloader.py</span></code>, which is also shipped in every artifact:</p>
+<h2>Download Models for Local Use<a class="headerlink" href="#download-models-for-local-use" title="Link to this heading"></a></h2>
+<p>By default, Hugging Face Transformers downloads the model to its cache directory. To download the model to a specific path for repeated use, use <code class="docutils literal notranslate"><span class="pre">model_downloader.py</span></code>, which is also shipped in every artifact. If you have MAMMOTH installed, <code class="docutils literal notranslate"><span class="pre">mammoth_download</span></code> takes the same options and needs no separate download.</p>
+<p>Without MAMMOTH, fetch the script first:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hf<span class="w"> </span>download<span class="w"> </span>&lt;repo_id_on_HF&gt;<span class="w"> </span>model_downloader.py<span class="w"> </span>--local-dir<span class="w"> </span>.
 
 <span class="c1"># Single-task model — download everything</span>
@@ -377,13 +428,14 @@ python<span class="w"> </span>model_downloader.py<span class="w"> </span>--repo-
 </pre></div>
 </div>
 </section>
+</section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="examples/sharing_schemes.html" class="btn btn-neutral float-left" title="MAMMOTH Sharing Schemes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="options/train.html" class="btn btn-neutral float-right" title="Train" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="counting_parameters.html" class="btn btn-neutral float-left" title="Counting Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="serving.html" class="btn btn-neutral float-right" title="Running a Translation Server" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

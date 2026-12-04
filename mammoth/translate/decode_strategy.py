@@ -1,8 +1,7 @@
 import torch
 from copy import deepcopy
-from typing import Optional, List
-from x_transformers.attend import Intermediates
-from x_transformers.x_transformers import LayerIntermediates
+from typing import Optional
+from mammoth.modules.transformer import KVCache
 
 from mammoth.utils.misc import tile
 
@@ -78,6 +77,7 @@ class DecodeStrategy(object):
         max_length,
         ban_unk_token,
         device,
+        decoder_start_with_eos=False,
     ):
 
         # magic indices
@@ -85,7 +85,9 @@ class DecodeStrategy(object):
         self.bos = bos
         self.eos = eos
         self.unk = unk
-
+        # BART-style decoder priming: feed </s> as the very first token so the
+        # model emits <s> next, matching its training distribution.
+        self.decoder_start_with_eos = decoder_start_with_eos
         self.batch_size = batch_size
         self.parallel_paths = parallel_paths
         self.global_scorer = global_scorer
@@ -110,7 +112,7 @@ class DecodeStrategy(object):
         self.device = device
 
         self.done = False
-        self.cache: Optional[List[LayerIntermediates]] = None
+        self.cache: Optional[KVCache] = None
 
     def initialize(
         self,
@@ -125,8 +127,9 @@ class DecodeStrategy(object):
         """
         assert encoder_output is not None
         assert src_mask is not None
+        start_id = self.eos if self.decoder_start_with_eos else self.bos
         self.alive_seq = torch.full(
-            [self.batch_size * self.parallel_paths, 1], self.bos, dtype=torch.long, device=self.device
+            [self.batch_size * self.parallel_paths, 1], start_id, dtype=torch.long, device=self.device,
         )
         self.encoder_output_tiled = tile(encoder_output, self.parallel_paths, dim=0)
         self.src_mask_tiled = tile(src_mask, self.parallel_paths, dim=0)
@@ -167,23 +170,26 @@ class DecodeStrategy(object):
             self.is_finished.fill_(1)
 
     def block_ngram_repeats(self, log_probs):
-        """
+        """Block repeated ngrams in beam search.
+
         We prevent the beam from going in any direction that would repeat any
-        ngram of size <block_ngram_repeat> more thant once.
+        ngram of size ``block_ngram_repeat`` more than once.
 
         The way we do it: we maintain a list of all ngrams of size
-        <block_ngram_repeat> that is updated each time the beam advances, and
-        manually put any token that would lead to a repeated ngram to 0.
+        ``block_ngram_repeat`` that is updated each time the beam advances,
+        and manually put any token that would lead to a repeated ngram to 0.
 
         This improves on the previous version's complexity:
-           - previous version's complexity: batch_size * beam_size * len(self)
-           - current version's complexity: batch_size * beam_size
 
-        This improves on the previous version's accuracy;
-           - Previous version blocks the whole beam, whereas here we only
-            block specific tokens.
-           - Before the translation would fail when all beams contained
-            repeated ngrams. This is sure to never happen here.
+        - previous version's complexity: batch_size * beam_size * len(self)
+        - current version's complexity: batch_size * beam_size
+
+        This improves on the previous version's accuracy:
+
+        - Previous version blocks the whole beam, whereas here we only
+          block specific tokens.
+        - Before the translation would fail when all beams contained
+          repeated ngrams. This is sure to never happen here.
         """
 
         # we don't block nothing if the user doesn't want it
@@ -303,48 +309,17 @@ class DecodeStrategy(object):
             return t
         return t[select_mask]
 
-    def _update_single_layer_intermediates(self, layer_intermediates, select_mask):
-        layer_intermediates.last_hidden = self._update_single_tensor(layer_intermediates.last_hidden, select_mask)
-        layer_intermediates.attn_z_loss = self._update_single_tensor(layer_intermediates.attn_z_loss, select_mask)
-        layer_intermediates.mems = self._update_single_tensor(layer_intermediates.mems, select_mask)
-        layer_intermediates.memory_tokens = self._update_single_tensor(layer_intermediates.memory_tokens, select_mask)
+    def reorder_cache(self):
+        """Align the KV cache with this step's path selection.
 
-        if layer_intermediates.hiddens is not None:
-            layer_intermediates.hiddens = [
-                self._update_single_tensor(x, select_mask) for x in layer_intermediates.hiddens
-            ]
-        if layer_intermediates.layer_hiddens is not None:
-            layer_intermediates.layer_hiddens = [
-                self._update_single_tensor(x, select_mask) for x in layer_intermediates.layer_hiddens
-            ]
-
-        if layer_intermediates.attn_intermediates is not None:
-            result = []
-            for attn_i in layer_intermediates.attn_intermediates:
-                result.append(
-                    Intermediates(
-                        qk_similarities=self._update_single_tensor(attn_i.qk_similarities, select_mask),
-                        pre_softmax_attn=self._update_single_tensor(attn_i.pre_softmax_attn, select_mask),
-                        post_softmax_attn=self._update_single_tensor(attn_i.post_softmax_attn, select_mask),
-                        cached_kv=(
-                            self._update_single_tensor(attn_i.cached_kv[0], select_mask),
-                            self._update_single_tensor(attn_i.cached_kv[1], select_mask),
-                        ),
-                        layer_type=attn_i.layer_type,
-                    )
-                )
-            layer_intermediates.attn_intermediates = result
+        Called once per step after advance()/update_finished(). Strategies
+        that pick parents each step (beam search) override this; greedy
+        decoding only prunes finished paths, which update_finished() handles.
+        """
 
     def update_finished_in_cache(self, select_mask):
-        """
-        Modify each field of a list of x-transformers LayerIntermediates objects,
-        to drop terminated beams.
-
-        This lovely beast will need to be updated whenever x-transformers changes the LayerIntermediates structure.
-        """
+        """Drop terminated beam paths from the KV cache."""
         if self.cache is None:
             return
-        self.cache = [
-            self._update_single_layer_intermediates(layer_intermediates, select_mask)
-            for layer_intermediates in self.cache
-        ]
+        alive_indices = select_mask.nonzero(as_tuple=False).view(-1)
+        self.cache.reorder_beams(alive_indices)

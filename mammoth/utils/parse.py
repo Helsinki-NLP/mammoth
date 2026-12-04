@@ -32,13 +32,33 @@ class DataOptsCheckerMixin(object):
             raise IOError(f"Please check path of your {info} file! {file_path}")
 
     @classmethod
-    def _validate_adapters(cls, opts):
-        """Parse corpora specified in data field of YAML file."""
-        if not opts.adapters:
-            return
-        adapter_opts = yaml_or_dict(opts.adapters, name='opts.adapters')
-        # TODO: validate adapter opts
-        opts.adapters = adapter_opts
+    def _validate_save_model_path(cls, opts):
+        """Validate save_model path early to catch directory issues before training starts."""
+        save_model_path = os.path.abspath(opts.save_model)
+        # Take dirname of the raw path (before abspath) so a directory-style
+        # save_model ending in '/' resolves to itself, not its parent --
+        # abspath() strips the trailing slash, which would shift dirname()
+        # up one level. This must match the dirname logic in model_saver.py's
+        # _save(), which uses the raw (non-abspath'd) base_path.
+        save_dir = os.path.abspath(os.path.dirname(opts.save_model) or '.')
+
+        # Check if the directory exists or can be created
+        try:
+            os.makedirs(save_dir, exist_ok=True)
+        except (OSError, PermissionError) as e:
+            raise IOError(
+                f"Cannot create directory for save_model path '{save_model_path}'. "
+                f"Please check the path and permissions. Error: {e}"
+            )
+        
+        # Check if the directory is writable
+        if not os.access(save_dir, os.W_OK):
+            raise IOError(
+                f"Directory '{save_dir}' is not writable. "
+                f"Please check permissions for save_model path '{save_model_path}'"
+            )
+        
+        logger.info(f"Validated save_model path: {save_model_path}")
 
     @classmethod
     def _validate_tasks(cls, opts):
@@ -54,7 +74,7 @@ class DataOptsCheckerMixin(object):
             # Check Transforms
             _transforms = corpus.get('transforms', None)
             if _transforms is None:
-                logger.info(f"Missing transforms field for {cname} data, set to default: {default_transforms}.")
+                # logger.info(f"Missing transforms field for {cname} data, set to default: {default_transforms}.")
                 corpus['transforms'] = default_transforms
             opts.data_task = ModelTask.SEQ2SEQ
             """
@@ -251,66 +271,33 @@ class ArgumentParser(cfargparse.ArgumentParser, DataOptsCheckerMixin):
 
     @classmethod
     def update_model_opts(cls, model_opts):
-        cls._validate_adapters(model_opts)
         if model_opts.model_dim > 0:
             model_opts.model_dim = model_opts.model_dim
             model_opts.model_dim = model_opts.model_dim
 
-        # Backward compatibility with "fix_word_vecs_*" opts
-        if hasattr(model_opts, 'fix_word_vecs_enc'):
-            model_opts.freeze_word_vecs_enc = model_opts.fix_word_vecs_enc
-        if hasattr(model_opts, 'fix_word_vecs_dec'):
-            model_opts.freeze_word_vecs_dec = model_opts.fix_word_vecs_dec
-
     @classmethod
-    def validate_x_transformers_opts(cls, opts):
-        if not opts.x_transformers_opts:
-            opts.x_transformers_opts = dict()
-            return
-        opts_dict = yaml_or_dict(opts.x_transformers_opts, name="opts.x_transformers_opts")
-        for overwritten_key in (
-            'dim',
-            'depth',
-            'causal',
-            'cross_attend',
-            'pre_norm_has_final_norm',
-        ):
-            if overwritten_key in opts_dict:
+    def validate_transformer_opts(cls, opts):
+        if opts.model_dim != -1 and opts.heads != -1:
+            if opts.model_dim % opts.heads != 0:
                 raise ValueError(
-                    f'"{overwritten_key}" is overwritten with values from other Mammoth arguments. '
-                    'You can not set it as part of x_transformers_opts.'
+                    f'model_dim ({opts.model_dim}) must be divisible by heads ({opts.heads}).'
                 )
-        for unsupported_key in (
-            'sandwich_coef',    # Sandwich would be very unintuitive with multiple layerstacks
-            'macaron',          # Can not support macaron while injecting adapters at each 'f' layer
-        ):
-            if unsupported_key in opts_dict:
-                raise ValueError(
-                    f'"{unsupported_key}" is not supported in Mammoth.'
-                )
-        # Mammoth has a different default value than x-transformers,
-        # but you can set these explicitly
-        if 'use_simple_rmsnorm' not in opts_dict:
-            opts_dict['use_simple_rmsnorm'] = True
-        if 'attn_flash' not in opts_dict:
-            opts_dict['attn_flash'] = True
-        if 'ff_glu' not in opts_dict:
-            opts_dict['ff_glu'] = True
-
-        opts.x_transformers_opts = opts_dict
 
     @classmethod
     def validate_model_opts(cls, model_opts):
-        # assert model_opts.model_type in ["text"], "Unsupported model type %s" % model_opts.model_type
+        enc_dim = getattr(model_opts, 'enc_model_dim', None)
+        dec_dim = getattr(model_opts, 'dec_model_dim', None)
+        shared_dim = getattr(model_opts, 'model_dim', -1)
 
-        # encoder and decoder should be same sizes
-        # assert same_size, "The encoder and decoder rnns must be the same size for now"
+        if (enc_dim is None) != (dec_dim is None):
+            raise ValueError("enc_model_dim and dec_model_dim must be set together.")
+        if enc_dim is not None and shared_dim != -1:
+            raise ValueError(
+                "enc_model_dim/dec_model_dim and model_dim are mutually exclusive. "
+                "Remove model_dim when using enc_model_dim/dec_model_dim."
+            )
 
-        # if model_opts.share_embeddings:
-        #    if model_opts.model_type != "text":
-        #        raise AssertionError("--share_embeddings requires --model_type text.")
-
-        cls.validate_x_transformers_opts(model_opts)
+        cls.validate_transformer_opts(model_opts)
 
     @classmethod
     def checkpoint_model_opts(cls, checkpoint_opt):
@@ -319,12 +306,19 @@ class ArgumentParser(cfargparse.ArgumentParser, DataOptsCheckerMixin):
         # the defaults are used.
         the_opts = cls.defaults(opts.model_opts)
         the_opts.__dict__.update(checkpoint_opt.__dict__)
+        # Checkpoints that predate per-language post-embedding norms were all
+        # trained with one norm per component (see model_builder.build_xcoder).
+        if getattr(the_opts, 'post_emb_norm_scope', None) is None:
+            the_opts.post_emb_norm_scope = 'component'
         return the_opts
 
     @classmethod
     def validate_train_opts(cls, opts):
         if opts.epochs:
             raise AssertionError("-epochs is deprecated please use -train_steps.")
+
+        # Validate save_model path early to catch directory issues before training starts
+        cls._validate_save_model_path(opts)
 
         if torch.cuda.is_available() and not opts.gpu_ranks:
             logger.warn("You have a CUDA device, should run with -gpu_ranks")
@@ -334,6 +328,13 @@ class ArgumentParser(cfargparse.ArgumentParser, DataOptsCheckerMixin):
             raise AssertionError(
                 "-gpu_ranks should have master(=0) rank unless -world_size is greater than len(gpu_ranks)."
             )
+
+        freeze_components = getattr(opts, 'freeze_components', None)
+        train_components = getattr(opts, 'train_components', None)
+        if freeze_components and train_components:
+            raise ValueError('freeze_components and train_components are mutually exclusive: set only one of them')
+        if '@pretrained' in (freeze_components or train_components or []) and not opts.train_from:
+            raise ValueError("'@pretrained' in freeze_components/train_components requires train_from")
 
         assert len(opts.dropout) == len(opts.dropout_steps), "Number of dropout values must match accum_steps values"
 

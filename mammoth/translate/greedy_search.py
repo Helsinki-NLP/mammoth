@@ -134,6 +134,7 @@ class GreedySearch(DecodeStrategy):
         beam_size,
         ban_unk_token,
         device,
+        decoder_start_with_eos=False,
     ):
         super(GreedySearch, self).__init__(
             pad=pad,
@@ -149,6 +150,7 @@ class GreedySearch(DecodeStrategy):
             max_length=max_length,
             ban_unk_token=ban_unk_token,
             device=device,
+            decoder_start_with_eos=decoder_start_with_eos,
         )
         self.sampling_temp = sampling_temp
         self.keep_topk = keep_topk
@@ -170,13 +172,12 @@ class GreedySearch(DecodeStrategy):
                 target_prefix = rearrange(target_prefix, 'b -> 1 b')
             # repeat the prefix for each beam
             target_prefix = tile(target_prefix, self.parallel_paths, dim=1)
-        tiled_encoder_output = tile(encoder_output, self.parallel_paths, dim=1)
-        tiled_src_mask = tile(src_mask, self.parallel_paths, dim=1)
-
+        # encoder_output / src_mask are batch-first (B, T, ...); the base class
+        # tiles them once along the batch dim (one copy per path).
         super(GreedySearch, self).initialize(
             target_prefix=target_prefix,
-            encoder_output=tiled_encoder_output,
-            src_mask=tiled_src_mask,
+            encoder_output=encoder_output,
+            src_mask=src_mask,
         )
         self.select_indices = torch.arange(self.batch_size * self.beam_size, dtype=torch.long, device=self.device)
         self.original_batch_idx = tile(
@@ -269,5 +270,5 @@ class GreedySearch(DecodeStrategy):
         self.original_batch_idx = self.original_batch_idx[is_alive]
         self.maybe_update_target_prefix(self.select_indices)
         if self.cache is not None:
-            # self.cache is a list of LayerIntermediates. Reach in and manipulate it.
+            # self.cache is a KVCache; drop finished beam paths.
             self.update_finished_in_cache(is_alive)

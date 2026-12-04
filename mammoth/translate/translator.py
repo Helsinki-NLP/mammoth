@@ -7,7 +7,7 @@ import numpy as np
 import warnings
 from itertools import count, zip_longest
 from einops import rearrange
-
+from mammoth.constants import DefaultTokens
 import torch
 
 # from mammoth.inputters.text_dataset import InferenceDataIterator
@@ -20,8 +20,32 @@ from mammoth.translate.greedy_search import GreedySearch
 from mammoth.translate.translation import TranslationBuilder
 from mammoth.utils.alignment import build_align_pharaoh
 from mammoth.utils.misc import set_random_seed, report_matrix, use_gpu
+from mammoth.inputters.vocab import HFTokenizerVocab
 from mammoth.utils.model_saver import load_frame_checkpoint, load_parameters_from_checkpoint
 from mammoth.utils.parse import ArgumentParser
+
+
+def _vocab_from_opts(opts, lang: str, side: str):
+    """Load a vocab from opts.src_vocab / opts.tgt_vocab yaml entries (fallback when frame lacks it)."""
+    vocab_paths = getattr(opts, f'{side}_vocab', None) or {}
+    path = vocab_paths.get(lang)
+    if path is None:
+        return None
+    if getattr(opts, 'use_hf_tokenizer', False):
+        return HFTokenizerVocab(tokenizer_path=path, tag=f'{side}_{lang}')
+    return None
+
+
+def resolve_decoder_start_with_eos(opts, tgt_vocab):
+    """Decide whether the decoder must be primed with </s> (BART-style).
+
+    Priority: explicit opts.decoder_start_with_eos > tgt_vocab.decoder_start_with_eos > False.
+    Why: opts is the per-run override (inference.yaml); the vocab attribute is what
+    was set when the checkpoint was trained — usable as a sticky default.
+    """
+    if hasattr(opts, 'decoder_start_with_eos'):
+        return bool(getattr(opts, 'decoder_start_with_eos'))
+    return bool(getattr(tgt_vocab, 'decoder_start_with_eos', False))
 
 
 def build_translator(opts, task_queue_manager, task, report_score=True, logger=None, out_file=None):
@@ -70,15 +94,14 @@ def load_model_for_translation(opts, task_queue_manager, task=None, model_path=N
     # Load only the frame
     frame, frame_checkpoint_path = load_frame_checkpoint(checkpoint_path=model_path)
 
+    src_vocab = frame["vocab"].get(('src', task.src_lang)) or _vocab_from_opts(opts, task.src_lang, 'src')
+    tgt_vocab = frame["vocab"].get(('tgt', task.tgt_lang)) or _vocab_from_opts(opts, task.tgt_lang, 'tgt')
     vocabs_dict = {
-        ('src', task.src_lang): frame["vocab"].get(('src', task.src_lang)),
-        ('tgt', task.tgt_lang): frame["vocab"].get(('tgt', task.tgt_lang)),
-        'src': frame["vocab"].get(('src', task.src_lang)),
-        'tgt': frame["vocab"].get(('tgt', task.tgt_lang)),
+        ('src', task.src_lang): src_vocab,
+        ('tgt', task.tgt_lang): tgt_vocab,
+        'src': src_vocab,
+        'tgt': tgt_vocab,
     }
-    print(f'vocabs_dict {vocabs_dict}')
-    print(f'my compontents {task_queue_manager.get_my_distributed_components()}')
-
     model_opts = ArgumentParser.checkpoint_model_opts(frame['opts'])
 
     model = build_model(
@@ -195,6 +218,9 @@ class Inference(object):
         logger=None,
         seed=-1,
         task=None,
+        model_dtype="fp32",
+        decoder_start_with_eos=False,
+        use_kv_cache=True,
     ):
         assert task is not None
         self.task = task
@@ -203,6 +229,14 @@ class Inference(object):
 
         self.model = model
         self.vocabs = vocabs
+        self.model_dtype = model_dtype
+        # Convert model_dtype string to torch dtype for beam search
+        if model_dtype == 'fp16':
+            self._torch_dtype = torch.float16
+        elif model_dtype == 'bf16':
+            self._torch_dtype = torch.bfloat16
+        else:
+            self._torch_dtype = torch.float32
         tgt_vocab = dict(self.vocabs)[("tgt", task.tgt_lang)]
         self._tgt_vocab = tgt_vocab
         self._tgt_eos_idx = self._tgt_vocab.stoi[DefaultTokens.EOS]
@@ -210,6 +244,8 @@ class Inference(object):
         self._tgt_bos_idx = self._tgt_vocab.stoi[DefaultTokens.BOS]
         self._tgt_unk_idx = self._tgt_vocab.stoi[DefaultTokens.UNK]
         self._tgt_vocab_len = len(self._tgt_vocab)
+        self._decoder_start_with_eos = decoder_start_with_eos
+        self.use_kv_cache = use_kv_cache
 
         self._gpu = gpu
         self._use_cuda = gpu > -1
@@ -217,7 +253,6 @@ class Inference(object):
 
         self.n_best = n_best
         self.max_length = max_length
-
         self.beam_size = beam_size
         self.random_sampling_temp = random_sampling_temp
         self.sample_from_topk = random_sampling_topk
@@ -303,6 +338,8 @@ class Inference(object):
         # TODO: maybe add dynamic part
         # cls.validate_task(model_opts.model_task)
 
+        tgt_vocab_for_resolve = dict(vocabs)[("tgt", task.tgt_lang)]
+        decoder_start_with_eos = resolve_decoder_start_with_eos(opts, tgt_vocab_for_resolve)
         return cls(
             model,
             vocabs,
@@ -335,6 +372,9 @@ class Inference(object):
             logger=logger,
             seed=opts.seed,
             task=task,
+            model_dtype=getattr(model_opts, 'model_dtype', 'fp32'),
+            decoder_start_with_eos=decoder_start_with_eos,
+            use_kv_cache=getattr(opts, 'kv_cache', True),
         )
 
     def _log(self, msg):
@@ -551,6 +591,16 @@ class Inference(object):
 
         for batch in batches:
             batch.to(corpus.device)
+
+            # DEBUG: Print source tokens to verify transforms (e.g. prefix) were applied.
+            # Only with --verbose: it needs a device->host copy of the whole batch.
+            if self.verbose:
+                src_vocab = corpus.vocabs['src']
+                src_ids = batch.src.tensor.squeeze(-1).transpose(0, 1).tolist()  # [T, B, 1] -> [B, T]
+                for src_seq in src_ids:
+                    src_tokens = [src_vocab.itos[tok_id] for tok_id in src_seq if tok_id != 0]
+                    self._log(f"[DEBUG] transforms={transforms} | src tokens: {src_tokens}")
+
             batch_data = self.translate_batch(batch, corpus.vocabs['src'], attn_debug)
             translations = xlation_builder.from_batch(batch_data)
 
@@ -562,6 +612,8 @@ class Inference(object):
                     gold_score_total += trans.gold_score
                     gold_words_total += len(trans.gold_sent) + 1
 
+                if self.verbose:
+                    self._log(f"[DEBUG] tgt output tokens: {trans.pred_sents[0]}")
                 n_best_preds = [" ".join(pred) for pred in trans.pred_sents[: self.n_best]]
                 if self.report_align:
                     align_pharaohs = [build_align_pharaoh(align) for align in trans.word_aligns[: self.n_best]]
@@ -636,7 +688,7 @@ class Inference(object):
             )
         return all_scores, all_predictions
 
-    def _align_pad_prediction(self, predictions, bos, pad):
+    def _align_pad_prediction(self, predictions, bos, pad, eos):
         """
         Padding predictions in batch and add BOS.
 
@@ -646,6 +698,7 @@ class Inference(object):
                 eos id.
             bos (int): bos index to be used.
             pad (int): pad index to be used.
+            eos (int): eos index to be used.
 
         Return:
             batched_nbest_predict (torch.LongTensor): `(batch, n_best, tgt_l)`
@@ -667,7 +720,14 @@ class Inference(object):
             msg = "%s No words predicted" % (name,)
         else:
             avg_score = score_total / words_total
-            ppl = np.exp(-score_total.item() / words_total)
+            # Numerical stability: clamp extreme values to prevent overflow
+            neg_avg_score = -score_total.item() / words_total
+            if neg_avg_score > 700:  # exp(700) is close to float64 overflow limit
+                ppl = float('inf')
+            elif neg_avg_score < -700:  # exp(-700) underflows to 0
+                ppl = 0.0
+            else:
+                ppl = np.exp(neg_avg_score)
             msg = "%s AVG SCORE: %.4f, %s PPL: %.4f" % (
                 name,
                 avg_score,
@@ -743,6 +803,49 @@ class Inference(object):
         return results
 
 
+def run_decode_loop(active_decoder, decode_strategy, seq_start_pos=None, use_kv_cache=True):
+    """Drive ``decode_strategy`` to completion with ``active_decoder``.
+
+    With ``use_kv_cache`` (and a decoder that supports it) the decoder is fed
+    only the newest token each step and keeps per-layer K/V in a ``KVCache``
+    that the strategy reorders/prunes as beams are selected and sentences
+    finish. Without it, the full prefix is re-encoded every step (slow, but
+    useful as a reference when checking the cached path).
+    """
+    cache_kv = use_kv_cache and active_decoder.can_cache_kv
+    if cache_kv and decode_strategy.cache is None:
+        decode_strategy.set_cache(active_decoder.new_kv_cache())
+
+    for step in range(decode_strategy.max_length):
+        decoder_input = decode_strategy.alive_seq
+        if cache_kv:
+            decoder_input = decoder_input[:, -1:]
+
+        logits_for_whole_sequence, new_cache = active_decoder(
+            decoder_input,
+            context=decode_strategy.encoder_output_tiled,
+            context_mask=decode_strategy.src_mask_tiled,
+            return_attn=False,
+            return_embeddings=False,
+            return_intermediates=True,
+            cache=decode_strategy.cache if cache_kv else None,
+            seq_start_pos=seq_start_pos,
+        )
+
+        # we only need the logits of the new prediction
+        logits = logits_for_whole_sequence[:, -1]
+        log_probs = torch.log_softmax(logits, dim=-1)
+
+        decode_strategy.advance(log_probs)
+        any_finished = decode_strategy.is_finished.any()
+        if any_finished:
+            decode_strategy.update_finished()
+            if decode_strategy.done:
+                break
+        if cache_kv:
+            decode_strategy.reorder_cache()
+
+
 class Translator(Inference):
 
     def translate_batch(self, batch, src_vocabs, attn_debug):
@@ -766,6 +869,7 @@ class Translator(Inference):
                     beam_size=self.beam_size,
                     ban_unk_token=self.ban_unk_token,
                     device=self._device,
+                    decoder_start_with_eos=self._decoder_start_with_eos,
                 )
             else:
                 # TODO: support these blacklisted features
@@ -787,6 +891,8 @@ class Translator(Inference):
                     ratio=self.ratio,
                     ban_unk_token=self.ban_unk_token,
                     device=self._device,
+                    dtype=self._torch_dtype,
+                    decoder_start_with_eos=self._decoder_start_with_eos,
                 )
             return self._translate_batch_with_strategy(batch, src_vocabs, decode_strategy)
 
@@ -799,10 +905,12 @@ class Translator(Inference):
             return_embeddings=True,
         )
 
-        encoder_output, alphas = self.model.attention_bridge(encoder_output, src_mask)
-        if self.model.attention_bridge.is_fixed_length:
-            # turn off masking in the transformer decoder
-            src_mask = None
+        # Apply attention bridge if it exists (matches model.py pattern)
+        if self.model.attention_bridge is not None:
+            encoder_output, alphas = self.model.attention_bridge(encoder_output, src_mask)
+            if self.model.attention_bridge.is_fixed_length:
+                # turn off masking in the transformer decoder
+                src_mask = None
 
         return encoder_output, src_mask
 
@@ -848,10 +956,24 @@ class Translator(Inference):
         )
 
         # (4) prep decode_strategy
-        # TODO: produce an optional target prefix
-        # file contents or empty string -> transforms -> numericalize -> *left* pad (align right edge)
-        # unfortunately AttentionLayers takes a seq_start_pos and constructs the mask, instead of taking a mask
+        # Build target prefix from tgt_prefix in task config.
+        # Both BeamSearch and GreedySearch accept shape [seq_len, batch_size] and tile for parallel paths themselves.
+        tgt_prefix_str = self.task.corpus_opts.get('tgt_prefix', '')
         target_prefix = None
+        if tgt_prefix_str and tgt_prefix_str.strip():
+            prefix_tokens = tgt_prefix_str.split()
+            prefix_ids = [self._tgt_bos_idx] + [
+                self._tgt_vocab.stoi.get(t, self._tgt_unk_idx) for t in prefix_tokens
+            ]
+            # shape: [seq_len, batch_size]
+            target_prefix = (
+                torch.tensor(prefix_ids, dtype=torch.long, device=self._device)
+                .unsqueeze(1)
+                .expand(-1, batch_size)
+                .contiguous()
+            )
+            tgt_prefix_token_strs = [self._tgt_vocab.itos[i] for i in prefix_ids]
+            self._log(f"[DEBUG] Forcing tgt_prefix tokens: {tgt_prefix_token_strs}")
         seq_start_pos = None
         decode_strategy.initialize(
             target_prefix=target_prefix,
@@ -860,35 +982,14 @@ class Translator(Inference):
         )
 
         # (5) Begin decoding step by step:
-        for step in range(decode_strategy.max_length):
-            decoder_input = decode_strategy.alive_seq
-
-            logits_for_whole_sequence, new_cache = active_decoder(
-                decoder_input,
-                context=decode_strategy.encoder_output_tiled,
-                context_mask=decode_strategy.src_mask_tiled,
-                return_attn=False,
-                return_embeddings=False,
-                return_intermediates=True,
-                cache=decode_strategy.cache,
-                seq_start_pos=seq_start_pos,
-            )
-            # new_cache is a list of LayerIntermediates objects, one for each layer_stack
-
-            if active_decoder.can_cache_kv:
-                decode_strategy.set_cache(new_cache)
-
-            # we only need the logits of the new prediction
-            logits = logits_for_whole_sequence[:, -1]
-            log_probs = torch.log_softmax(logits, dim=-1)
-
-            decode_strategy.advance(log_probs)
-            any_finished = decode_strategy.is_finished.any()
-            if any_finished:
-                decode_strategy.update_finished()
-                if decode_strategy.done:
-                    break
-
+        run_decode_loop(
+            active_decoder, decode_strategy, seq_start_pos=seq_start_pos, use_kv_cache=self.use_kv_cache,
+        )
+        # Log final results
+        if self.logger:
+            # Log the final token IDs for each sequence
+            for i, pred_seq in enumerate(decode_strategy.predictions):
+                self.logger.info(f"Sequence {i} token IDs: {pred_seq}")
         return self.report_results(
             gold_score,
             batch,

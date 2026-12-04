@@ -6,6 +6,9 @@ import torch.optim as optim
 from math import sqrt
 from torch.nn.utils import clip_grad_norm_
 from mammoth.utils.logging import logger
+from mammoth.utils.profiling import get_profiler_range
+
+_profiler_range = get_profiler_range()
 
 
 def get_base_optimizer(opts):
@@ -14,7 +17,7 @@ def get_base_optimizer(opts):
     We use the default parameters for Adam that are suggested by
     the original paper https://arxiv.org/pdf/1412.6980.pdf
     These values are also used by other established implementations,
-    e.g. https://www.tensorflow.org/api_docs/python/tf/train/AdamOptimizer
+    e.g. https://www.tensorflow.org/api_docs/python/tf/compat/v1/train/AdamOptimizer
     https://keras.io/optimizers/
     Recently there are slightly different values used in the paper
     "Attention is all you need"
@@ -28,7 +31,6 @@ def get_base_optimizer(opts):
     Returns:
       A callable that returns ``torch.optim.Optimizer`` instances.
     """
-    betas = [opts.adam_beta1, opts.adam_beta2]
     if opts.optim == 'sgd':
         base_optimizer = functools.partial(optim.SGD, lr=opts.learning_rate)
     elif opts.optim == 'adagrad':
@@ -48,6 +50,7 @@ def get_base_optimizer(opts):
             weight_decay=opts.weight_decay,
         )
     elif opts.optim == 'adam':
+        betas = [opts.adam_beta1, opts.adam_beta2]
         base_optimizer = functools.partial(
             optim.Adam,
             lr=opts.learning_rate,
@@ -56,15 +59,15 @@ def get_base_optimizer(opts):
             weight_decay=opts.weight_decay,
         )
     elif opts.optim == 'adamw':
+        betas = [opts.adam_beta1, opts.adam_beta2]
         base_optimizer = functools.partial(
             optim.AdamW,
             lr=opts.learning_rate,
             betas=betas,
             eps=1e-9,
             weight_decay=opts.weight_decay,
+            fused=True,
         )
-    elif opts.optim == 'fusedadam':
-        raise NotImplementedError()
     else:
         raise ValueError('Invalid optimizer type: ' + opts.optim)
 
@@ -157,9 +160,7 @@ class SubOptimizer(object):
         self.grad_scaler = grad_scaler
         self._training_step = 1
         self._decay_step = 1
-        self._n_clips = 0
-        self._n_params_tot = self._count_params()
-        self._max_grad_norm = max_grad_norm * self._n_params_tot
+        self._max_grad_norm = max_grad_norm
 
     @property
     def param_groups(self):
@@ -210,11 +211,8 @@ class SubOptimizer(object):
         for group in self._optimizer.param_groups:
             group['lr'] = learning_rate
             if self._max_grad_norm > 0:
-                orig_norm = clip_grad_norm_(group['params'], self._max_grad_norm)
-                if orig_norm.item() > self._max_grad_norm:
-                    # FIXME: debug. Count and log instead
-                    # print(f'Clipping {orig_norm} -> {self._max_grad_norm}')
-                    self._n_clips += 1
+                clip_grad_norm_(group['params'], self._max_grad_norm)
+
 
         if self.grad_scaler is not None:
             self.grad_scaler.step(self._optimizer)
@@ -274,14 +272,20 @@ class MultipleOptimizer(object):
             checkpoint_opts = frame_checkpoint['opts']
 
             if opts.reset_optim == 'none':
-                # Load everything from the checkpoint.
-                optim_opts = checkpoint_opts
+                # Load everything from the checkpoint, but merge with current opts
+                # to ensure all fields exist (handles checkpoints missing optimizer fields)
+                from argparse import Namespace
+                optim_opts = Namespace(**opts.__dict__)
+                optim_opts.__dict__.update(checkpoint_opts.__dict__)
             elif opts.reset_optim == 'all':
                 # Build everything from scratch.
                 pass
             elif opts.reset_optim == 'states':
-                # Reset optimizer, keep options.
-                optim_opts = checkpoint_opts
+                # Reset optimizer, keep options from checkpoint
+                # but merge with current opts to handle missing fields
+                from argparse import Namespace
+                optim_opts = Namespace(**opts.__dict__)
+                optim_opts.__dict__.update(checkpoint_opts.__dict__)
             elif opts.reset_optim == 'keep_states':
                 # Reset options, keep optimizer.
                 # Note that options are reset in load_parameters_from_checkpoint, not here
@@ -323,15 +327,17 @@ class MultipleOptimizer(object):
         return param_groups
 
     def backward(self, loss):
-        if self.grad_scaler is not None:
-            self.grad_scaler.scale(loss).backward()
-        else:
-            loss.backward()
+        with _profiler_range("optimizer_backward"):
+            if self.grad_scaler is not None:
+                self.grad_scaler.scale(loss).backward()
+            else:
+                loss.backward()
 
     def zero_grad(self):
         """Reset the gradient of all sub-optimizers to zero"""
-        for name in self.suboptimizers:
-            self.suboptimizers[name].zero_grad()
+        with _profiler_range("optimizer_zero_grad"):
+            for name in self.suboptimizers:
+                self.suboptimizers[name].zero_grad()
 
     def externally_managed_step(self, gradient_syncs):
         """Step through only the trained suboptimizers"""
@@ -340,25 +346,27 @@ class MultipleOptimizer(object):
         trained_components = {
             gradient_sync.component.get_name() for gradient_sync in gradient_syncs
         }
-        for name, optimizer in self.suboptimizers.items():
-            if name in trained_components:
-                # logger.warning(f'Stepping {name}')   # DEBUG
-                if self.grad_scaler is not None:
-                    self.grad_scaler.unscale_(optimizer)
-                optimizer.step()
+        with _profiler_range("optimizer_unscale_and_step"):
+            for name, optimizer in self.suboptimizers.items():
+                if name in trained_components:
+                    # logger.warning(f'Stepping {name}')   # DEBUG
+                    with _profiler_range(f"optimizer_step_{name}"):
+                        if self.grad_scaler is not None:
+                            self.grad_scaler.unscale_(optimizer)
+                        optimizer.step()
 
         if self.grad_scaler is not None:
-            # Updates the scale for next iteration.
-            self.grad_scaler.update()
+            with _profiler_range("optimizer_gradscaler_update"):
+                # Updates the scale for next iteration.
+                self.grad_scaler.update()
 
     def report_steps(self):
         result = []
         for name, optimizer in self.suboptimizers.items():
             count = optimizer.training_step
             lr = optimizer.learning_rate()
-            n_clips = optimizer._n_clips
-            result.append(f'Optimizer "{name}" has been stepped {count} times. LR {lr} n_clips {n_clips}')
-            optimizer._n_clips = 0
+            result.append(f'Optimizer "{name}" has been stepped {count} times. LR {lr}')
+
         return result
 
     def count_parameters(self):
@@ -409,9 +417,6 @@ class MultipleOptimizer(object):
     def amp(self):
         """True if use torch amp mix precision training."""
         return self.grad_scaler is not None
-
-    def n_clips(self):
-        return sum(optimizer._n_clips for optimizer in self.suboptimizers.values())
 
 
 # Code below is an implementation of https://arxiv.org/pdf/1804.04235.pdf

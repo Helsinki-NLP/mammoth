@@ -1,84 +1,95 @@
-
 # Installation
 
-Installing from source usually works. Here, we provide two examples that install MAMMOTH in Nvidia and AMD platforms. 
+This guide covers installing MAMMOTH on a local machine or a generic GPU server. For the CSC supercomputers (LUMI and Roihu), which need cluster-specific modules or a container, see the [LUMI & Roihu quickstart](CSC_quickstart.md).
 
-## Puhti / Mahti 
+## Requirements
 
-This first example install MAMMOTH on clusters ([Puhti/Mahti](https://docs.csc.fi/computing/)) with Nvidia GPUs.
+- Python 3.11 or newer
+- PyTorch 2.8 or newer (the test suite is verified on 2.8.0). A GPU build is needed for real training. A CPU-only build is enough for inference: Mammoth trains big and runs small. Training a multilingual model needs many GPUs, but translating one direction loads only the encoder and decoder components that direction uses, so a single task runs comfortably on a laptop CPU (see [Running a Translation Server](serving.md)). CPU-only is also fine for tests and small experiments.
+- A Unix-like OS (Linux or macOS)
 
-### Install
-In the login node, create a directory in the `projappl` linked to our project to host the shared python dependencies, and install the code base & dependencies there:
+## Install from PyPI (recommended)
 
-```
-# where to install the necessary python packages
-PROJECT=<your_project_name_is_your_account>
-ENV_DIR="/projappl/${PROJECT}/test"
-# where the codebase was copied to
-CODE_DIR="/scratch/${PROJECT}/path/to/mammoth"
-
-# set up variables & modules
-module load pytorch
-mkdir -p $ENV_DIR
-export PYTHONUSERBASE=$ENV_DIR
-
-#install dependencies
-cd $CODE_DIR
-pip3 install -e . --user
-
-# optionally, to make sure that other people can access this install:
-chmod -R 777 $ENV_DIR
-chmod -R 777 $CODE_DIR
-```
-
-### Run
-In slurm job scripts, update environment variables to get python to run your code properly:
-
-```
-ENV_DIR="/projappl/${PROJECT}/test"
-CODE_DIR="/scratch/${PROJECT}/path/to/mammoth"
-
-module load pytorch
-export PYTHONUSERBASE=$ENV_DIR
-# note: this overwrites the path, you can also try appending this subdirectory instead
-export PYTHONPATH=$ENV_DIR/lib/python3.9/site-packages/
-
-srun python3 -u $CODE_DIR/train.py ...
-```
-
-
-## LUMI
-
-The GPU partition of [LUMI supercomputer](https://lumi-supercomputer.github.io) is AMD-based. 
-This example uses python virtual environment without container. But as recommended by the LUST team of LUMI, better to use container. An instruction to install MAMMOTH under Singularity container will release in the future.
-<!-- TODO -->
-
-### Install 
-1. Start an interactive session `srun --account="$PROJECT" --partition=dev-g --ntasks=1 --gres=gpu:mi250:1 --time=2:00:00 --mem=25G --pty bash`
-2. Load modules: 
-    
-    ```bash
-    module load cray-python
-    module load LUMI/22.08 partition/G rocm/5.2.3
-    
-    module use /pfs/lustrep2/projappl/project_462000125/samantao-public/mymodules
-    module load aws-ofi-rccl/rocm-5.2.3
-    ```
-3. Create virtual environment `python -m venv your_vevn_name` and activate it `source your_venv_name/bin/activate`. 
-
-4. Install pytorch: `python -m pip install --upgrade torch==1.13.1+rocm5.2 --extra-index-url https://download.pytorch.org/whl/rocm5.2`
-
-5. Install mammoth 
-    
-    ```bash
-    cd /pfs/lustrep1/projappl/${PROJECT}/${USER}/mammoth
-    pip3 install -e .
-    pip3 install sentencepiece==0.1.97 sacrebleu==2.3.1
-    ```
-
-### Run
-You can train in slurm job scripts, such as
 ```bash
-srun python -u $CODE_DIR/train.py ...
+python -m venv .venv
+source .venv/bin/activate
+
+pip install mammoth-nlp
 ```
-For more details, we refer to the tutorial section. 
+
+This installs MAMMOTH, its dependencies and its command-line tools.
+
+### Choosing the right PyTorch build
+
+`mammoth-nlp` asks for `torch>=2.8`, which pip resolves to the default PyPI build. For a specific CUDA or ROCm version, install PyTorch first by following the selector at [pytorch.org](https://pytorch.org/get-started/locally/), then install MAMMOTH:
+
+```bash
+# example: CUDA 12.6 wheels
+pip install torch --index-url https://download.pytorch.org/whl/cu126
+pip install mammoth-nlp   # keeps the torch you just installed if it satisfies torch>=2.8
+```
+
+## Install from source
+
+Install from source if you want the latest unreleased code or want to edit MAMMOTH itself.
+
+```bash
+git clone https://github.com/Helsinki-NLP/mammoth.git
+cd mammoth
+
+python -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+pip install -e .
+```
+
+To pick a PyTorch build, install it first as shown above. If you need a torch older than 2.8, skip the torch line with `grep -v '^torch' requirements.txt | pip install -r /dev/stdin`.
+
+## Verify the installation
+
+```bash
+python -c "import mammoth, torch; print('torch', torch.__version__, '| cuda', torch.cuda.is_available())"
+mammoth_train --help
+```
+
+The command-line tools installed with the package are:
+
+| Command | Purpose |
+|---|---|
+| `mammoth_train` | train a model |
+| `mammoth_translate` | translate with a trained model |
+| `mammoth_build_vocab` | train a BPE tokenizer |
+| `mammoth_export_hf` | convert a trained model to Hugging Face format |
+| `mammoth_upload` | upload a converted model to the Hugging Face Hub |
+| `mammoth_download` | download a model (or one task of a bundle) from the Hugging Face Hub |
+| `mammoth_serve` | run a local translation server with a web page ([serving](serving.md)); needs the `server` extra |
+
+See [HF tokenizers](HF_TOKENIZERS.md) for `mammoth_build_vocab`, the [quickstart](quickstart.md) for training and translating, and [export to Hugging Face](exporting_to_huggingface.md) for the three Hugging Face commands.
+
+In a source checkout, the repository root also has `train.py` and `translate.py`, which do the same as `mammoth_train` and `mammoth_translate`.
+
+## Optional dependencies
+
+- **Hugging Face tokenizers and export.** `requirements.txt` already includes `tokenizers`, `transformers`, `huggingface-hub` and `safetensors`. See the [HF tokenizers guide](HF_TOKENIZERS.md) and the [export guide](exporting_to_huggingface.md).
+- **Translation server.** `pip install 'mammoth-nlp[server]'` adds FastAPI and uvicorn for `mammoth_serve`.
+
+## Troubleshooting
+
+**`mammoth_<cmd>: command not found`.** The commands exist only after `pip install` (from PyPI or `pip install -e .`), and only while that venv is active. In a source checkout without installing, run the module instead, from the repository root:
+
+| Command | Module |
+|---|---|
+| `mammoth_train` | `python -m mammoth.bin.train` |
+| `mammoth_translate` | `python -m mammoth.bin.translate` |
+| `mammoth_build_vocab` | `python -m mammoth.bin.build_vocab` |
+| `mammoth_serve` | `python -m mammoth.bin.serve` |
+| `mammoth_export_hf` | `python -m mammoth.hf_integration.to_hf.convert_mammoth_to_hf` |
+| `mammoth_upload` | `python -m mammoth.hf_integration.to_hf.push_to_hub` |
+| `mammoth_download` | `python -m mammoth.hf_integration.to_hf.model_downloader` |
+
+## Next steps
+
+- [Quickstart](quickstart.md): train and translate English→German on Multi30k.
+- [LUMI & Roihu quickstart](CSC_quickstart.md): running on the CSC supercomputers.
+- [Data preparation](prepare_data.md): preparing your own corpora.

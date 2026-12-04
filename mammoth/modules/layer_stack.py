@@ -1,104 +1,86 @@
 from torch import nn
-from typing import List, Sequence, Optional, Tuple, Dict
-from x_transformers import TransformerWrapper
-from x_transformers.x_transformers import LayerIntermediates, TokenEmbedding
+from typing import Optional, Dict
 
-from mammoth.modules.adapters import AdaptedAttentionLayers, Adapter
+from mammoth.modules.transformer import NativeTransformerWrapper, TransformerStack
 
 
-class AdaptedAttentionLayersStack(nn.Module):
+class StackXcoder(nn.Module):
     """
-    Wrapper that allows stacking multiple AdaptedAttentionLayers.
-    Represents one particular task-specific stacking: does not allow switching out entire layers
-    (but does delegate the switching out of adapters to its components)
+    Switches between different NativeTransformerWrappers depending on the task.
+
+    StackXcoder is the single registered owner of all shared parameters.
+    NativeTransformerWrapper instances in task_wrappers hold plain Python
+    references to the shared modules (not nn.Module children), so state_dict()
+    contains exactly one copy of each shared parameter.
     """
-    def __init__(self, attention_layers_stack: Sequence[AdaptedAttentionLayers]):
-        super().__init__()
-        self.attention_layers_stack = nn.ModuleList(attention_layers_stack)
-        assert len(set(attention_layers.dim for attention_layers in attention_layers_stack)) == 1, \
-            'All AdaptedAttentionLayers must have the same dimension'
 
-    def forward(self, x, return_hiddens=False, cache: Optional[List[LayerIntermediates]] = None, **kwargs):
-        all_intermediates = []
-        for i, attention_layers in enumerate(self.attention_layers_stack):
-            if cache:
-                cache_i = cache[i]
-            else:
-                cache_i = None
-            if return_hiddens:
-                x, intermediates = attention_layers.forward(x, return_hiddens=True, cache=cache_i, **kwargs)
-                all_intermediates.append(intermediates)
-            else:
-                x = attention_layers.forward(x, return_hiddens=False, cache=cache_i, **kwargs)
-        if return_hiddens:
-            return x, all_intermediates
-        else:
-            return x
-
-    def freeze_base_model(self, requires_grad=False):
-        for attention_layers in self.attention_layers_stack:
-            attention_layers.freeze_base_model(requires_grad=requires_grad)
-
-    def deactivate_adapters(self):
-        for attention_layers in self.attention_layers_stack:
-            attention_layers.deactivate_adapters()
-
-    def activate_adapter(self, layer_stack_index: int, adapter_group: str, sub_id: str):
-        attention_layers = self.attention_layers_stack[layer_stack_index]
-        attention_layers.activate_adapter(adapter_group, sub_id)
-
-    @property
-    def dim(self):
-        return self.attention_layers_stack[0].dim
-
-    @property
-    def disable_abs_pos_emb(self):
-        return self.attention_layers_stack[0].disable_abs_pos_emb
-
-
-class StackXcoder(nn.ModuleDict):
-    """
-    Switches between different AdaptedAttentionLayersStacks depending on the task.
-    """
     def __init__(
         self,
-        transformer_wrappers: Dict[str, TransformerWrapper],
-        attention_layer_blocks: Dict[int, Dict[str, AdaptedAttentionLayers]],
-        token_embs: Dict[str, TokenEmbedding],
-        adapters: Optional[Dict[str, Adapter]],
+        task_wrappers: Dict[str, NativeTransformerWrapper],
+        attention_layer_blocks: Dict[int, Dict[str, TransformerStack]],
+        token_embs: Dict[str, nn.Embedding],
+        shared_stacks: nn.ModuleDict,
+        shared_token_embs: nn.ModuleDict,
+        shared_post_emb_norms: nn.ModuleDict,
+        shared_rotary_embs: nn.ModuleDict,
+        shared_to_logits: nn.ModuleDict,
+        shared_lang_post_emb_norms: Optional[nn.ModuleDict] = None,
     ):
-        super().__init__(transformer_wrappers)
-        self.attention_layers_by_xcoder_id: Dict[int, Dict[str, AdaptedAttentionLayers]] = attention_layer_blocks
-        self.token_embs: Dict[str, TokenEmbedding] = token_embs
+        super().__init__()
+        # Single owners of all shared parameters.
+        self.shared_stacks = shared_stacks
+        self.shared_token_embs = shared_token_embs
+        self.shared_post_emb_norms = shared_post_emb_norms
+        self.shared_rotary_embs = shared_rotary_embs
+        self.shared_to_logits = shared_to_logits
+        # Per-language post-embedding norms (post_emb_norm_scope='language');
+        # empty in the default per-component scope.
+        self.shared_lang_post_emb_norms = (
+            shared_lang_post_emb_norms if shared_lang_post_emb_norms is not None else nn.ModuleDict()
+        )
+        # Lightweight routing views — no parameters of their own (only emb_dropout).
+        self.task_wrappers = nn.ModuleDict(task_wrappers)
+
+        # Plain-dict lookups for convenience (no ownership).
+        self.attention_layers_by_xcoder_id: Dict[int, Dict[str, TransformerStack]] = attention_layer_blocks
+        # token_embs is kept as a plain dict mirror of shared_token_embs for
+        # legacy access (e.g. embedding sharing in build_model).
+        self.token_embs: Dict[str, nn.Embedding] = token_embs
         self.active_task: Optional[str] = None
-        self.adapters = adapters
 
-    # TransformerWrapper wraps an AttentionLayers in embeddings and some other functionality.
-    # We use one TransformerWrapper per task.
-    def activate(self, task_id: str, adapter_ids: Optional[List[Tuple[int, str, str]]]):
+    def activate(self, task_id: str, adapter_ids=None) -> NativeTransformerWrapper:
         self.active_task = task_id
-        transformer_wrapper = self[task_id]
-        attention_layers_stack = transformer_wrapper.attn_layers
-        if adapter_ids:
-            attention_layers_stack.deactivate_adapters()
-            for layer_stack_index, adapter_group, sub_id in adapter_ids:
-                attention_layers_stack.activate_adapter(layer_stack_index, adapter_group, sub_id)
-        return transformer_wrapper
+        return self.task_wrappers[task_id]
 
-    def get_attention_layers_by_task_id(self, task_id: str, layer_stack_index: int) -> AdaptedAttentionLayers:
-        return self[task_id].attn_layers.attention_layers_stack[layer_stack_index]
+    def get_attention_layers_by_task_id(self, task_id: str, layer_stack_index: int) -> TransformerStack:
+        return self.task_wrappers[task_id]._stacks[layer_stack_index]
 
-    def get_attention_layers_by_xcoder_id(self, layer_stack_index: int, xcoder_id: str) -> AdaptedAttentionLayers:
+    def get_attention_layers_by_xcoder_id(self, layer_stack_index: int, xcoder_id: str) -> TransformerStack:
         return self.attention_layers_by_xcoder_id[layer_stack_index][xcoder_id]
 
     def get_embedding_by_task_id(self, task_id):
-        transformer_wrapper = self[task_id]
-        return transformer_wrapper.token_emb
+        return self.task_wrappers[task_id]._token_emb
 
     def get_embedding_by_lang(self, lang):
         return self.token_embs[lang]
 
-    def get_adapter(self, adapter_name):
-        return self.adapters[adapter_name]
+    def get_post_emb_norm_by_component(self, component_key: tuple):
+        key = '__'.join(component_key)
+        return self.shared_post_emb_norms[key]
+
+    def get_post_emb_norm_by_lang(self, lang: str) -> Optional[nn.Module]:
+        """The language's own norm, or None when norms are per component."""
+        return self.shared_lang_post_emb_norms[lang] if lang in self.shared_lang_post_emb_norms else None
+
+    def get_pos_emb_by_component(self, component_key: tuple):
+        key = '__'.join(component_key)
+        return self.shared_rotary_embs[key] if key in self.shared_rotary_embs else None
+
+    def get_to_logits_by_component(self, component_key: tuple):
+        key = '__'.join(component_key)
+        return self.shared_to_logits[key] if key in self.shared_to_logits else None
+
+    def get_project_emb_by_component(self, component_key: tuple):
+        return None
 
     # Lack of forward is intentional: call forward on the return value of activate

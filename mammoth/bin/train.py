@@ -13,7 +13,7 @@ from mammoth.distributed import (
     batch_producer,
     consumer,
 )
-from mammoth.utils.misc import set_random_seed
+from mammoth.utils.misc import get_code_version, set_random_seed
 # from mammoth.modules.embeddings import prepare_pretrained_embeddings
 from mammoth.utils.logging import init_logger, logger
 
@@ -24,6 +24,10 @@ from mammoth.inputters import DynamicDatasetIter
 from mammoth.utils.parse import ArgumentParser
 from mammoth.opts import train_opts
 from mammoth.inputters import get_vocab, DEFAULT_SPECIALS
+from mammoth.inputters.language_tokens import (
+    extract_language_tokens_from_config,
+    save_tokenizers_with_language_tokens,
+)
 from mammoth.transforms import get_transforms_cls
 from collections import OrderedDict
 from mammoth.constants import ModelTask
@@ -54,6 +58,7 @@ def train(opts):
         log_file_level=opts.log_file_level,
         structured_log_file=opts.structured_log_file
     )
+    logger.info(f'Code version: {get_code_version()}')
     ArgumentParser.validate_train_opts(opts)
     ArgumentParser.update_model_opts(opts)
     ArgumentParser.validate_model_opts(opts)
@@ -88,18 +93,166 @@ def train(opts):
     # For creating fields, we use a task_queue_manager that doesn't filter by node and gpu
     global_task_queue_manager = TaskQueueManager.from_opts(opts, world_context)
 
+    # Add language tokens to HF tokenizers if enabled. The extended tokenizers are written next to
+    # the saved model and opts.src_vocab / opts.tgt_vocab are pointed at them; the original files are
+    # left untouched so other trainings using them are unaffected. This also runs when resuming, where
+    # an existing copy is extended rather than rebuilt, so token ids stay consistent with the checkpoint.
+    use_hf_tokenizer = getattr(opts, 'use_hf_tokenizer', False) or any(
+        opts.__getattribute__(f'{side}_vocab')[lang].endswith('.json')
+        for side in ('src', 'tgt')
+        for lang in global_task_queue_manager.get_langs(side)
+    )
+    if use_hf_tokenizer and getattr(opts, 'add_language_tokens', True):
+        # Reuse the language tokens already collected by transforms (if any)
+        # These are the same tokens from src_prefix/tgt_prefix in task configs
+        if transforms_cls and 'prefix' in transforms_cls:
+            from mammoth.transforms.misc import PrefixTransform
+            src_prefix_tokens, tgt_prefix_tokens = PrefixTransform.get_specials(opts)
+            language_tokens = src_prefix_tokens | tgt_prefix_tokens
+            logger.info(f"Extracted {len(language_tokens)} language tokens from PrefixTransform")
+        else:
+            # Fallback: extract directly from config if prefix transform not used
+            language_tokens = extract_language_tokens_from_config(opts)
+            logger.info(f"Extracted {len(language_tokens)} language tokens directly from config")
+
+        if language_tokens:
+            tokenizer_dir = os.path.join(os.path.dirname(os.path.abspath(opts.save_model)), 'tokenizers')
+            new_paths = save_tokenizers_with_language_tokens(
+                opts,
+                {side: global_task_queue_manager.get_langs(side) for side in ('src', 'tgt')},
+                language_tokens,
+                tokenizer_dir,
+                extend_existing=bool(opts.train_from),
+            )
+            for (side, lang), (original_path, new_path) in new_paths.items():
+                if new_path != original_path:
+                    logger.info(f"Training uses {new_path} instead of {original_path} ({side} {lang})")
+
     frame_checkpoint = None
     checkpoint_path = None
     if opts.train_from:
         frame_checkpoint, checkpoint_path = load_frame_checkpoint(checkpoint_path=opts.train_from)
-        vocabs_dict = frame_checkpoint.get('vocab')
+
+        # Check if we should override checkpoint vocab with config vocab
+        override_checkpoint_vocab = getattr(opts, 'override_checkpoint_vocab', False)
+        use_hf_tokenizer = getattr(opts, 'use_hf_tokenizer', False) or any(
+            opts.__getattribute__(f'{side}_vocab')[lang].endswith('.json')
+            for side in ('src', 'tgt')
+            for lang in global_task_queue_manager.get_langs(side)
+        )
+
+        if override_checkpoint_vocab and use_hf_tokenizer:
+            logger.info("Overriding checkpoint vocabulary with config HuggingFace tokenizers (override_checkpoint_vocab=True)")
+
+            # Get all languages from tasks
+            src_langs = global_task_queue_manager.get_langs('src')
+            tgt_langs = global_task_queue_manager.get_langs('tgt')
+
+            # Build tokenizer paths from config
+            src_tokenizer_paths = {}
+            tgt_tokenizer_paths = {}
+
+            for lang in src_langs:
+                src_tokenizer_paths[lang] = opts.src_vocab[lang]
+
+            for lang in tgt_langs:
+                tgt_tokenizer_paths[lang] = opts.tgt_vocab[lang]
+
+            # Use the vocab module function to build vocabs_dict
+            try:
+                from mammoth.inputters.vocab import create_vocabs_dict_from_hf_tokenizer
+
+                # Handle multiple source languages (use first one as primary)
+                primary_src_lang = src_langs[0]
+                primary_src_tokenizer = src_tokenizer_paths[primary_src_lang]
+
+                # Check if all target languages use the same tokenizer as source
+                all_tgt_same_as_src = all(
+                    tgt_tokenizer_paths[lang] == primary_src_tokenizer for lang in tgt_langs
+                )
+
+                if all_tgt_same_as_src:
+                    # Shared tokenizer mode
+                    logger.info(f"Using shared tokenizer for all languages: {primary_src_tokenizer}")
+                    vocabs_dict = create_vocabs_dict_from_hf_tokenizer(
+                        src_tokenizer_path=primary_src_tokenizer,
+                        tgt_tokenizer_paths=None,  # Use shared tokenizer
+                        src_lang=primary_src_lang,
+                        tgt_langs=tgt_langs
+                    )
+                else:
+                    # Separate tokenizers mode
+                    logger.info("Using separate tokenizers for different languages")
+                    vocabs_dict = create_vocabs_dict_from_hf_tokenizer(
+                        src_tokenizer_path=primary_src_tokenizer,
+                        tgt_tokenizer_paths=tgt_tokenizer_paths,
+                        src_lang=primary_src_lang,
+                        tgt_langs=tgt_langs
+                    )
+
+                # Add additional source languages if needed
+                for lang in src_langs[1:]:
+                    if src_tokenizer_paths[lang] == primary_src_tokenizer:
+                        # Shared tokenizer - reuse existing vocab type with different tag
+                        from mammoth.inputters.vocab import HFTokenizerVocab
+                        src_vocab = HFTokenizerVocab(
+                            tokenizer_path=src_tokenizer_paths[lang],
+                            tag=f"src_{lang}",
+                        )
+                        vocabs_dict[("src", lang)] = src_vocab
+                    else:
+                        # Separate tokenizer - create separate vocabs dict and merge
+                        additional_src_vocabs = create_vocabs_dict_from_hf_tokenizer(
+                            src_tokenizer_path=src_tokenizer_paths[lang],
+                            tgt_tokenizer_paths=None,  # No target langs for this call
+                            src_lang=lang,
+                            tgt_langs=[]  # No target languages
+                        )
+                        vocabs_dict.update(additional_src_vocabs)
+
+                logger.info(f"Built vocabulary from config tokenizers: {len(vocabs_dict)} vocabularies")
+
+                # Log vocabulary sizes for comparison
+                checkpoint_vocab_sizes = {k: len(v) for k, v in frame_checkpoint.get('vocab', {}).items()}
+                config_vocab_sizes = {k: len(v) for k, v in vocabs_dict.items()}
+                logger.info(f"Checkpoint vocab sizes: {checkpoint_vocab_sizes}")
+                logger.info(f"Config vocab sizes: {config_vocab_sizes}")
+
+            except ImportError as e:
+                logger.error(f"Failed to import create_vocabs_dict_from_hf_tokenizer: {e}")
+                logger.error("Falling back to checkpoint vocabulary")
+                vocabs_dict = frame_checkpoint.get('vocab')
+            except Exception as e:
+                logger.error(f"Failed to build vocabulary from config tokenizers: {e}")
+                logger.error("Falling back to checkpoint vocabulary")
+                vocabs_dict = frame_checkpoint.get('vocab')
+
+        else:
+            if override_checkpoint_vocab and not use_hf_tokenizer:
+                logger.warning("override_checkpoint_vocab=True but use_hf_tokenizer=False. "
+                             "This option only works with HuggingFace tokenizers. "
+                             "Falling back to checkpoint vocabulary.")
+            logger.info("Using checkpoint vocabulary (override_checkpoint_vocab=False or not applicable)")
+            vocabs_dict = frame_checkpoint.get('vocab')
     else:
         vocab_size = {'src': opts.src_vocab_size or None, 'tgt': opts.tgt_vocab_size or None}
+        use_hf_tokenizer = getattr(opts, 'use_hf_tokenizer', False) or any(
+            opts.__getattribute__(f'{side}_vocab')[lang].endswith('.json')
+            for side in ('src', 'tgt')
+            for lang in global_task_queue_manager.get_langs(side)
+        )
+
         for side in ('src', 'tgt'):
             for lang in global_task_queue_manager.get_langs(side):
                 vocab_path = opts.__getattribute__(f'{side}_vocab')[lang]
+                # BART-specific: decoder sequences start with </s> (EOS) then <s> (BOS)
+                decoder_start_with_eos = getattr(opts, 'decoder_start_with_eos', False) and side == 'tgt'
                 # FIXME: for now, all specials are passed to all vocabs, this could be finer-grained
-                vocabs_dict[(side, lang)] = get_vocab(vocab_path, lang, vocab_size[side], specials=all_specials)
+                vocabs_dict[(side, lang)] = get_vocab(
+                    vocab_path, lang, vocab_size[side],
+                    specials=all_specials, use_hf_tokenizer=use_hf_tokenizer,
+                    decoder_start_with_eos=decoder_start_with_eos
+                )
     # for key, val in fields_dict:
     #     print(f'{key}:\t{val}')
 
@@ -125,6 +278,25 @@ def train(opts):
     # Train with multiprocessing.
     procs = []
     producers = []
+
+    # Preprocess indexed datasets before spawning any GPU processes
+    # This runs on CPU in the main process, using all nodes in parallel
+    # Each node gets assigned different datasets to maximize CPU utilization
+    from mammoth.inputters.dataloader import preprocess_indexed_datasets_parallel_nodes
+
+    if world_context.context == DeviceContextEnum.MULTI_GPU:
+        current_node_rank = node_rank
+        total_nodes = opts.world_size // world_context.gpus_per_node
+    else:
+        current_node_rank = 0
+        total_nodes = 1
+
+    preprocess_indexed_datasets_parallel_nodes(
+        global_task_queue_manager,
+        opts,
+        current_node_rank=current_node_rank,
+        total_nodes=total_nodes
+    )
 
     for local_rank in range(n_local_ranks):
         if world_context.context == DeviceContextEnum.MULTI_GPU:
@@ -187,6 +359,7 @@ def train(opts):
             local_rank=local_rank,
             opts=opts
         )
+
         # Get the iterator to generate from
         line_idx_restore = None
         if frame_checkpoint is not None:
@@ -211,9 +384,26 @@ def train(opts):
     for p in procs:
         logger.info("DD logger")
         p.join()
-    # Once training is done, we can terminate the producers
+
+    # Gracefully shutdown producers by sending termination signal
+    logger.info("Training complete, shutting down producers...")
     for p in producers:
         p.terminate()
+
+    # Wait for producers to finish cleanup (with timeout)
+    for i, p in enumerate(producers):
+        p.join(timeout=5)
+        if p.is_alive():
+            logger.warning(f"Producer {i} did not terminate gracefully, force killing...")
+            p.kill()
+
+    # Clean up queues and semaphores to prevent resource leaks
+    logger.info("Cleaning up queues and semaphores...")
+    for q in queues:
+        q.close()
+        q.join_thread()
+
+    logger.info("Shutdown complete")
 
 
 def _get_parser():

@@ -14,8 +14,10 @@ To ease the creation of configs, the config-config tool reads in a human-writabl
 
 ## Command
 ```bash
-mammoth_config_config config_all --in_config input.yaml --out_config output.yaml
+python -m mammoth.bin.config_config config_all --in_config input.yaml --out_config output.yaml
 ```
+
+config-config is not maintained and is planned for deprecation, so it is not installed as a `mammoth_*` command.
 
 ## Inputs
 
@@ -292,8 +294,10 @@ Because of this, you need to run `config_config` so that it can access the corpo
 
 ## Usage
 ```
-python mammoth/tools/config_config.py config_all --in_config path/to/input.yaml --out_config path/to/output.yaml
+python -m mammoth.bin.config_config config_all --in_config path/to/input.yaml --out_config path/to/output.yaml
 ```
+
+The tool clusters languages with scikit-learn, which is not installed with `mammoth-nlp`. Install it first with `pip install scikit-learn`.
 
 ### Stages
 

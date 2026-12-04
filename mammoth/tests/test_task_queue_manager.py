@@ -1,6 +1,5 @@
 import pytest
 from argparse import Namespace
-from unittest.mock import MagicMock
 
 from mammoth.distributed import TaskQueueManager, WorldContext
 from mammoth.distributed.components import (
@@ -8,11 +7,7 @@ from mammoth.distributed.components import (
     DistributedDecoderAttentionLayersBlock,
     DistributedEmbedding,
     DistributedEncoderAttentionLayersBlock,
-    DistributedTransformerWrapper,
-    # DistributedAdapter,
-    # DistributedAttentionBridge,
-    # DistributedComponentAction,
-    # DistributedComponentActionWithGradient,
+    DistributedWrapperModules,
 )
 
 
@@ -142,66 +137,45 @@ def test_init_basic():
 
 
 def test_create_all_distributed_components():
-    class MockGroup:
-        def __init__(self):
-            self.group_idx = 0
-
-        def __call__(self, sorted_global_ranks):
-            result = f"Group {self.group_idx} with GPU ranks {sorted_global_ranks}"
-            self.group_idx += 1
-            return result
-
     global_task_queue_manager, opts = create_basic_task_queue_manager()
     all_components = global_task_queue_manager.create_all_distributed_components(
-        use_attention_bridge=False, new_group_func=MockGroup()
+        use_attention_bridge=False,
     )
+    # Per-component groups are no longer created (world-group allreduce is used instead)
+    # All group fields should be None
     assert all_components == [
         DistributedDecoderAttentionLayersBlock(
             global_ranks={0, 2},
-            task_ids={'train_3_e-b', 'train_0_a-b'},
-            group="Group 0 with GPU ranks [0, 2]",
+            task_ids={'train_0_a-b', 'train_3_e-b'},
+            group=None,
             layer_stack_index=0,
             xcoder_id="y",
         ),
         DistributedDecoderAttentionLayersBlock(
             global_ranks={1},
-            task_ids={"train_2_a-d", "train_1_c-d"},
+            task_ids={"train_1_c-d", "train_2_a-d"},
             group=None,
             layer_stack_index=0,
             xcoder_id="yy",
         ),
-        DistributedTransformerWrapper(
-            global_ranks={0},
-            task_ids={'train_0_a-b'},
+        DistributedWrapperModules(
+            global_ranks={0, 2},
+            task_ids={'train_0_a-b', 'train_3_e-b'},
             group=None,
-            task_id='train_0_a-b',
             side=Side.decoder,
+            component_key=('y',),
         ),
-        DistributedTransformerWrapper(
+        DistributedWrapperModules(
             global_ranks={1},
-            task_ids={'train_1_c-d'},
+            task_ids={'train_1_c-d', 'train_2_a-d'},
             group=None,
-            task_id='train_1_c-d',
             side=Side.decoder,
-        ),
-        DistributedTransformerWrapper(
-            global_ranks={1},
-            task_ids={'train_2_a-d'},
-            group=None,
-            task_id='train_2_a-d',
-            side=Side.decoder,
-        ),
-        DistributedTransformerWrapper(
-            global_ranks={2},
-            task_ids={'train_3_e-b'},
-            group=None,
-            task_id='train_3_e-b',
-            side=Side.decoder,
+            component_key=('yy',),
         ),
         DistributedEncoderAttentionLayersBlock(
             global_ranks={0, 1},
             task_ids={"train_2_a-d", "train_0_a-b"},
-            group="Group 1 with GPU ranks [0, 1]",
+            group=None,
             layer_stack_index=0,
             xcoder_id="x",
         ),
@@ -219,38 +193,31 @@ def test_create_all_distributed_components():
             layer_stack_index=0,
             xcoder_id="xxx",
         ),
-        DistributedTransformerWrapper(
-            global_ranks={0},
-            task_ids={'train_0_a-b'},
+        DistributedWrapperModules(
+            global_ranks={0, 1},
+            task_ids={'train_2_a-d', 'train_0_a-b'},
             group=None,
-            task_id='train_0_a-b',
             side=Side.encoder,
+            component_key=('x',),
         ),
-        DistributedTransformerWrapper(
+        DistributedWrapperModules(
             global_ranks={1},
             task_ids={'train_1_c-d'},
             group=None,
-            task_id='train_1_c-d',
             side=Side.encoder,
+            component_key=('xx',),
         ),
-        DistributedTransformerWrapper(
-            global_ranks={1},
-            task_ids={'train_2_a-d'},
-            group=None,
-            task_id='train_2_a-d',
-            side=Side.encoder,
-        ),
-        DistributedTransformerWrapper(
+        DistributedWrapperModules(
             global_ranks={2},
             task_ids={'train_3_e-b'},
             group=None,
-            task_id='train_3_e-b',
             side=Side.encoder,
+            component_key=('xxx',),
         ),
         DistributedEmbedding(
             global_ranks={0, 1},
-            task_ids={"train_0_a-b", "train_2_a-d"},
-            group="Group 2 with GPU ranks [0, 1]",
+            task_ids={"train_2_a-d", "train_0_a-b"},
+            group=None,
             side=Side.encoder,
             lang="a",
         ),
@@ -262,34 +229,29 @@ def test_create_all_distributed_components():
         ),
         DistributedEmbedding(
             global_ranks={0, 2},
-            task_ids={'train_3_e-b', 'train_0_a-b'},
-            group="Group 3 with GPU ranks [0, 2]",
+            task_ids={'train_0_a-b', 'train_3_e-b'},
+            group=None,
             side=Side.decoder,
             lang="b",
         ),
         DistributedEmbedding(
             global_ranks={1},
-            task_ids={"train_2_a-d", "train_1_c-d"},
+            task_ids={"train_1_c-d", "train_2_a-d"},
             group=None,
             side=Side.decoder,
             lang="d",
         ),
     ]
+    # Verify needs_communication is based on global_ranks, not group
+    # Shared: y(0,2), x(0,1), a(0,1), b(0,2), decoder_wrapper_y(0,2), encoder_wrapper_x(0,1)
+    shared = [c for c in all_components if c.needs_communication()]
+    assert len(shared) == 6
 
 
 def test_get_my_distributed_components():
-    class MockGroup:
-        def __init__(self):
-            self.group_idx = 0
-
-        def __call__(self, sorted_global_ranks):
-            result = f"Group {self.group_idx} with GPU ranks {sorted_global_ranks}"
-            self.group_idx += 1
-            return result
-
     global_task_queue_manager, opts = create_basic_task_queue_manager()
     all_components = global_task_queue_manager.create_all_distributed_components(
-        use_attention_bridge=False, new_group_func=MockGroup()
+        use_attention_bridge=False,
     )
     task_queue_manager = global_task_queue_manager.global_to_local(
         node_rank=0, local_rank=1, opts=opts
@@ -303,29 +265,22 @@ def test_get_my_distributed_components():
     assert my_components == [
         DistributedDecoderAttentionLayersBlock(
             global_ranks={1},
-            task_ids={"train_2_a-d", "train_1_c-d"},
+            task_ids={"train_1_c-d", "train_2_a-d"},
             group=None,
             layer_stack_index=0,
             xcoder_id="yy",
         ),
-        DistributedTransformerWrapper(
+        DistributedWrapperModules(
             global_ranks={1},
-            task_ids={'train_1_c-d'},
+            task_ids={'train_1_c-d', 'train_2_a-d'},
             group=None,
-            task_id='train_1_c-d',
             side=Side.decoder,
-        ),
-        DistributedTransformerWrapper(
-            global_ranks={1},
-            task_ids={'train_2_a-d'},
-            group=None,
-            task_id='train_2_a-d',
-            side=Side.decoder,
+            component_key=('yy',),
         ),
         DistributedEncoderAttentionLayersBlock(
             global_ranks={0, 1},
             task_ids={"train_2_a-d", "train_0_a-b"},
-            group="Group 1 with GPU ranks [0, 1]",
+            group=None,
             layer_stack_index=0,
             xcoder_id="x",
         ),
@@ -336,24 +291,24 @@ def test_get_my_distributed_components():
             layer_stack_index=0,
             xcoder_id="xx",
         ),
-        DistributedTransformerWrapper(
+        DistributedWrapperModules(
+            global_ranks={0, 1},
+            task_ids={'train_2_a-d', 'train_0_a-b'},
+            group=None,
+            side=Side.encoder,
+            component_key=('x',),
+        ),
+        DistributedWrapperModules(
             global_ranks={1},
             task_ids={'train_1_c-d'},
             group=None,
-            task_id='train_1_c-d',
             side=Side.encoder,
-        ),
-        DistributedTransformerWrapper(
-            global_ranks={1},
-            task_ids={'train_2_a-d'},
-            group=None,
-            task_id='train_2_a-d',
-            side=Side.encoder,
+            component_key=('xx',),
         ),
         DistributedEmbedding(
             global_ranks={0, 1},
-            task_ids={"train_0_a-b", "train_2_a-d"},
-            group="Group 2 with GPU ranks [0, 1]",
+            task_ids={"train_2_a-d", "train_0_a-b"},
+            group=None,
             side=Side.encoder,
             lang="a",
         ),
@@ -366,7 +321,7 @@ def test_get_my_distributed_components():
         ),
         DistributedEmbedding(
             global_ranks={1},
-            task_ids={"train_2_a-d", "train_1_c-d"},
+            task_ids={"train_1_c-d", "train_2_a-d"},
             group=None,
             side=Side.decoder,
             lang="d",
@@ -400,17 +355,14 @@ def test_cpu_distributed_groups():
     opts = Namespace(**opt_dict)
     world_context = WorldContext.from_opts(opts)
     global_task_queue_manager = TaskQueueManager.from_opts(opts, world_context)
-    new_group_func = MagicMock().new_group_func
     all_components = global_task_queue_manager.create_all_distributed_components(
         use_attention_bridge=False,
-        new_group_func=new_group_func,
     )
     task_queue_manager = global_task_queue_manager.global_to_local(
         node_rank=0, local_rank=0, opts=opts
     )
     my_components = task_queue_manager.get_my_distributed_components()
-    # No groups should be created when running on CPU
-    new_group_func.assert_not_called()
+    # No groups are created (per-component groups removed)
     for component in all_components:
         assert component.group is None
     for component in my_components:
@@ -460,20 +412,15 @@ def test_distributed_groups_no_encoder_group():
     opts = Namespace(**opt_dict)
     world_context = WorldContext.from_opts(opts)
     global_task_queue_manager = TaskQueueManager.from_opts(opts, world_context)
-    new_group_func = MagicMock().new_group_func
     all_components = global_task_queue_manager.create_all_distributed_components(
         use_attention_bridge=False,
-        new_group_func=new_group_func,
     )
     task_queue_manager = global_task_queue_manager.global_to_local(
         node_rank=0, local_rank=0, opts=opts
     )
     my_components = task_queue_manager.get_my_distributed_components()
 
-    # No groups should be created:
-    # AB is fully shared (doesn't need a group),
-    # and all other components are not shared at all
-    new_group_func.assert_not_called()
+    # No groups are created (per-component groups removed)
     for component in all_components:
         assert component.group is None
     for component in my_components:
@@ -624,3 +571,43 @@ def test_invalid_curriculum():
             }
         )
     assert "Invalid curriculum" in str(exc_info.value)
+
+
+def test_zero_weight_task_with_validation_paths_is_still_assigned():
+    """A weight=0 corpus (eval-only, never sampled for training) must still
+    show up in get_my_tasks() when it defines validation paths, so that it
+    gets validated even though it's excluded from training sampling."""
+    opt_dict = {
+        "seed": 1024,
+        "accum_count": 1,
+        "task_distribution_strategy": "weighted_sampling",
+        "world_size": 1,
+        "n_nodes": 1,
+        "gpu_ranks": [0],
+        "enc_layers": [1],
+        "dec_layers": [1],
+        "tasks": {
+            "train_a-b": {
+                "src_tgt": "a-b",
+                "node_gpu": "0:0",
+                "weight": 1,
+                "introduce_at_training_step": 0,
+            },
+            "eval_a-b": {
+                "src_tgt": "a-b",
+                "node_gpu": "0:0",
+                "weight": 0,
+                "introduce_at_training_step": 0,
+                "path_valid_src": "dummy_valid.src",
+                "path_valid_tgt": "dummy_valid.tgt",
+            },
+        },
+    }
+    opts = Namespace(**opt_dict)
+    world_context = WorldContext.from_opts(opts)
+    global_task_queue_manager = TaskQueueManager.from_opts(opts, world_context)
+    local_tqm = global_task_queue_manager.global_to_local(node_rank=0, local_rank=0, opts=opts)
+    my_tasks = {task.corpus_id: task for task in local_tqm.get_my_tasks()}
+
+    assert my_tasks.keys() == {"train_a-b", "eval_a-b"}
+    assert my_tasks["eval_a-b"].weight == 0

@@ -1,0 +1,34 @@
+# Direct dependencies only. pip resolves the transitive ones.
+# Lower bounds are the oldest versions we have run. Upper bounds are only where a newer
+# version is known to break something (see the comments).
+
+# Deep learning
+# 2.8.0 passes the test suite. Newer releases (tested up to 2.14.1) run, but
+# tests/test_hf_cache.py::test_step_by_step_matches_full_sequence fails in a full-suite run
+# because of bf16 rounding differences (it passes when run alone).
+torch>=2.8
+numpy>=2.0
+einops>=0.8.1
+
+# Hugging Face
+# Tested on transformers 5.24 (needs Python >= 3.11). 4.x is no longer tested; the 4.x
+# compatibility code (e.g. hf_integration/from_hf/gemma3/gemma3_rope.py) is kept but unverified.
+# <6: v5 renamed past_key_values to cache and only deprecates the old name; v6 may drop it.
+transformers>=5.24,<6
+tokenizers>=0.23.1
+huggingface-hub>=1.31
+safetensors>=0.6.2
+
+# Legacy SentencePiece support (deprecated, use HF tokenizers instead).
+# 0.2.2 changes tokenization, which fails tests/test_transform.py::TestSubwordTransform::test_sentencepiece.
+sentencepiece==0.2.1
+
+# Config, CLI and logging
+PyYAML>=6.0.2
+ConfigArgParse>=1.7.1
+click>=8.0
+tqdm>=4.67.1
+tensorboard>=2.20.0
+
+# Evaluation
+sacrebleu>=2.5.1

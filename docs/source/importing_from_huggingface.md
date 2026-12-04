@@ -9,15 +9,16 @@ This is the opposite direction of [Exporting to Hugging Face](exporting_to_huggi
 | `model_type` in `config.json` | Example |
 |---|---|
 | `gemma3`, `gemma3_text` | [`google/gemma-3-270m`](https://huggingface.co/google/gemma-3-270m) (text-only Gemma3) |
+| `qwen3_5`, `qwen3_5_text` | [`Qwen/Qwen3.5-0.8B-Base`](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base) (the text model; the vision part is not converted) |
 
 Any other model type is rejected with an error that lists the supported ones.
 
 ## Two layouts
 
-Gemma3 is a *decoder-only* language model: it has no encoder. Mammoth is built for translation, where every task has an encoder and a decoder. The converter offers two ways to bridge this:
+The supported models are *decoder-only* language models: they have no encoder. Mammoth is built for translation, where every task has an encoder and a decoder. The converter offers two ways to bridge this:
 
-- **Encoder-decoder (default).** The Hugging Face model becomes the decoder, and a small new encoder is added. The new encoder is connected to the decoder through cross-attention whose output weights are set to zero, so at the start it has no effect: the converted model computes exactly what the original Gemma3 computes. During fine-tuning the cross-attention weights learn, and the encoder starts to matter. Use this layout to fine-tune the model as a translation task with `mammoth_train`.
-- **Decoder-only (`--decoder-only`).** No encoder and no cross-attention are built. The model is the same as Gemma3, layer for layer. Use this layout to compare the converted model with the original, or to use it as a language model.
+- **Encoder-decoder (default).** The Hugging Face model becomes the decoder, and a small new encoder is added. The new encoder is connected to the decoder through cross-attention whose output weights are set to zero, so at the start it has no effect: the converted model computes exactly what the original model computes. During fine-tuning the cross-attention weights learn, and the encoder starts to matter. Use this layout to fine-tune the model as a translation task with `mammoth_train`.
+- **Decoder-only (`--decoder-only`).** No encoder and no cross-attention are built. The model is the same as the original, layer for layer. Use this layout to compare the converted model with the original, or to use it as a language model.
 
 Both layouts compute the same logits as the Hugging Face model (exactly, in fp32).
 
@@ -40,10 +41,18 @@ models/gemma3/
 └── converted_vocab.json           # the model's tokenizer, for src_vocab / tgt_vocab in the training config
 ```
 
-`converted_vocab.json` is the original `tokenizer.json` with two changes:
+`converted_vocab.json` is the original `tokenizer.json`, changed so that Mammoth finds the model's start and end markers. Mammoth starts every sentence with the token named `<s>` and ends it with `</s>`, and pads with `<pad>`. One side effect for every model: the literal text `<s>` or `</s>` in your data is read as a marker, as with every Mammoth tokenizer.
+
+For Gemma3:
 
 - Tokens that have no row in the embedding matrix are removed (Gemma3's tokenizer has an extra image token).
-- The names of Gemma3's start and end markers are swapped with the names Mammoth looks for. Mammoth starts every sentence with the token named `<s>` and ends it with `</s>`. In Gemma3 the markers are `<bos>` (id 2) and `<eos>` (id 1), while `<s>` (id 203) and `</s>` (id 212) are ordinary text tokens. The converter exchanges the names 2 ↔ 203 and 1 ↔ 212, so Mammoth uses Gemma3's real markers. Token ids and embeddings do not change. One side effect: the literal text `<s>` or `</s>` in your data is now read as a marker, as with every Mammoth tokenizer.
+- The names of Gemma3's start and end markers are swapped with the names Mammoth looks for. In Gemma3 the markers are `<bos>` (id 2) and `<eos>` (id 1), while `<s>` (id 203) and `</s>` (id 212) are ordinary text tokens. The converter exchanges the names 2 ↔ 203 and 1 ↔ 212, so Mammoth uses Gemma3's real markers. Token ids and embeddings do not change.
+
+For Qwen3.5, which has an end marker (`<|endoftext|>`) but no start marker:
+
+- `<|endoftext|>` (id 248044) is renamed `</s>`, so Mammoth ends sentences with Qwen's own marker.
+- `<s>`, `<pad>` and `<unk>` are given embedding rows that no Qwen token uses (the embedding has 248,320 rows, the tokenizer 248,066 tokens). The converter copies the input embedding of `<|endoftext|>` into the `<s>` row, so every sentence starts the way Qwen saw documents start in pretraining: right after `<|endoftext|>`.
+- The remaining unused rows get placeholder names, so the vocabulary has exactly one entry per embedding row.
 
 ### Options
 
@@ -52,13 +61,13 @@ models/gemma3/
 | `--decoder-only` | off | Build the decoder-only layout instead of encoder-decoder. |
 | `--dtype` | `bf16` | `bf16` or `fp32`. Use `fp32` to compare logits exactly with the Hugging Face model. |
 | `--task-id` | `<src-lang>-<tgt-lang>` (`<lang>-lm` with `--decoder-only`) | Task id in the checkpoint. |
-| `--decoder-group` | `gemma3_dec` | `dec_sharing_group` id of the converted decoder. |
+| `--decoder-group` | `gemma3_dec`, `qwen3_5_dec` | `dec_sharing_group` id of the converted decoder. |
 | `--weight` | `1.0` | Task weight for weighted sampling. |
-| `--src-lang`, `--tgt-lang` | `gemma3` | Language tags (encoder-decoder only). The target language owns the converted weights. |
+| `--src-lang`, `--tgt-lang` | `gemma3`, `qwen3_5` | Language tags (encoder-decoder only). The target language owns the converted weights. |
 | `--encoder-group` | `fake_enc` | `enc_sharing_group` id of the new encoder (encoder-decoder only). |
 | `--enc-layers` | `1` | Number of layers of the new encoder (encoder-decoder only). |
 | `--enc-model-dim` | `64` | Hidden size of the new encoder (encoder-decoder only). It can differ from the decoder's hidden size. |
-| `--lang` | `gemma3` | Language tag (decoder-only only). |
+| `--lang` | `gemma3`, `qwen3_5` | Language tag (decoder-only only). |
 
 An option that does not belong to the chosen layout, such as `--lang` without `--decoder-only`, is an error. The full list is in the [`mammoth_import_hf` reference](options/import_hf.rst).
 
@@ -159,4 +168,13 @@ A few Gemma3 details need care:
 - Every norm uses the epsilon from the Hugging Face config. A different epsilon changes the outputs a lot, even with identical weights.
 - The Mammoth model is built in the same dtype as the loaded Hugging Face weights, so no weight is rounded while it is copied.
 
-Background and design decisions for developers: `docs/dev/gemma3_conversion.md`.
+Qwen3.5 is a hybrid model, and Mammoth has the extra pieces it needs:
+
+- Three of every four layers use *linear attention* (Gated DeltaNet) instead of self-attention. Instead of looking back at every earlier token, such a layer keeps a fixed-size memory per head and updates it token by token. Every fourth layer uses normal self-attention.
+- The self-attention layers multiply their output by a learned gate, and apply RoPE to only the first quarter of each head (64 of 256 dimensions).
+- All norms are `1 + weight` norms, loaded as `weight + 1` like Gemma3's, except the norm inside the linear-attention layers, which uses its weight as is.
+- Input and output embeddings are shared in Qwen3.5. Mammoth keeps two copies, which can diverge during fine-tuning.
+
+On a GPU, linear attention is fast only with the [`flash-linear-attention`](https://github.com/fla-org/flash-linear-attention) package installed. Without it, Mammoth falls back to a pure PyTorch version, which gives the same results but is much slower, and warns about it. A converted Qwen3.5 model cannot yet be exported to Hugging Face or LiteRT.
+
+Background and design decisions for developers: `docs/dev/gemma3_conversion.md`, `docs/dev/qwen3_5_conversion.md`.

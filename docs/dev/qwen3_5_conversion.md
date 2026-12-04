@@ -1,6 +1,6 @@
 # Qwen3.5-0.8B-Base → Mammoth conversion: gap analysis and plan
 
-**Status (2026-12-04): steps 1–5 done (tokenizer, partial RoPE + output gate, GatedDeltaNet module, hybrid stacks, cached decoding); next: step 6 (converter).** Branch `qwen3.5-import`, based on `hf-to-mammoth-api` (PR #160).
+**Status (2026-12-04): steps 1–6 done (tokenizer, partial RoPE + output gate, GatedDeltaNet module, hybrid stacks, cached decoding, converter); next: step 7 (smoke fine-tune).** Branch `qwen3.5-import`, based on `hf-to-mammoth-api` (PR #160).
 Sources: `config.json` and `tokenizer.json` of `Qwen/Qwen3.5-0.8B-Base`, and
 `transformers/models/qwen3_5/modeling_qwen3_5.py` (transformers 5.25.1).
 
@@ -139,6 +139,19 @@ Done so far:
   fp32 (fp32 for bf16/fp32 models, unchanged; fp64 stays fp64). Tests: cached incremental logits ==
   full forward (also after a multi-token prefix), greedy and beam search identical with and without
   the cache.
+
+- Step 6: `from_hf/qwen3_5/convert_qwen3_5.py` (`convert(..., decoder_only=)`), registered in
+  `import_hf.CONVERTERS` as `qwen3_5` / `qwen3_5_text`; reuses the Gemma3 converters' task setup.
+  `tests/test_qwen3_5_conversion.py` against the real Qwen3.5-0.8B-Base: fp32 logits match transformers
+  in both layouts (max abs diff 8.9e-5; bf16: 0.47, argmax identical), `<s>` input row = `<|endoftext|>`'s,
+  output projection = HF `lm_head`, and a saved checkpoint rebuilt from its frame options gives identical
+  logits (the test fails if e.g. `dec_rotary_dim` is lost on reload). Notes:
+  - transformers' `Qwen3_5TextConfig` has no `attn_output_gate` field (config.json does); its attention
+    always gates, so the converter always sets `dec_attn_output_gate`.
+  - Only the pattern "full attention every N layers" is accepted; any other `layer_types` is an error.
+  - Greedy decoding with `mammoth_translate` on the reloaded checkpoint ends at once, as HF does after
+    `<|endoftext|>` with no prompt. Scoring with `--tgt` crashes for every model (pre-existing:
+    `Translator._score_target` passes the time-major `[T, B, 1]` target to the batch-first decoder).
 
 - Not supported for hybrid models (deferred): LiteRT export (`litert/wrapper.py` reads `block.self_attn`),
   HF export (`to_hf/native_transformer.py`), `utils/flops.py` estimates.

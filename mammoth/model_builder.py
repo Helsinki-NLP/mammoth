@@ -134,6 +134,10 @@ def build_xcoder(
     global_rope_theta = getattr(model_opts, f'{prefix}_global_rope_theta', None)
     local_rope_theta = getattr(model_opts, f'{prefix}_local_rope_theta', None)
     embed_scale = dim ** 0.5 if getattr(model_opts, f'{prefix}_scaled_embeddings', False) else None
+    # Qwen3.5 extensions (no-ops unless set): rotate only the first rotary_dim dims of each head
+    # (partial RoPE), and gate the self-attention output (DecoderBlock only).
+    rotary_dim = getattr(model_opts, f'{prefix}_rotary_dim', None)
+    attn_output_gate = getattr(model_opts, f'{prefix}_attn_output_gate', False)
     # RMSNorm epsilon: None keeps torch's dtype-based default (pre-existing
     # behavior); Gemma3 requires the fixed 1e-6 from its config (see
     # DecoderBlock's norm_eps docstring for why this isn't just cosmetic).
@@ -183,7 +187,7 @@ def build_xcoder(
         layer_rotary_emb = None
         if blocks_own_their_rotary:
             theta = global_rope_theta if is_global_layer else local_rope_theta
-            layer_rotary_emb = RotaryEmbedding(dim_head, base=theta)
+            layer_rotary_emb = RotaryEmbedding(dim_head, base=theta, rotary_dim=rotary_dim)
 
         return DecoderBlock(
             dim=dim, heads=heads, dim_head=dim_head, ff_mult=ff_mult,
@@ -191,7 +195,7 @@ def build_xcoder(
             norm_eps=norm_eps, kv_heads=kv_heads, qk_norm=qk_norm, attn_scale=attn_scale,
             sandwich_norm=sandwich_norm, sliding_window=layer_sliding_window,
             rotary_emb=layer_rotary_emb, context_dim=context_dim,
-            use_cross_attn=not decoder_only,
+            use_cross_attn=not decoder_only, attn_output_gate=attn_output_gate,
         )
 
     # 1. Build one TransformerStack per (layer_stack_index, xcoder_id)
@@ -267,7 +271,8 @@ def build_xcoder(
             nn.RMSNorm(dim, eps=norm_eps) if use_post_emb_norm and not per_language_norm else nn.Identity()
         )
         per_component_rotary_embs[component_key] = (
-            RotaryEmbedding(dim_head, base=rope_theta) if (use_rotary and not blocks_own_their_rotary) else None
+            RotaryEmbedding(dim_head, base=rope_theta, rotary_dim=rotary_dim)
+            if (use_rotary and not blocks_own_their_rotary) else None
         )
         if not return_only_embed:
             per_component_to_logits[component_key] = nn.Linear(dim, vocab_size, bias=False)

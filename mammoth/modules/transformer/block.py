@@ -63,8 +63,9 @@ class DecoderBlock(nn.Module):
       Gemma3's dual RoPE, where local/sliding layers use a different theta
       than global/full-attention layers) instead of relying on the rotary
       tuple computed once per stack and shared across all blocks.
-    - `kv_heads` / `qk_norm` / `attn_scale`: forwarded to the self-attn
-      MultiHeadAttention (see attention.py).
+    - `kv_heads` / `qk_norm` / `attn_scale` / `attn_output_gate`: forwarded to the
+      self-attn MultiHeadAttention (see attention.py; `attn_output_gate` maps to its
+      `output_gate`, Qwen3.5's gated attention).
     - `context_dim`: lets cross-attn's K/V project from a different feature
       size than this block's own `dim` (e.g. encoder dim != decoder dim),
       instead of requiring them to match.
@@ -104,13 +105,14 @@ class DecoderBlock(nn.Module):
         rotary_emb: Optional[RotaryEmbedding] = None,
         context_dim: Optional[int] = None,
         use_cross_attn: bool = True,
+        attn_output_gate: bool = False,
     ):
         super().__init__()
         self.norm1 = nn.RMSNorm(dim, eps=norm_eps, elementwise_affine=True)
         self.self_attn = MultiHeadAttention(
             dim, heads, dim_head=dim_head, attn_dropout=attn_dropout, causal=True,
             kv_heads=kv_heads, qk_norm=qk_norm, qk_norm_eps=norm_eps if norm_eps is not None else 1e-6,
-            attn_scale=attn_scale,
+            attn_scale=attn_scale, output_gate=attn_output_gate,
         )
         self.use_cross_attn = use_cross_attn
         if use_cross_attn:

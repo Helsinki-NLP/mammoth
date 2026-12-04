@@ -1,8 +1,17 @@
-Hugging Face export
-===================
+Hugging Face integration
+========================
 
 Export a Mammoth checkpoint to Hugging Face format and load the result
-(see :doc:`exporting_to_huggingface`).
+(see :doc:`exporting_to_huggingface`), or import a pretrained Hugging Face
+model into Mammoth (see :doc:`importing_from_huggingface`).
+
+Import
+------
+
+.. autofunction:: mammoth.hf_integration.from_hf.import_hf.convert_hf_to_mammoth
+
+.. autodata:: mammoth.hf_integration.from_hf.import_hf.SUPPORTED_MODEL_TYPES
+    :no-value:
 
 Export
 ------

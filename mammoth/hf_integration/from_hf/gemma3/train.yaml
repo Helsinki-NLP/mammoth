@@ -1,4 +1,26 @@
-# Task Configuration - Single language pair
+# Fine-tune a converted Gemma3-270M as a Mammoth encoder-decoder model (deu -> deu text prediction).
+#
+# Step 1: convert. The model architecture comes from the converted checkpoint, not from this file:
+# with train_from, mammoth_train rebuilds the model from the checkpoint frame and ignores model
+# options here (layers, dims, heads, sliding window, RoPE, dropout). The encoder size (12 layers,
+# 768 dim) and the task's languages and groups are therefore chosen at conversion time:
+#
+#   mammoth_import_hf --model google/gemma-3-270m \
+#       --output /scratch/project_462000964/members/wangchao/training/22apr26/gemma3/converted/model \
+#       --src-lang deu --tgt-lang deu --encoder-group deu --decoder-group deu \
+#       --enc-layers 12 --enc-model-dim 768
+#
+# Step 2: mammoth_train -config train.yaml
+#
+# See docs/source/importing_from_huggingface.md.
+
+train_from: /scratch/project_462000964/members/wangchao/training/22apr26/gemma3/converted/model_step_0_frame.pt
+# The converter saves an optimizer state; start a fresh optimizer and LR schedule at step 1.
+reset_optim: all
+
+# ============================================================================
+# Task. src/tgt languages and sharing groups must match the conversion flags above.
+# ============================================================================
 tasks:
   predict_deu-deu:
     src_tgt: "deu-deu"
@@ -13,197 +35,67 @@ tasks:
     path_valid_src: /scratch/project_462000964/MARMoT/data/multisynt/textpredict/dev/len1024/nemotron-cc-english-run1-train-49-tail2000.deu1.gz
     path_valid_tgt: /scratch/project_462000964/MARMoT/data/multisynt/textpredict/dev/len1024/nemotron-cc-english-run1-train-49-tail2000.deu2.gz
 
+# Still required: the task setup reads them (one entry per layer stack) before the checkpoint is
+# loaded. Keep them equal to the converted model: --enc-layers, and Gemma3's 18 layers.
+enc_layers: [12]
+dec_layers: [18]
 
 # ============================================================================
-# Vocabulary Configuration - HuggingFace Tokenizer
+# Vocabulary. With train_from, the tokenizer saved in the checkpoint (Gemma3's) is used; these
+# entries are still required for every language of a task. Point them at the converter's copy.
+# Do not point them at another tokenizer: the converted embeddings have Gemma3's 262144 rows.
 # ============================================================================
-
 src_vocab:
-   bos: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/bos/32000/tokenizer.json
-   bul: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/bul/32000/tokenizer.json
-   cat: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/cat/32000/tokenizer.json
-   ces: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ces/32000/tokenizer.json
-   dan: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/dan/32000/tokenizer.json
-   deu: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/deu/32000/tokenizer.json
-   ell: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ell/32000/tokenizer.json
-   eng: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/eng/32000/tokenizer.json
-   est: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/est/32000/tokenizer.json
-   eus: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/eus/32000/tokenizer.json
-   fin: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/fin/32000/tokenizer.json
-   fra: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/fra/32000/tokenizer.json
-   gle: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/gle/32000/tokenizer.json
-   glg: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/glg/32000/tokenizer.json
-   hrv: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/hrv/32000/tokenizer.json
-   hun: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/hun/32000/tokenizer.json
-   isl: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/isl/32000/tokenizer.json
-   ita: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ita/32000/tokenizer.json
-   kat: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/kat/32000/tokenizer.json
-   lav: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/lav/32000/tokenizer.json
-   lit: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/lit/32000/tokenizer.json
-   mkd: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/mkd/32000/tokenizer.json
-   mlt: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/mlt/32000/tokenizer.json
-   nld: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/nld/32000/tokenizer.json
-   nno: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/nno/32000/tokenizer.json
-   nob: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/nob/32000/tokenizer.json
-   pol: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/pol/32000/tokenizer.json
-   por: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/por/32000/tokenizer.json
-   ron: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ron/32000/tokenizer.json
-   slk: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/slk/32000/tokenizer.json
-   slv: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/slv/32000/tokenizer.json
-   spa: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/spa/32000/tokenizer.json
-   sqi: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/sqi/32000/tokenizer.json
-   srp_Cyrl: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/srp_Cyrl/32000/tokenizer.json
-   swe: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/swe/32000/tokenizer.json
-   tur: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/tur/32000/tokenizer.json
-   ukr: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ukr/32000/tokenizer.json
-
+  deu: /scratch/project_462000964/members/wangchao/training/22apr26/gemma3/converted/converted_vocab.json
 tgt_vocab:
-   bos: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/bos/32000/tokenizer.json
-   bul: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/bul/32000/tokenizer.json
-   cat: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/cat/32000/tokenizer.json
-   ces: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ces/32000/tokenizer.json
-   dan: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/dan/32000/tokenizer.json
-   deu: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/deu/32000/tokenizer.json
-   ell: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ell/32000/tokenizer.json
-   eng: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/eng/32000/tokenizer.json
-   est: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/est/32000/tokenizer.json
-   eus: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/eus/32000/tokenizer.json
-   fin: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/fin/32000/tokenizer.json
-   fra: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/fra/32000/tokenizer.json
-   gle: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/gle/32000/tokenizer.json
-   glg: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/glg/32000/tokenizer.json
-   hrv: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/hrv/32000/tokenizer.json
-   hun: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/hun/32000/tokenizer.json
-   isl: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/isl/32000/tokenizer.json
-   ita: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ita/32000/tokenizer.json
-   kat: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/kat/32000/tokenizer.json
-   lav: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/lav/32000/tokenizer.json
-   lit: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/lit/32000/tokenizer.json
-   mkd: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/mkd/32000/tokenizer.json
-   mlt: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/mlt/32000/tokenizer.json
-   nld: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/nld/32000/tokenizer.json
-   nno: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/nno/32000/tokenizer.json
-   nob: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/nob/32000/tokenizer.json
-   pol: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/pol/32000/tokenizer.json
-   por: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/por/32000/tokenizer.json
-   ron: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ron/32000/tokenizer.json
-   slk: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/slk/32000/tokenizer.json
-   slv: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/slv/32000/tokenizer.json
-   spa: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/spa/32000/tokenizer.json
-   sqi: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/sqi/32000/tokenizer.json
-   srp_Cyrl: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/srp_Cyrl/32000/tokenizer.json
-   swe: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/swe/32000/tokenizer.json
-   tur: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/tur/32000/tokenizer.json
-   ukr: /scratch/project_462000964/MARMoT/tokenizer/tatoeba_hplt_multisynt/ukr/32000/tokenizer.json
+  deu: /scratch/project_462000964/members/wangchao/training/22apr26/gemma3/converted/converted_vocab.json
 
-
+# ============================================================================
+# Length filtering (filtertoolong transform), in tokens
+# ============================================================================
 src_seq_length_min: 1
 tgt_seq_length_min: 1
 src_seq_length_max: 512
-tgt_seq_length_max: 1024
-max_length: 1024
-
-# ============================================================================
-# Denoising Transform Parameters (BART-style)
-# ============================================================================
-# denoising_objective: bart
-# mask_ratio: 0.15              # Fraction of tokens to mask
-# mask_length: span-poisson     # Span masking with Poisson distribution
-# poisson_lambda: 3.0           # Average span length
-# replace_length: 1             # Replace span with single mask token
-
-# ============================================================================
-# Model Architecture
-# ============================================================================
-model_dtype: bf16
-enc_layers: [12]
-dec_layers: [18]                     # num_hidden_layers
-
-
-enc_model_dim: 768                   # encoder hidden dim (custom, not from HF)
-dec_model_dim: 640                   # hidden_size from config.json
-
-# Sliding window attention (Gemma3-style dual RoPE)
-dec_sliding_window: 512              # sliding_window
-dec_global_attn_every_n_layers: 6   # _sliding_window_pattern (full attn at layers 5,11,17)
-dec_global_rope_theta: 1000000.0    # rope_theta
-dec_local_rope_theta: 10000.0       # rope_local_base_freq
-enc_sliding_window: -1              # full attention for encoder
-
-# ============================================================================
-# x-transformers Options
-# ============================================================================
-x_transformers_opts:
-  attn_flash: true
-  use_abs_pos_emb: false 
-
-  # --- Decoder: mirrors Gemma3 exactly ---
-  dec_heads: 4                       # num_attention_heads
-  dec_attn_dim_head: 256             # head_dim
-  dec_attn_dropout: 0.0
-  dec_attn_qk_norm: true             # QK normalization
-  dec_attn_qk_norm_dim_scale: true   # learnable per-element scale
-  dec_attn_kv_heads: 1               # num_key_value_heads (MQA)
-  dec_ff_mult: 3.2                   # intermediate_size / hidden_size = 2048 / 640
-  dec_ff_dropout: 0.0
-  dec_ff_glu: true                   # GeGLU activation
-  dec_ff_no_bias: true
-  dec_rotary_pos_emb: true
-  dec_use_rmsnorm: true
-  dec_sandwich_norm: true            # pre+post norm per layer (Gemma3)
-  dec_post_emb_norm: false
-  dec_scaled_embeddings: true        # multiply embeddings by sqrt(hidden_size)
-  dec_max_seq_len: 32768             # max_position_embeddings
-  dec_cross_attn_dim_context: 768    # must equal enc_model_dim
-
-  # --- Encoder: standard transformer (not from HF config) ---
-  enc_heads: 8
-  enc_attn_dim_head: 96 # enc_model_dim // enc_heads 
-  enc_ff_mult: 4.0
-  enc_ff_glu: true
-  enc_ff_no_bias: true
-  enc_rotary_pos_emb: true
-  enc_post_emb_norm: true
-  enc_scaled_embeddings: false
-  enc_max_seq_len: 512
+tgt_seq_length_max: 512
 
 
 # ============================================================================
-# Training Configuration
+# Batching and validation
 # ============================================================================
 train_steps: 60000
-accum_count: [4]
-lookahead_minibatches: 4                    # Gradient accumulation (effective batch = 4 * 32 = 128)
-batch_size: 16384                        # Per-GPU batch size
-batch_type: tokens                    # Batch by sentences
+batch_type: tokens
+batch_size: 16384                    # tokens per GPU per minibatch
+accum_count: [4]                     # gradient accumulation: 4 minibatches per update
+lookahead_minibatches: 4
 queue_size: 80
-normalization: tokens                # Normalize gradients by token count
-valid_batch_size: 16                 # Validation batch size
-valid_steps: 12000                    # Validation frequency
-valid_metrics: [bleu,chrf]                # Validation metrics
+normalization: tokens                # normalize the loss by the number of tokens
+valid_batch_size: 16
+valid_steps: 12000
+valid_metrics: [bleu, chrf]
+valid_max_length: 256
 
+# ============================================================================
+# Checkpoints
+# ============================================================================
+save_model: /scratch/project_462000964/members/wangchao/training/22apr26/gemma3/model/
 save_strategy: best_and_last
 metric_for_best_model: mean_chrf
-keep_checkpoint: 3                   # Keep last 5 checkpoints
+keep_checkpoint: 3
 
 # ============================================================================
-# Optimizer Settings - AdamW with warmup
+# Optimizer: AdamW, linear warmup then linear decay to 0.1% of the peak at train_steps
 # ============================================================================
 optim: adamw
-learning_rate: 8e-4              # Peak learning rate
+learning_rate: 1e-5
 adam_beta1: 0.9
 adam_beta2: 0.999
-weight_decay: 0.01                   # Weight decay for regularization
-max_grad_norm: 1.0                   # Gradient clipping
-
-# Learning rate scheduling
-warmup_steps: 6000                   
-decay_method: linear_warmup          # Linear warmup + cosine decay
-learning_rate_decay: 1.0             # Full decay after warmup
-start_decay_steps: 30000              # Start decay after warmup
+weight_decay: 0.01
+max_grad_norm: 1.0
+decay_method: linear_warmup
+warmup_steps: 6000
 
 # ============================================================================
-# Distributed Training (Single GPU)
+# Distributed training (single GPU)
 # ============================================================================
 world_size: 1
 gpu_ranks: [0]
@@ -211,20 +103,11 @@ node_rank: 0
 task_distribution_strategy: weighted_sampling
 
 # ============================================================================
-# Logging and Monitoring
+# Logging
 # ============================================================================
-log_model_structure: false           # Log model structure at startup
-report_every: 100                    # Report every 100 steps
-report_training_accuracy: true       # Report training accuracy
+log_model_structure: false
+report_every: 100
+report_training_accuracy: true
 tensorboard: true
 tensorboard_log_dir: ./tensorboard_logs
-
-# ============================================================================
-# Miscellaneous
-# ============================================================================
-seed: 42                             # Random seed
-reset_optim: all                     # Continue training steps and the optimizer state
-
-
-# Model saving
-save_model: /scratch/project_462000964/members/wangchao/training/22apr26/gemma3/model/
+seed: 42

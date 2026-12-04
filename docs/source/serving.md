@@ -6,19 +6,19 @@ Think of a Mammoth model as a shelf of parts: language embeddings, encoder and d
 
 ## Install
 
-The server is an optional extra of the `mammoth-nlp` package (it adds FastAPI and uvicorn):
+The server is part of the `mammoth-nlp` package:
 
 ```bash
-pip install 'mammoth-nlp[server]'
+pip install mammoth-nlp
 ```
 
 Or run it without installing anything permanently, using [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uvx --from 'mammoth-nlp[server]' mammoth_serve --model <model>
+uvx --from mammoth-nlp mammoth_serve --model <model>
 ```
 
-To pin a version, write `'mammoth-nlp[server]==<version>'`.
+To pin a version, write `'mammoth-nlp==<version>'`.
 
 ## Start the server
 
@@ -83,7 +83,7 @@ With `--src`, `mammoth_serve` translates a file and exits instead of starting th
 mammoth_serve --model path/to/checkpoint_dir --tasks eng-spa --src test.eng.gz --output test.spa
 ```
 
-A `.gz` file is read (or, for `--output`, written) as gzip; `-` means standard input. Without `--output` the translations go to standard output, and progress goes to standard error. The other options (`--device`, `--dtype`, `--num-beams`, …) apply as for the server; the server extra is not needed.
+A `.gz` file is read (or, for `--output`, written) as gzip; `-` means standard input. Without `--output` the translations go to standard output, and progress goes to standard error. The other options (`--device`, `--dtype`, `--num-beams`, …) apply as for the server.
 
 ## The web page
 

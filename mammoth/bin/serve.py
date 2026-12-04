@@ -162,11 +162,8 @@ def main(argv=None):
             parser.error(str(e))
         translate_file(engine, args.tasks.strip(), args.src, args.output)
         return
-    try:
-        import uvicorn
-        from mammoth.serving.app import create_app
-    except ImportError:
-        parser.error("mammoth_serve needs the server extras: pip install 'mammoth-nlp[server]'")
+    import uvicorn
+    from mammoth.serving.app import create_app
     try:
         engine = build_engine(args)
     except (ValueError, FileNotFoundError) as e:

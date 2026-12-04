@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **The translation server is part of the base install.** `pip install mammoth-nlp` now includes
+  FastAPI and uvicorn, so `mammoth_serve` works without extras. The `server` extra is kept as an
+  empty alias: `pip install 'mammoth-nlp[server]'` still works.
+
 ## 0.3.0 (2026-12-04)
 
 The first stable release since 0.2.1. MAMMOTH now runs on a native PyTorch transformer, exports

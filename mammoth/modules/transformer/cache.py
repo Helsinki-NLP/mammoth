@@ -4,6 +4,8 @@ from typing import Optional
 import torch
 from torch import Tensor
 
+from .linear_attention import LinearAttnState
+
 
 @dataclass
 class LayerCache:
@@ -11,6 +13,7 @@ class LayerCache:
     self_v:  Optional[Tensor] = None
     cross_k: Optional[Tensor] = None  # constant after first decode step
     cross_v: Optional[Tensor] = None
+    linear:  Optional[LinearAttnState] = None  # linear-attention (GatedDeltaNet) layers instead of self_k/v
 
 
 class KVCache:
@@ -25,9 +28,20 @@ class KVCache:
         for layer in self.layers:
             if layer.self_k is not None:
                 return layer.self_k.size(0)
+            if layer.linear is not None:
+                return layer.linear.recurrent.size(0)
             if layer.cross_k is not None:
                 return layer.cross_k.size(0)
         return None
+
+    @property
+    def past_len(self) -> int:
+        """Number of target tokens already processed, from the first layer with self-attention K/V
+        (linear-attention layers keep a fixed-size state instead)."""
+        for layer in self.layers:
+            if layer.self_k is not None:
+                return layer.self_k.size(2)
+        return 0
 
     def reorder_beams(self, beam_indices: Tensor, reorder_cross: bool = True) -> None:
         """Reorder cache tensors in-place. Called by decode_strategy.py.
@@ -40,6 +54,8 @@ class KVCache:
             if layer.self_k is not None:
                 layer.self_k = layer.self_k[beam_indices]
                 layer.self_v = layer.self_v[beam_indices]
+            if layer.linear is not None:
+                layer.linear = layer.linear.index_select(beam_indices)
             if reorder_cross and layer.cross_k is not None:
                 layer.cross_k = layer.cross_k[beam_indices]
                 layer.cross_v = layer.cross_v[beam_indices]

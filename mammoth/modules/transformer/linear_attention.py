@@ -34,7 +34,7 @@ IMPLS = ("auto", "fla", "torch")
 @dataclass
 class LinearAttnState:
     conv: Tensor       # (batch, conv_channels, conv_kernel - 1): the last inputs of the convolution
-    recurrent: Tensor  # (batch, value_heads, key_dim_head, value_dim_head), fp32: the running memory
+    recurrent: Tensor  # (batch, value_heads, key_dim_head, value_dim_head), >= fp32: the running memory
 
     def index_select(self, index: Tensor) -> "LinearAttnState":
         """Pick batch rows, e.g. to reorder beams."""
@@ -73,17 +73,23 @@ def select_impl(impl: str, on_gpu: bool, fla_available: bool) -> str:
     return "torch"
 
 
+def compute_dtype(dtype: torch.dtype) -> torch.dtype:
+    """The delta rule runs in at least fp32 (fp32 for bf16/fp16/fp32 models, as in transformers)."""
+    return torch.promote_types(dtype, torch.float32)
+
+
 def _l2norm(x: Tensor, eps: float = 1e-6) -> Tensor:
     return x * torch.rsqrt((x * x).sum(dim=-1, keepdim=True) + eps)
 
 
 def _prepare(q, k, v, beta, g):
-    """To fp32, (batch, heads, seq, dim); share each q/k head across value heads; normalize q, k."""
+    """To the compute dtype, (batch, heads, seq, dim); share each q/k head across value heads; normalize q, k."""
     num_k_heads, num_v_heads = k.shape[2], v.shape[2]
     if num_k_heads != num_v_heads:
         q = q.repeat_interleave(num_v_heads // num_k_heads, dim=2)
         k = k.repeat_interleave(num_v_heads // num_k_heads, dim=2)
-    q, k, v, beta, g = [x.transpose(1, 2).to(torch.float32).contiguous() for x in (q, k, v, beta, g)]
+    dtype = compute_dtype(v.dtype)
+    q, k, v, beta, g = [x.transpose(1, 2).to(dtype).contiguous() for x in (q, k, v, beta, g)]
     q = _l2norm(q)
     k = _l2norm(k)
     q = q * q.shape[-1] ** -0.5
@@ -95,8 +101,8 @@ def torch_recurrent_delta_rule(q, k, v, g, beta, initial_state=None):
     out_dtype = q.dtype
     q, k, v, beta, g = _prepare(q, k, v, beta, g)
     batch, heads, seq_len, k_dim = k.shape
-    state = (torch.zeros(batch, heads, k_dim, v.shape[-1], dtype=torch.float32, device=v.device)
-             if initial_state is None else initial_state.to(torch.float32))
+    state = (torch.zeros(batch, heads, k_dim, v.shape[-1], dtype=v.dtype, device=v.device)
+             if initial_state is None else initial_state.to(v.dtype))
     outs = []
     for t in range(seq_len):
         state = state * g[:, :, t].exp()[..., None, None]
@@ -136,8 +142,8 @@ def torch_chunk_delta_rule(q, k, v, g, beta, initial_state=None, chunk_size: int
     k_cum_decay = torch.linalg.solve_triangular(
         ut_system, k_beta * cum_g.exp().unsqueeze(-1), upper=False, unitriangular=True)
 
-    state = (torch.zeros(batch, heads, k_dim, v_dim, dtype=torch.float32, device=v.device)
-             if initial_state is None else initial_state.to(torch.float32))
+    state = (torch.zeros(batch, heads, k_dim, v_dim, dtype=v.dtype, device=v.device)
+             if initial_state is None else initial_state.to(v.dtype))
     q = q * cum_g.exp().unsqueeze(-1)
     k = k * (cum_g[..., -1:] - cum_g).exp().unsqueeze(-1)
     chunk_decay = cum_g[..., -1].exp()[..., None, None]
@@ -168,11 +174,11 @@ class GatedRMSNorm(nn.Module):
         self.eps = eps
 
     def forward(self, x: Tensor, gate: Tensor) -> Tensor:
-        dtype = x.dtype
-        x = x.to(torch.float32)
+        dtype, work = x.dtype, compute_dtype(x.dtype)
+        x = x.to(work)
         x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
         x = self.weight * x.to(dtype)
-        return (x * F.silu(gate.to(torch.float32))).to(dtype)
+        return (x * F.silu(gate.to(work))).to(dtype)
 
 
 class GatedDeltaNet(nn.Module):
@@ -239,7 +245,8 @@ class GatedDeltaNet(nn.Module):
         k = k.reshape(batch, seq_len, self.key_heads, self.key_dim_head)
         v = v.reshape(batch, seq_len, self.value_heads, self.value_dim_head)
         beta = self.to_beta(x).sigmoid()
-        g = -self.A_log.float().exp() * F.softplus(self.to_decay(x).float() + self.dt_bias)
+        work = compute_dtype(x.dtype)
+        g = -self.A_log.to(work).exp() * F.softplus(self.to_decay(x).to(work) + self.dt_bias)
 
         initial = None if state is None else state.recurrent
         impl = select_impl(self.impl, on_gpu=x.is_cuda, fla_available=fla_available())

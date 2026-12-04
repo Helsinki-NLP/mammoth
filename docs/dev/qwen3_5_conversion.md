@@ -1,6 +1,6 @@
 # Qwen3.5-0.8B-Base → Mammoth conversion: gap analysis and plan
 
-**Status (2026-12-04): steps 1–3 done (tokenizer, partial RoPE + output gate, GatedDeltaNet module); next: step 4.** Branch `qwen3.5-import`, based on `hf-to-mammoth-api` (PR #160).
+**Status (2026-12-04): steps 1–5 done (tokenizer, partial RoPE + output gate, GatedDeltaNet module, hybrid stacks, cached decoding); next: step 6 (converter).** Branch `qwen3.5-import`, based on `hf-to-mammoth-api` (PR #160).
 Sources: `config.json` and `tokenizer.json` of `Qwen/Qwen3.5-0.8B-Base`, and
 `transformers/models/qwen3_5/modeling_qwen3_5.py` (transformers 5.25.1).
 
@@ -124,6 +124,24 @@ Done so far:
   (in_proj_b), `to_decay` (in_proj_a), `conv` (conv1d), `dt_bias`, `A_log`, `out_norm.weight`
   (norm.weight, plain w), `to_out` (out_proj). **The `fla` path is untested**: needs a GPU with
   flash-linear-attention (LUMI); add a GPU test comparing `impl="fla"` with `impl="torch"` there.
+- Step 4: `DecoderBlock(linear_attn=...)` builds a GatedDeltaNet instead of `self_attn` (which is
+  then None); cross-attn, norms and ff unchanged. model_builder opts: `dec_full_attn_every_n_layers`
+  (Qwen3.5: 4; full attention when `(i + 1) % N == 0`), `dec_linear_attn_key_heads`,
+  `dec_linear_attn_value_heads`, `dec_linear_attn_key_dim_head`, `dec_linear_attn_value_dim_head`,
+  `dec_linear_attn_conv_kernel` (default 4), `dec_linear_attn_impl` (default auto). Cannot be combined
+  with `dec_sliding_window`. `tests/test_hybrid_decoder.py`: whole blocks match
+  `Qwen3_5DecoderLayer` for both layer types; state_dict round trip.
+
+- Step 5: `LayerCache.linear` holds each linear layer's `LinearAttnState`; `KVCache.reorder_beams`
+  and `batch_size` handle it; `KVCache.past_len` counts processed tokens from the first layer with
+  self-attention K/V (layer 0 is linear in Qwen3.5; the old layer-0 rule gave every new token
+  position 0, which `tests/test_hybrid_decoding.py` catches). The delta rule now computes in at least
+  fp32 (fp32 for bf16/fp32 models, unchanged; fp64 stays fp64). Tests: cached incremental logits ==
+  full forward (also after a multi-token prefix), greedy and beam search identical with and without
+  the cache.
+
+- Not supported for hybrid models (deferred): LiteRT export (`litert/wrapper.py` reads `block.self_attn`),
+  HF export (`to_hf/native_transformer.py`), `utils/flops.py` estimates.
 
 
 1. Converter tokenizer: marker renaming (decision 1) and vocabulary size, with a test like

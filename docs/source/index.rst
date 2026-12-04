@@ -36,6 +36,7 @@ Contents
       freezing_components.md
       counting_parameters.md
       exporting_to_huggingface.md
+      importing_from_huggingface.md
       serving.md
 
 .. toctree::
@@ -48,6 +49,7 @@ Contents
       options/serve.rst
       options/build_vocab.rst
       options/export_hf.rst
+      options/import_hf.rst
       options/upload.rst
       options/download.rst
       CHANGELOG.md

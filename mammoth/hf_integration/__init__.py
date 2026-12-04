@@ -9,13 +9,11 @@ Structure:
 
 Quick Start:
 
-    # Convert HF model to MAMMOTH
+    # Convert a HF model to MAMMOTH (CLI: mammoth_import_hf)
     from mammoth.hf_integration.from_hf import convert_hf_to_mammoth
-    convert_hf_to_mammoth("facebook/bart-base", "./models/mammoth_bart")
+    convert_hf_to_mammoth("google/gemma-3-270m", "./models/gemma3/model")
 
-    # Convert MAMMOTH model to HF
-    from mammoth.hf_integration.to_hf import convert_mammoth_to_hf_custom
-    convert_mammoth_to_hf_custom("./checkpoints/my_model", "./hf_model")
+    # Convert a MAMMOTH model to HF: CLI mammoth_export_hf
 """
 
 # Legacy compatibility - keep AutoModel registration for to_hf functionality

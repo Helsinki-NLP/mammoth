@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+### New
+
+- **Hugging Face import.** `mammoth_import_hf` and `convert_hf_to_mammoth()`
+  (`mammoth.hf_integration.from_hf`) convert a pretrained Hugging Face model (a Hub id or a local
+  directory) into a Mammoth checkpoint, as an encoder-decoder model (default) or decoder-only.
+  Supported: text-only Gemma3. See *Importing from Hugging Face* in the docs.
+- The decoder-only Gemma3 converter now also saves the tokenizer as `converted_vocab.json`.
+
+### Fixes
+
+- Gemma3 conversion: Mammoth now starts and ends sentences with Gemma3's own markers (`<bos>`,
+  `<eos>`). Before, it used the ordinary text tokens named `<s>` / `</s>`, which made a converted
+  model start fine-tuning from a much worse loss (12.1 instead of 4.9 on a test sentence).
+  Re-convert models converted before this fix.
+
 ## 0.3.0 (2026-12-04)
 
 The first stable release since 0.2.1. MAMMOTH now runs on a native PyTorch transformer, exports

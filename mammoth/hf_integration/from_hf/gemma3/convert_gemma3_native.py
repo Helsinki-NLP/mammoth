@@ -29,22 +29,20 @@ Usage:
     python convert_gemma3_native.py <hf_model_path> <save_path>
 """
 import argparse
-import json
 import os
 import shutil
 import sys
-import tempfile
 from argparse import Namespace
 
 import torch
 
 REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../.."))
 sys.path.insert(0, REPO_ROOT)
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from transformers import AutoConfig, AutoModelForCausalLM  # noqa: E402
 
-from gemma3_rope import get_gemma3_rope_thetas  # noqa: E402
+from mammoth.hf_integration.from_hf.gemma3.gemma3_rope import get_gemma3_rope_thetas  # noqa: E402
+from mammoth.hf_integration.from_hf.gemma3.tokenizer import prepare_text_only_tokenizer  # noqa: E402
 
 from mammoth.distributed.contexts import DeviceContextEnum, WorldContext  # noqa: E402
 from mammoth.distributed.tasks import (  # noqa: E402
@@ -148,32 +146,6 @@ def build_model_opts(config, enc_layers=1, enc_model_dim=64, dtype="bf16"):
     opts.adagrad_accumulator_init = 0.0
     opts.gpu_ranks = []
     return opts
-
-
-def prepare_text_only_tokenizer(hf_model_path, vocab_size):
-    """
-    Gemma3's tokenizer.json (this is the multimodal Gemma3 tokenizer, shared
-    across text/vision variants) includes a `<image_soft_token>` added token
-    at id `vocab_size` (262144 for gemma3_270m), one past the text model's
-    embedding matrix (262144 rows, ids 0..262143). Strip any vocab/added
-    tokens at or beyond `vocab_size` so HFTokenizerVocab's length matches the
-    actual embedding size, and write the result to a temp file.
-    """
-    src_path = os.path.join(hf_model_path, "tokenizer.json")
-    with open(src_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-
-    vocab = data["model"]["vocab"]
-    for token in [tok for tok, idx in vocab.items() if idx >= vocab_size]:
-        del vocab[token]
-    if "added_tokens" in data:
-        data["added_tokens"] = [t for t in data["added_tokens"] if t["id"] < vocab_size]
-
-    tmp_dir = tempfile.mkdtemp(prefix="mammoth_gemma3_tokenizer_")
-    tmp_path = os.path.join(tmp_dir, "tokenizer.json")
-    with open(tmp_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, ensure_ascii=False)
-    return tmp_path
 
 
 def build_vocabs_dict(tokenizer_path, src_lang, tgt_lang):

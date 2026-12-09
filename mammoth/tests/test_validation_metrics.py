@@ -115,6 +115,7 @@ def test_best_model_metric_directions():
     assert BEST_MODEL_METRICS == {
         'mean_bleu': ('bleu', True),
         'mean_chrf': ('chrf', True),
+        'mean_metricx': ('metricx', False),
         'mean_ppl': ('ppl', False),
     }
 

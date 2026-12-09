@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **MetricX validation metric.** `valid_metrics: [metricx]` scores validation translations with
+  [MetricX](https://github.com/google-research/metricx) (an error score from 0 to 25, lower is
+  better) and reports `metricx/<task>` and the mean. `metric_for_best_model: mean_metricx` picks
+  checkpoints by it. `--metricx_model` sets the checkpoint (default
+  `google/metricx-24-hybrid-large-v2p6-bfloat16`; MetricX-23 checkpoints also work). Each GPU that
+  validates loads its own copy and keeps it on CPU between validations. `mammoth.utils.metricx.MetricXScorer`
+  scores lists of translations outside training. Needs HF tokenizers for the source text.
+
 ## 0.3.0 (2026-12-04)
 
 The first stable release since 0.2.1. MAMMOTH now runs on a native PyTorch transformer, exports

@@ -119,7 +119,7 @@ def build_trainer(
     gpu_verbose_level = opts.gpu_verbose_level
 
     best_metric = getattr(opts, 'metric_for_best_model', 'mean_ppl')
-    if best_metric in ('mean_bleu', 'mean_chrf'):
+    if best_metric in ('mean_bleu', 'mean_chrf', 'mean_metricx'):
         needed = best_metric.split('_', 1)[1]
         if needed not in (opts.valid_metrics or []):
             raise ValueError(f"--metric_for_best_model {best_metric} requires '{needed}' in --valid_metrics")
@@ -175,6 +175,9 @@ def build_trainer(
         world_group_sync=world_group_sync,
         flops_config=flops_config,
         report_tflops=getattr(opts, 'report_tflops', True),
+        metricx_model=getattr(opts, 'metricx_model', None),
+        metricx_tokenizer=getattr(opts, 'metricx_tokenizer', None),
+        metricx_batch_size=getattr(opts, 'metricx_batch_size', 8),
     )
     return trainer
 
@@ -235,6 +238,9 @@ class Trainer(object):
         world_group_sync=None,
         flops_config=None,
         report_tflops=True,
+        metricx_model=None,
+        metricx_tokenizer=None,
+        metricx_batch_size=8,
     ):
         # Basic attributes.
         self.model = model
@@ -262,6 +268,10 @@ class Trainer(object):
         self.flops_config = flops_config or {}
         self.report_tflops = report_tflops
         self.valid_metrics = valid_metrics or []
+        self.metricx_model = metricx_model
+        self.metricx_tokenizer = metricx_tokenizer
+        self.metricx_batch_size = metricx_batch_size
+        self._metricx_scorer = None
         self.valid_max_length = valid_max_length
         self.valid_max_batches = valid_max_batches
         self.valid_timeout = valid_timeout
@@ -580,7 +590,9 @@ class Trainer(object):
             self.report_manager.report_end(step)
         return total_stats
 
-    def _compute_validation_metrics(self, predictions_by_direction, references_by_direction, valid_metrics):
+    def _compute_validation_metrics(
+        self, predictions_by_direction, references_by_direction, valid_metrics, sources_by_direction=None
+    ):
         """Compute additional validation metrics like BLEU.
 
         Args:
@@ -590,6 +602,8 @@ class Trainer(object):
                 get independent scores instead of being silently merged.
             references_by_direction: Dict mapping corpus_id to list of references
             valid_metrics: List of metric names to compute
+            sources_by_direction: Dict mapping corpus_id to list of source texts
+                (needed by 'metricx')
 
         Returns:
             Dict of metric names to values
@@ -598,7 +612,6 @@ class Trainer(object):
 
         if not SACREBLEU_AVAILABLE and any(m in valid_metrics for m in ('bleu', 'chrf')):
             logger.warning("sacrebleu not available, skipping BLEU/chrF computation")
-            return metrics
 
         metric_fns = {
             'bleu': sacrebleu.corpus_bleu,
@@ -631,7 +644,52 @@ class Trainer(object):
             if per_task_scores:
                 metrics[name] = sum(per_task_scores) / len(per_task_scores)
 
+        if 'metricx' in valid_metrics:
+            # Segment-level error scores in [0, 25], averaged per task (lower is better).
+            scorer = self._get_metricx_scorer()
+            sources_by_direction = sources_by_direction or {}
+            per_task_scores = []
+            for task_key, preds in predictions_by_direction.items():
+                refs = references_by_direction.get(task_key, [])
+                srcs = sources_by_direction.get(task_key) or [''] * len(preds)
+                if not preds or not refs:
+                    continue
+                try:
+                    seg_scores = scorer.score(preds, references=refs, sources=srcs)
+                except Exception as e:
+                    logger.warning(f"Error computing metricx for {task_key}: {e}")
+                    continue
+                score = sum(seg_scores) / len(seg_scores)
+                metrics[f'metricx/{task_key}'] = score
+                per_task_scores.append(score)
+            if per_task_scores:
+                metrics['metricx'] = sum(per_task_scores) / len(per_task_scores)
+
         return metrics
+
+    def _get_metricx_scorer(self):
+        """Load the MetricX model once, on first use; it lives on CPU between validations."""
+        if self._metricx_scorer is None:
+            from mammoth.utils.metricx import MetricXScorer
+
+            device = f'cuda:{self.device_context.local_rank}' if self.device_context.is_gpu() else 'cpu'
+            logger.info(f"Loading MetricX model {self.metricx_model} on {device}")
+            self._metricx_scorer = MetricXScorer(
+                model_name=self.metricx_model,
+                tokenizer_name=self.metricx_tokenizer,
+                device=device,
+                batch_size=self.metricx_batch_size,
+                offload_to_cpu=True,
+            )
+        return self._metricx_scorer
+
+    def _decode_source(self, batch, b, src_lang):
+        """Source text of example `b` (HF tokenizer vocabs only; '' otherwise)."""
+        src_vocab = self.vocabs_dict.get(('src', src_lang))
+        if not isinstance(src_vocab, HFTokenizerVocab):
+            return ''
+        ids = batch.src.tensor[:, b, 0][batch.src.mask[:, b]].tolist()
+        return src_vocab.decode_tokens(ids, skip_special_tokens=True).strip()
 
     def _generate_predictions_autoregressive(self, batch, metadata, valid_model, decode_timeout=None):
         """Generate predictions using autoregressive decoding (like inference).
@@ -839,7 +897,9 @@ class Trainer(object):
         # Group by corpus_id so tasks sharing a direction still get independent scores
         predictions_by_direction = {}  # {corpus_id: [predictions]}
         references_by_direction = {}   # {corpus_id: [references]}
+        sources_by_direction = {}      # {corpus_id: [sources]}, only for metricx
         compute_metrics = bool(self.valid_metrics)
+        collect_sources = 'metricx' in self.valid_metrics
         if moving_average:
             # swap model params w/ moving average
             # (and keep the original parameters)
@@ -991,8 +1051,13 @@ class Trainer(object):
                                     if task_key not in predictions_by_direction:
                                         predictions_by_direction[task_key] = []
                                         references_by_direction[task_key] = []
+                                        sources_by_direction[task_key] = []
                                     predictions_by_direction[task_key].append(pred_text)
                                     references_by_direction[task_key].append(ref_text)
+                                    if collect_sources:
+                                        sources_by_direction[task_key].append(
+                                            self._decode_source(batch, b, metadata.src_lang)
+                                        )
                                 else:
                                     logger.warning(f"[VALIDATION] Empty text after decoding: pred_empty={not pred_text}, ref_empty={not ref_text}")
                             else:
@@ -1010,7 +1075,12 @@ class Trainer(object):
 
         # Compute additional validation metrics
         if compute_metrics and predictions_by_direction:
-            metrics = self._compute_validation_metrics(predictions_by_direction, references_by_direction, self.valid_metrics)
+            metrics = self._compute_validation_metrics(
+                predictions_by_direction,
+                references_by_direction,
+                self.valid_metrics,
+                sources_by_direction=sources_by_direction,
+            )
             if stats is not None:
                 stats.validation_metrics.update(metrics)
 

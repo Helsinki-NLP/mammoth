@@ -545,12 +545,14 @@ def _add_train_general_opts(parser):
         '-metric_for_best_model',
         type=str,
         default='mean_ppl',
-        choices=['mean_bleu', 'mean_chrf', 'mean_ppl'],
+        choices=['mean_bleu', 'mean_chrf', 'mean_metricx', 'mean_ppl'],
         help="Validation metric that picks the best checkpoint and drives early stopping, "
         "averaged over all validated tasks on all devices:\n"
         "  'mean_ppl': mean of per-device perplexity (lower is better)\n"
         "  'mean_bleu' / 'mean_chrf': mean of per-task BLEU / chrF (higher is better; "
-        "requires it in --valid_metrics)",
+        "requires it in --valid_metrics)\n"
+        "  'mean_metricx': mean of per-task MetricX error scores (lower is better; "
+        "requires 'metricx' in --valid_metrics)",
     )
     group.add('--train_steps', '-train_steps', type=int, default=100000, help='Number of training steps')
     group.add('--epochs', '-epochs', type=int, default=0, help='Deprecated epochs see train_steps')
@@ -561,7 +563,30 @@ def _add_train_general_opts(parser):
     group.add('--valid_max_length', '-valid_max_length', type=int, default=None, help='Maximum sequence length during validation.')
     group.add('--valid_at_start', '-valid_at_start', action='store_true', help='Perform validation before training starts')
     group.add('--valid_max_batches', '-valid_max_batches', type=int, default=None, help='Maximum number of batches used for validation.')
-    group.add('--valid_metrics', '-valid_metrics', nargs='*', default=[], help='List of names of additional validation metrics')
+    group.add(
+        '--valid_metrics',
+        '-valid_metrics',
+        nargs='*',
+        default=[],
+        help="Additional validation metrics: 'bleu', 'chrf', 'metricx'. "
+        "'metricx' loads a MetricX model (see --metricx_model) on every GPU that validates.",
+    )
+    group.add(
+        '--metricx_model',
+        '-metricx_model',
+        type=str,
+        default='google/metricx-24-hybrid-large-v2p6-bfloat16',
+        help="MetricX checkpoint (HF hub id or local dir) for --valid_metrics metricx. "
+        "Kept on CPU between validations.",
+    )
+    group.add(
+        '--metricx_tokenizer',
+        '-metricx_tokenizer',
+        type=str,
+        default='google/mt5-xl',
+        help='Tokenizer for --metricx_model (upstream uses google/mt5-xl for all sizes).',
+    )
+    group.add('--metricx_batch_size', '-metricx_batch_size', type=int, default=8, help='Segments per MetricX forward pass.')
     group.add(
         '--early_stopping',
         '-early_stopping',

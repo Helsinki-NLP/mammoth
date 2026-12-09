@@ -20,6 +20,7 @@ from mammoth.utils.parse import ArgumentParser
 BEST_MODEL_METRICS = {
     'mean_bleu': ('bleu', True),
     'mean_chrf': ('chrf', True),
+    'mean_metricx': ('metricx', False),
     'mean_ppl': ('ppl', False),
 }
 DEFAULT_BEST_MODEL_METRIC = 'mean_ppl'

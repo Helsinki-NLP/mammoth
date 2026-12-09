@@ -50,7 +50,7 @@ def test_default_is_mean_ppl(tmp_path):
     assert saver.greater_is_better is False
 
 
-@pytest.mark.parametrize('metric,greater', [('mean_bleu', True), ('mean_chrf', True), ('mean_ppl', False)])
+@pytest.mark.parametrize('metric,greater', [('mean_bleu', True), ('mean_chrf', True), ('mean_metricx', False), ('mean_ppl', False)])
 def test_direction_follows_metric(tmp_path, metric, greater):
     assert _saver(tmp_path, metric).greater_is_better is greater
 
@@ -146,7 +146,7 @@ def test_opts_option_definition():
     opts.train_opts(parser)
     action = parser._option_string_actions['--metric_for_best_model']
     assert action.default == 'mean_ppl'
-    assert set(action.choices) == {'mean_bleu', 'mean_chrf', 'mean_ppl'}
+    assert set(action.choices) == {'mean_bleu', 'mean_chrf', 'mean_metricx', 'mean_ppl'}
     assert '--greater_is_better' not in parser._option_string_actions
 
 

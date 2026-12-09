@@ -11,6 +11,9 @@ that class and reproduces the regression head:
     clamp it to [0, 25].
 
 Input strings and the dropped trailing EOS follow upstream ``predict.py``.
+Upstream's tokenizer (transformers 4.30) also keeps a final ``▁`` piece when
+the text ends in whitespace (e.g. an empty QE hypothesis); newer tokenizers
+drop it, so it is added back here. Without it the scores differ by up to ~3.
 """
 
 from typing import List, Optional, Sequence
@@ -18,6 +21,7 @@ from typing import List, Optional, Sequence
 import torch
 
 SCORE_TOKEN_ID = 250089
+SPACE_PIECE = '▁'
 MIN_SCORE, MAX_SCORE = 0.0, 25.0
 DEFAULT_MODEL = 'google/metricx-24-hybrid-large-v2p6-bfloat16'
 DEFAULT_TOKENIZER = 'google/mt5-xl'
@@ -90,10 +94,16 @@ class MetricXScorer:
 
     def _encode(self, texts: Sequence[str]) -> List[List[int]]:
         # Upstream: truncate to max length, then drop the final (EOS) token.
-        return [
-            list(self.tokenizer(t, max_length=self.max_input_length, truncation=True)['input_ids'][:-1])
-            for t in texts
-        ]
+        space_id = self.tokenizer.convert_tokens_to_ids(SPACE_PIECE)
+        encoded = []
+        for t in texts:
+            ids = list(self.tokenizer(t, max_length=self.max_input_length, truncation=True)['input_ids'][:-1])
+            # Match upstream's tokenizer: a trailing whitespace keeps a final '▁'
+            # piece (unless truncation already filled the input).
+            if t[-1:].isspace() and len(ids) < self.max_input_length - 1:
+                ids.append(space_id)
+            encoded.append(ids)
+        return encoded
 
     @torch.no_grad()
     def _score_batch(self, batch_ids: List[List[int]]) -> List[float]:

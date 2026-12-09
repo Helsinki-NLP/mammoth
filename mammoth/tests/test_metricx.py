@@ -62,6 +62,11 @@ class _FakeTokenizer:
 
     pad_token_id = 0
     eos_token_id = 1
+    space_token_id = 99
+
+    def convert_tokens_to_ids(self, token):
+        assert token == metricx.SPACE_PIECE
+        return self.space_token_id
 
     def __call__(self, text, max_length, truncation=True):
         ids = [2 + min(len(w), 50) for w in text.split()]
@@ -140,6 +145,58 @@ def test_offload_returns_model_to_cpu(tiny_model):
     scorer = _scorer(tiny_model, device='cpu', offload_to_cpu=True)
     scorer.score(['a'], references=['a'], sources=['a'])
     assert next(tiny_model.parameters()).device.type == 'cpu'
+
+
+# ---------------------------------------------------------------------------
+# Trailing whitespace: upstream's tokenizer (transformers 4.30) keeps a final
+# '▁' piece that newer tokenizers drop. Without it, an empty QE hypothesis
+# scored 2.97 instead of upstream's 5.78.
+# ---------------------------------------------------------------------------
+
+def test_trailing_whitespace_keeps_space_piece(tiny_model):
+    scorer = _scorer(tiny_model)
+    tok = _FakeTokenizer()
+    assert scorer._encode(['a b ']) == [[3, 3, tok.space_token_id]]
+    assert scorer._encode(['a b\n']) == [[3, 3, tok.space_token_id]]
+    assert scorer._encode(['a b']) == [[3, 3]]
+
+
+def test_trailing_space_piece_respects_max_length(tiny_model):
+    scorer = _scorer(tiny_model, max_input_length=3)
+    # Truncated to max_length - 1 pieces + EOS, EOS dropped: no room for '▁'.
+    assert scorer._encode(['a b c d ']) == [[3, 3]]
+
+
+# Token ids produced by upstream's tokenizer (google/mt5-xl, transformers 4.30.2),
+# final EOS removed as upstream predict.py does.
+_UPSTREAM_IDS = {
+    'source: a candidate: ': [10219, 267, 259, 262, 259, 53939, 267, 259],
+    'source: a candidate:  ': [10219, 267, 259, 262, 259, 53939, 267, 259],
+    'source: a candidate: b ': [10219, 267, 259, 262, 259, 53939, 267, 330, 259],
+    'source: a candidate:  b': [10219, 267, 259, 262, 259, 53939, 267, 330],
+    'source: a  candidate: b': [10219, 267, 259, 262, 259, 53939, 267, 330],
+    'source: a candidate: b\n': [10219, 267, 259, 262, 259, 53939, 267, 330, 259],
+    'source: a candidate: b\t': [10219, 267, 259, 262, 259, 53939, 267, 330, 259],
+    ' source: a candidate: b': [10219, 267, 259, 262, 259, 53939, 267, 330],
+    'source: a candidate: b reference: c ': [10219, 267, 259, 262, 259, 53939, 267, 330, 33749, 267, 317, 259],
+    'source: a candidate: b reference: ': [10219, 267, 259, 262, 259, 53939, 267, 330, 33749, 267, 259],
+}
+
+
+@pytest.fixture(scope='module')
+def mt5_tokenizer():
+    from transformers import AutoTokenizer
+
+    try:
+        return AutoTokenizer.from_pretrained(metricx.DEFAULT_TOKENIZER, local_files_only=True)
+    except Exception:
+        pytest.skip('google/mt5-xl tokenizer not in the local HF cache')
+
+
+@pytest.mark.parametrize('text', list(_UPSTREAM_IDS))
+def test_encode_matches_upstream_token_ids(tiny_model, mt5_tokenizer, text):
+    scorer = MetricXScorer(model=tiny_model, tokenizer=mt5_tokenizer, version='24')
+    assert scorer._encode([text]) == [_UPSTREAM_IDS[text]]
 
 
 # ---------------------------------------------------------------------------

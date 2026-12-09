@@ -24,9 +24,10 @@ from mammoth.utils.flops import compute_transformer_flops
 from mammoth.distributed.components import Side
 from mammoth.model_builder import resolve_ff_mult
 from mammoth.inputters.vocab import HFTokenizerVocab
+from mammoth.eval import METRICS, Evaluator
 
 try:
-    import sacrebleu
+    import sacrebleu  # noqa: F401  (BLEU/chrF are computed in mammoth.eval)
     SACREBLEU_AVAILABLE = True
 except ImportError:
     SACREBLEU_AVAILABLE = False
@@ -581,7 +582,7 @@ class Trainer(object):
         return total_stats
 
     def _compute_validation_metrics(self, predictions_by_direction, references_by_direction, valid_metrics):
-        """Compute additional validation metrics like BLEU.
+        """Compute validation metrics (BLEU, chrF) with the shared ``mammoth.eval`` code.
 
         Args:
             predictions_by_direction: Dict mapping corpus_id to list of predictions.
@@ -594,43 +595,25 @@ class Trainer(object):
         Returns:
             Dict of metric names to values
         """
-        metrics = {}
-
-        if not SACREBLEU_AVAILABLE and any(m in valid_metrics for m in ('bleu', 'chrf')):
+        names = [m for m in valid_metrics if m in METRICS]  # unknown names are ignored
+        if not SACREBLEU_AVAILABLE and any(m in names for m in ('bleu', 'chrf')):
             logger.warning("sacrebleu not available, skipping BLEU/chrF computation")
-            return metrics
+            return {}
+        if not names:
+            return {}
 
-        metric_fns = {
-            'bleu': sacrebleu.corpus_bleu,
-            'chrf': sacrebleu.corpus_chrf,
-        } if SACREBLEU_AVAILABLE else {}
-
-        for name, fn in metric_fns.items():
-            if name not in valid_metrics:
-                continue
-
-            per_task_scores = []
-            for task_key, preds in predictions_by_direction.items():
-                refs = references_by_direction.get(task_key, [])
-
-                if not preds or not refs:
-                    logger.warning(
-                        f"Skipping {name} for {task_key}: empty predictions or references"
-                    )
-                    continue
-
-                try:
-                    score = fn(preds, [refs]).score
-                    metrics[f'{name}/{task_key}'] = score
-                    per_task_scores.append(score)
-                except Exception as e:
-                    logger.warning(f"Error computing {name} for {task_key}: {e}")
-
-            # Aggregate across tasks so `metric_for_best_model='<name>'` resolves.
-            # Mean is the conventional summary for multilingual eval.
-            if per_task_scores:
-                metrics[name] = sum(per_task_scores) / len(per_task_scores)
-
+        result = Evaluator(metrics=names).score_many(
+            predictions_by_direction,
+            {k: references_by_direction.get(k, []) for k in predictions_by_direction},
+            strict=False,
+        )
+        metrics = {
+            f'{name}/{task_key}': value
+            for task_key, row in result['scores'].items()
+            for name, value in row.items()
+        }
+        # Mean over tasks, so `metric_for_best_model='mean_<name>'` resolves.
+        metrics.update(result['mean'])
         return metrics
 
     def _generate_predictions_autoregressive(self, batch, metadata, valid_model, decode_timeout=None):

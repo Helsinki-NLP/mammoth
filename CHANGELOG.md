@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **`mammoth_eval`.** Scores translation files with BLEU and chrF, for one or several language
+  pairs (one row per pair and the mean), prints the sacrebleu signatures and can write JSON
+  (`--json`). `--bleu-tokenize` sets the BLEU tokenizer (e.g. `zh`, `ja-mecab`). The same code
+  (`mammoth.eval.evaluate` / `Evaluator`) computes the BLEU and chrF validation scores during
+  training. New docs page: *Evaluating Translations*.
+
 ## 0.3.0 (2026-12-04)
 
 The first stable release since 0.2.1. MAMMOTH now runs on a native PyTorch transformer, exports

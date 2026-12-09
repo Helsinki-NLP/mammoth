@@ -59,6 +59,7 @@ setup(
             "mammoth_upload=mammoth.hf_integration.to_hf.push_to_hub:main",
             "mammoth_download=mammoth.hf_integration.to_hf.model_downloader:main",
             "mammoth_serve=mammoth.bin.serve:main",
+            "mammoth_eval=mammoth.bin.eval:main",
         ],
     },
 )

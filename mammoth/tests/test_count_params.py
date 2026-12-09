@@ -82,3 +82,24 @@ def test_cli_unknown_task(ckpt):
     res = subprocess.run([sys.executable, str(SCRIPT), '--checkpoint-dir', str(ckpt), '--task', 'nope'],
                          capture_output=True, text=True)
     assert res.returncode != 0 and 'Unknown task' in res.stderr
+
+
+# ---------------------------------------------------------------------------
+# memory_profiler.bytes_per_param: bf16/fp16 training keeps fp32 master weights
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize('model_dtype,optim,expected', [
+    # param + grad (2+2 for bf16/fp16, 4+4 for fp32) + fp32 master (4, low precision only)
+    # + fp32 optimizer state (4 per tensor: Adam m and v, Adagrad sum, Adadelta 2, SGD none)
+    ('bf16', 'adamw', 2 + 2 + 4 + 8),
+    ('fp16', 'adam', 2 + 2 + 4 + 8),
+    ('fp32', 'adamw', 4 + 4 + 8),
+    ('bf16', 'sgd', 2 + 2 + 4),
+    ('fp32', 'sgd', 4 + 4),
+    ('bf16', 'adagrad', 2 + 2 + 4 + 4),
+    ('fp32', 'adadelta', 4 + 4 + 8),
+    ('bf16', 'adafactor', 2 + 2 + 4),  # + factored state, omitted (lower bound)
+])
+def test_bytes_per_param(model_dtype, optim, expected):
+    from mammoth.scripts.memory_profiler import bytes_per_param
+    assert bytes_per_param(model_dtype, optim) == expected

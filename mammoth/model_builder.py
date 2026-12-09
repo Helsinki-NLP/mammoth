@@ -875,9 +875,11 @@ def validate_optimizer_coverage(model, optimizer):
         name: p for name, p in model.named_parameters()
         if p.requires_grad
     }
-    optimized_params = set()
-    for group in optimizer.param_groups:
-        optimized_params.update(group['params'])
+    if hasattr(optimizer, 'model_parameters'):
+        # MultipleOptimizer: its param_groups hold fp32 master copies of bf16/fp16 params
+        optimized_params = set(optimizer.model_parameters())
+    else:
+        optimized_params = {p for group in optimizer.param_groups for p in group['params']}
     missing_params = [
         name for name, p in trainable_model_params.items()
         if p not in optimized_params

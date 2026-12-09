@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- **bf16 / fp16 training keeps fp32 master weights.** The model was trained fully in bf16: Adam
+  updated the bf16 weights directly and kept its state in bf16. Updates smaller than half a bf16
+  step were rounded away, so RMSNorm gains (initialised at 1.0) never moved at usual learning rates
+  (e.g. 3e-4), weight decay had no effect, and many other weights lost a large share of their
+  updates. The optimizer now updates an fp32 copy of every bf16/fp16 weight, keeps its state in
+  fp32, and copies the result back to the model. Memory for weights and optimizer state grows from
+  8 to 16 bytes per parameter with Adam (activations are unchanged); `memory_profiler` counts it.
+  Checkpoints save the fp32 copy in `*_optim.pt`; older checkpoints resume with the copy taken from
+  the model weights. fp16 with its gradient scaler, which failed at the first step, now works.
+
 ## 0.3.0 (2026-12-04)
 
 The first stable release since 0.2.1. MAMMOTH now runs on a native PyTorch transformer, exports

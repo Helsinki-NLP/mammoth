@@ -36,22 +36,22 @@ def bytes_per_param(model_dtype: str, optim: str) -> int:
     """
     Total bytes per trainable parameter including optimizer state.
 
-    Mammoth trains bf16/fp16 models fully in that dtype: the model is built in it
-    (model_builder sets torch.set_default_dtype), there is no fp32 master copy, and
-    torch.optim.Adam keeps its moment states in the parameter dtype.
+    The model (params and grads) is in model_dtype. For bf16/fp16 the optimizer keeps an fp32
+    master copy of every trainable param (utils/optimizers.py MasterWeights), so its state
+    is fp32 too. The fp32 master grads exist only during one sub-optimizer's step, after the
+    activations are freed, so they are not counted.
 
-    Adam/AdamW:  param + grad + m1 + m2 = 4 × dtype_bytes  (8 for bf16/fp16, 16 for fp32)
-    adafactor:   8  (factored second moments — rough lower bound)
-    sgd / adagrad / adadelta:
-      dtype_bytes × 2  (param + grad only, no moment states)
+      param + grad          2 × dtype_bytes
+      fp32 master           4                       (bf16/fp16 only)
+      fp32 optimizer state  4 × state tensors       Adam/AdamW 2 (m, v), adagrad 1, adadelta 2,
+                                                    sgd 0, adafactor ~0 (factored; lower bound)
+
+    Adam/AdamW: 16 bytes for bf16/fp16 and for fp32.
     """
     dtype_bytes = 2 if model_dtype in ('bf16', 'fp16') else 4
-    if optim in ('adam', 'adamw'):
-        return 4 * dtype_bytes
-    elif optim == 'adafactor':
-        return 8
-    else:
-        return dtype_bytes * 2
+    master = 4 if dtype_bytes < 4 else 0
+    state_tensors = {'adam': 2, 'adamw': 2, 'adadelta': 2, 'adagrad': 1}.get(optim, 0)
+    return 2 * dtype_bytes + master + 4 * state_tensors
 
 
 def _is_gated(ff_activation: str) -> bool:

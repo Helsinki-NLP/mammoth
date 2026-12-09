@@ -260,7 +260,7 @@ def model_opts(parser):
         choices=['text'],
         help="Type of source model to use. Allows the system to incorporate non-text inputs. Options are [text].",
     )
-    group.add('--model_dtype', '-model_dtype', default='bf16', choices=['fp32', 'fp16', 'bf16'], help='Data type of the model. bf16 (default) suits LUMI (MI250X) and Roihu (GH200). For Puhti (V100 based, no bf16 support), use fp32.')
+    group.add('--model_dtype', '-model_dtype', default='bf16', choices=['fp32', 'fp16', 'bf16'], help='Data type of the model. With bf16/fp16 the optimizer updates fp32 master copies of the weights. bf16 (default) suits LUMI (MI250X) and Roihu (GH200). For Puhti (V100 based, no bf16 support), use fp32.')
 
     # group.add('--layers', '-layers', type=int, default=-1, help='Deprecated')
     group.add('--enc_layers', '-enc_layers', nargs='+', type=int, help='Number of layers in each encoder module')

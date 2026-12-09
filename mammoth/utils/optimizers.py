@@ -2,6 +2,7 @@
 import functools
 import math
 import torch
+import torch.nn as nn
 import torch.optim as optim
 from math import sqrt
 from torch.nn.utils import clip_grad_norm_
@@ -141,10 +142,70 @@ def linear_warmup_decay(step, warmup_steps, rate, train_steps):
         return max(end_rate, (train_steps - step) / (train_steps - warmup_steps))
 
 
+_LOW_PRECISION = {torch.float16, torch.bfloat16}
+
+
+class MasterWeights(object):
+    """fp32 master copies of low-precision (bf16/fp16) parameters.
+
+    The model keeps computing in bf16, but the optimizer (and so its state) works on fp32
+    copies: model grads are upcast into them, the update is applied in fp32, and the result
+    is rounded back into the model. Without this, updates smaller than half a bf16 step
+    (e.g. lr=3e-4 on an RMSNorm gain of 1.0) round away and the parameter never moves.
+
+    The copies are refreshed from the model lazily, at the first step or state_dict(),
+    because train_single loads checkpoint weights into the model after building the optimizer.
+    """
+    def __init__(self, params):
+        self.model_params = list(params)
+        self.optim_params = [
+            nn.Parameter(p.detach().float()) if p.dtype in _LOW_PRECISION else p
+            for p in self.model_params
+        ]
+        self._pairs = [(m, o) for m, o in zip(self.model_params, self.optim_params) if m is not o]
+        self._stale = True
+
+    def __bool__(self):
+        return len(self._pairs) > 0
+
+    @torch.no_grad()
+    def _sync_from_model(self):
+        if self._stale:
+            for model_p, master in self._pairs:
+                master.copy_(model_p)
+            self._stale = False
+
+    def grads_to_master(self):
+        self._sync_from_model()
+        for model_p, master in self._pairs:
+            master.grad = None if model_p.grad is None else model_p.grad.float()
+
+    @torch.no_grad()
+    def master_to_model(self):
+        for model_p, master in self._pairs:
+            model_p.copy_(master)
+            master.grad = None  # free the fp32 grads between steps
+
+    def zero_model_grads(self):
+        for model_p, _ in self._pairs:
+            model_p.grad = None
+
+    def state_dict(self):
+        self._sync_from_model()
+        return [master.detach().clone() for _, master in self._pairs]
+
+    @torch.no_grad()
+    def load_state_dict(self, masters):
+        for (_, master), saved in zip(self._pairs, masters):
+            master.copy_(saved)
+        self._stale = False
+
+
 class SubOptimizer(object):
     """
     Wraps a base optimizer (torch.optim.Optimizer).
-    Handles learning rate scheduling and grad clipping.
+    Handles learning rate scheduling, grad unscaling and clipping,
+    and fp32 master weights for low-precision parameters.
     """
     def __init__(
         self,
@@ -153,8 +214,10 @@ class SubOptimizer(object):
         learning_rate_decay_fn,
         max_grad_norm=0,
         grad_scaler=None,
+        master_weights=None,
     ):
         self._optimizer = optimizer
+        self.master_weights = master_weights if master_weights else None
         self._learning_rate = learning_rate
         self._learning_rate_decay_fn = learning_rate_decay_fn
         self.grad_scaler = grad_scaler
@@ -184,40 +247,64 @@ class SubOptimizer(object):
         scale = self._learning_rate_decay_fn(self._decay_step)
         return scale * self._learning_rate
 
+    def model_parameters(self):
+        """The model parameters this optimizer updates (not the fp32 master copies)."""
+        if self.master_weights is not None:
+            return list(self.master_weights.model_params)
+        return [p for group in self._optimizer.param_groups for p in group['params']]
+
     def state_dict(self):
-        return {
+        state = {
             'training_step': self._training_step,
             'decay_step': self._decay_step,
             'optimizer': self._optimizer.state_dict(),
         }
+        if self.master_weights is not None:
+            state['master_weights'] = self.master_weights.state_dict()
+        return state
 
     def load_state_dict(self, state_dict):
         self._training_step = state_dict['training_step']
         # State can be partially restored.
         if 'decay_step' in state_dict:
             self._decay_step = state_dict['decay_step']
+        # Checkpoints without master weights (fp32 runs, or bf16 runs from before master
+        # weights existed) take the master copy from the model weights at the first step.
+        if self.master_weights is not None and 'master_weights' in state_dict:
+            self.master_weights.load_state_dict(state_dict['master_weights'])
         if 'optimizer' in state_dict:
+            # torch casts the saved state to the dtype of the (fp32 master) params
             return self._optimizer.load_state_dict(state_dict['optimizer'])
         return None
 
     def zero_grad(self):
         """Zero the gradients of optimized parameters."""
         self._optimizer.zero_grad()
+        if self.master_weights is not None:
+            self.master_weights.zero_model_grads()
 
     def step(self):
         """Update the model parameters based on current gradients. """
         learning_rate = self.learning_rate()
+
+        if self.master_weights is not None:
+            self.master_weights.grads_to_master()
+        if self.grad_scaler is not None:
+            # Unscale here (not in MultipleOptimizer): the grads to unscale are the fp32 master
+            # grads, which only exist from this point, and GradScaler refuses fp16 grads.
+            self.grad_scaler.unscale_(self._optimizer)
 
         for group in self._optimizer.param_groups:
             group['lr'] = learning_rate
             if self._max_grad_norm > 0:
                 clip_grad_norm_(group['params'], self._max_grad_norm)
 
-
         if self.grad_scaler is not None:
             self.grad_scaler.step(self._optimizer)
         else:
             self._optimizer.step()
+        if self.master_weights is not None:
+            self.master_weights.master_to_model()
         self._decay_step += 1
         self._training_step += 1
 
@@ -307,8 +394,10 @@ class MultipleOptimizer(object):
             if name in suboptimizers:
                 raise Exception(f'Trying to create second optimizer for "{name}"')
             if len(params) != 0:
+                master_weights = MasterWeights(params)
                 optimizer = SubOptimizer(
-                    optimizer=base_optimizer(params),
+                    optimizer=base_optimizer(master_weights.optim_params),
+                    master_weights=master_weights,
                     learning_rate=optim_opts.learning_rate,
                     learning_rate_decay_fn=make_learning_rate_decay_fn(optim_opts),
                     max_grad_norm=optim_opts.max_grad_norm,
@@ -325,6 +414,10 @@ class MultipleOptimizer(object):
             optimizer = self.suboptimizers[name]
             param_groups.extend(optimizer.param_groups)
         return param_groups
+
+    def model_parameters(self):
+        """The model parameters updated by any sub-optimizer (not the fp32 master copies)."""
+        return [p for sub in self.suboptimizers.values() for p in sub.model_parameters()]
 
     def backward(self, loss):
         with _profiler_range("optimizer_backward"):
@@ -351,8 +444,6 @@ class MultipleOptimizer(object):
                 if name in trained_components:
                     # logger.warning(f'Stepping {name}')   # DEBUG
                     with _profiler_range(f"optimizer_step_{name}"):
-                        if self.grad_scaler is not None:
-                            self.grad_scaler.unscale_(optimizer)
                         optimizer.step()
 
         if self.grad_scaler is not None:

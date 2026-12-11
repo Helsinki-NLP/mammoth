@@ -4,6 +4,9 @@
 
 - **The translation server is part of the base install.** `pip install mammoth-nlp` now includes
   FastAPI and uvicorn, so `mammoth_serve` works without extras. The `server` extra is removed.
+- **`mammoth_serve --src` is renamed to `--src-file`**, so it is not mistaken for a source
+  language (`--src` in `mammoth_download` and `inference.py`). `mammoth_serve` no longer accepts
+  abbreviated options, so `--src` is an error rather than a prefix of `--src-file`.
 
 ## 0.3.0 (2026-12-04)
 

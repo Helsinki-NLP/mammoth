@@ -52,7 +52,7 @@ def test_main_starts_uvicorn(checkpoint, monkeypatch):
 
 
 def test_file_mode(checkpoint, monkeypatch, tmp_path):
-    """--src translates a file line by line and exits; gzip in and out, empty and CRLF lines."""
+    """--src-file translates a file line by line and exits; gzip in and out, empty and CRLF lines."""
     ckpt, _, _ = checkpoint
     monkeypatch.setattr("uvicorn.run", lambda *a, **k: pytest.fail("server must not start in file mode"))
     monkeypatch.setattr(serve, "CHUNK_LINES", 2)  # several chunks
@@ -61,7 +61,7 @@ def test_file_mode(checkpoint, monkeypatch, tmp_path):
         f.write(b"deu5 deu6\r\n\r\ndeu7\ndeu5 deu6 deu7")  # no final newline
     out = tmp_path / "out.txt.gz"
     serve.main(["--model", str(ckpt), "--tasks", "deu-fra", "--device", "cpu", "--max-new-tokens", "3",
-                "--src", str(src), "--output", str(out)])
+                "--src-file", str(src), "--output", str(out)])
     with gzip.open(out, "rt", encoding="utf-8") as f:
         lines = f.read().split("\n")
     assert lines[-1] == "" and len(lines[:-1]) == 4
@@ -76,8 +76,18 @@ def test_file_mode_needs_one_task(checkpoint, capsys, tmp_path):
     src.write_text("deu5\n")
     for tasks in ("trained", "deu-fra,eng-spa"):
         with pytest.raises(SystemExit):
-            serve.main(["--model", str(ckpt), "--tasks", tasks, "--src", str(src)])
+            serve.main(["--model", str(ckpt), "--tasks", tasks, "--src-file", str(src)])
         assert "exactly one direction" in capsys.readouterr().err
+
+
+def test_file_mode_flag_is_src_file(checkpoint, capsys, tmp_path):
+    """--src is not accepted (not even as an abbreviation): elsewhere it means a source language."""
+    ckpt, _, _ = checkpoint
+    src = tmp_path / "in.txt"
+    src.write_text("deu5\n")
+    with pytest.raises(SystemExit):
+        serve.get_parser().parse_args(["--model", str(ckpt), "--tasks", "deu-fra", "--src", str(src)])
+    assert "unrecognized arguments: --src" in capsys.readouterr().err
 
 
 

@@ -45,9 +45,6 @@ setup(
         "sentencepiece": ["sentencepiece==0.2.1"],
         # CPU affinity binding on LUMI (train_single.py skips it if missing).
         "affinity": ["psutil"],
-        # Empty since 0.3.1: the server is part of the base install. Kept so that
-        # `pip install 'mammoth-nlp[server]'` (0.3.0 docs, model cards on the Hub) still works.
-        "server": [],
     },
     entry_points={
         "console_scripts": [

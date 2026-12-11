@@ -51,7 +51,7 @@ problems = []
 for spec in distribution('mammoth-nlp').requires or []:
     req = Requirement(spec)
     if req.marker is not None and not req.marker.evaluate({'extra': ''}):
-        continue  # optional extra, e.g. [server]
+        continue  # optional extra, e.g. [affinity]
     try:
         installed = version(req.name)
     except PackageNotFoundError:

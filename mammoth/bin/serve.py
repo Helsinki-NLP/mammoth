@@ -3,7 +3,7 @@
     mammoth_serve --model path/to/checkpoint_dir                 # training checkpoint
     mammoth_serve --model ./model                                # folder made by mammoth_download
     mammoth_serve --model org/mammoth-modular --tasks eng-spa,deu-fra
-    mammoth_serve --model path/to/checkpoint_dir --tasks eng-spa --src in.txt.gz --output out.txt
+    mammoth_serve --model path/to/checkpoint_dir --tasks eng-spa --src-file in.txt.gz --output out.txt
 
 --model takes a training checkpoint directory or any HF export (modular, --single-artifact
 bundle, standalone; local directory or Hub repo id). By default only directions whose files
@@ -12,7 +12,7 @@ downloaded into it, and nothing is downloaded at start. Other directions can be 
 (and, if needed, downloaded) later from the web page or with POST /api/tasks.
 API: see mammoth/serving/app.py.
 
-With --src the server does not start: the file is translated with the one direction in
+With --src-file the server does not start: the file is translated with the one direction in
 --tasks and the command exits. One segment per line, as in training data; the output has
 exactly one line per input line, in order (empty lines stay empty).
 """
@@ -37,7 +37,7 @@ DTYPES = {"fp32": torch.float32, "bf16": torch.bfloat16, "fp16": torch.float16}
 def get_parser() -> argparse.ArgumentParser:
     defaults = GenerationSettings()
     p = argparse.ArgumentParser(prog="mammoth_serve", description=__doc__,
-                                formatter_class=argparse.RawDescriptionHelpFormatter)
+                                formatter_class=argparse.RawDescriptionHelpFormatter, allow_abbrev=False)
     p.add_argument("--model", required=True,
                    help="Training checkpoint directory, or HF export: local directory or Hub repo id")
     p.add_argument("--tasks", default="downloaded",
@@ -55,7 +55,7 @@ def get_parser() -> argparse.ArgumentParser:
                    help="Interface to listen on (default: this machine only; 0.0.0.0 for all)")
     p.add_argument("--port", type=int, default=8888)
     f = p.add_argument_group("file mode (translate a file and exit instead of starting the server)")
-    f.add_argument("--src", default=None,
+    f.add_argument("--src-file", default=None,
                    help="Input file, one segment per line; .gz is read as gzip, '-' is stdin. "
                         "Needs exactly one direction in --tasks")
     f.add_argument("--output", default="-",
@@ -153,20 +153,17 @@ def main(argv=None):
     # stderr, so that file mode can write translations to stdout.
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s",
                         stream=sys.stderr)
-    if args.src is not None:
+    if args.src_file is not None:
         if args.tasks in ("downloaded", "trained", "all", "none") or "," in args.tasks:
-            parser.error("--src needs exactly one direction in --tasks, e.g. --tasks eng-spa")
+            parser.error("--src-file needs exactly one direction in --tasks, e.g. --tasks eng-spa")
         try:
             engine = build_engine(args)
         except (ValueError, FileNotFoundError) as e:
             parser.error(str(e))
-        translate_file(engine, args.tasks.strip(), args.src, args.output)
+        translate_file(engine, args.tasks.strip(), args.src_file, args.output)
         return
-    try:
-        import uvicorn
-        from mammoth.serving.app import create_app
-    except ImportError:
-        parser.error("mammoth_serve needs the server extras: pip install 'mammoth-nlp[server]'")
+    import uvicorn
+    from mammoth.serving.app import create_app
     try:
         engine = build_engine(args)
     except (ValueError, FileNotFoundError) as e:

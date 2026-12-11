@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **The translation server is part of the base install.** `pip install mammoth-nlp` now includes
+  FastAPI and uvicorn, so `mammoth_serve` works without extras. The `server` extra is removed.
+- **`mammoth_serve --src` is renamed to `--src-file`**, so it is not mistaken for a source
+  language (`--src` in `mammoth_download` and `inference.py`). `mammoth_serve` no longer accepts
+  abbreviated options, so `--src` is an error rather than a prefix of `--src-file`.
+
 ## 0.3.0 (2026-12-04)
 
 The first stable release since 0.2.1. MAMMOTH now runs on a native PyTorch transformer, exports
@@ -18,8 +26,7 @@ changes (see *Breaking changes*). If you tried 0.3.0rc1, see *Changes since 0.3.
   `mammoth_upload` and `mammoth_download` move them to and from the Hub.
 - **Translation server.** `mammoth_serve` starts a local server with an OPUS-MT compatible HTTP API
   and a web page. All directions share one pool of components, directions (zero-shot included)
-  can be loaded at runtime, and `--src` / `--output` translate a file and exit. Install with
-  `pip install 'mammoth-nlp[server]'`.
+  can be loaded at runtime, and `--src` / `--output` translate a file and exit.
 - **Extending a trained model.** Train a new language without touching the rest of the model:
   `freeze_components` / `train_components` freeze whole components by name (`@pretrained` selects
   everything in the `train_from` checkpoint), each language has its own post-embedding norm, and

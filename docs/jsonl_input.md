@@ -45,6 +45,24 @@ Document-level line files (e.g. MultiSynth, made by `multisynt_to_docbitext.py`)
 
 Limitation: `multisynt_to_docbitext.py` does not escape backslashes, so a literal `\n` in the original text (e.g. code) is read as a line break. Rare in web text; escaping `\` first in that script would remove the ambiguity.
 
+### Old tokenizers get a shim, not a new vocabulary (issue #32, item 4)
+A tokenizer trained on escaped plain text knows `\n` only as two characters (`.\nThe`, `\n`, `\`), and a model trained with it saw only those. Now that Mammoth unescapes plain text, such a tokenizer would get real newlines it never saw. `tools/add_newline_shim.py` adds two steps to its `tokenizer.json`:
+
+```
+normalizer: newline -> \n, tab -> \t   (before any existing normalizer)
+decoder:    existing decoder -> Fuse -> \n -> newline, \t -> tab
+```
+
+The tokenizer then sees exactly the text it was trained on. Vocabulary, merges and token ids are unchanged, so trained models keep working. `Fuse` comes before the replacements because an escape is often split over two tokens (a tab in Jörg's `sent_doc/eng/32704` tokenizer is `\` + `t`), and decoders otherwise work token by token.
+
+Rewriting the vocabulary instead (turning `\n` inside tokens into real newlines) was rejected for three reasons. Two tokens could become the same string. The BPE merges are stored as strings and would no longer match. The embeddings are indexed by id, so any change of ids breaks trained models.
+
+```
+python tools/add_newline_shim.py --input old_tokenizer_dir --output new_tokenizer_dir
+```
+
+The tool takes a directory, which it copies with `tokenizer.json` rewritten, or a single `tokenizer.json`. It refuses tokenizers from the current `mammoth_build_vocab`, which already learn real newlines. Running it on a tokenizer that already has the shim leaves it unchanged.
+
 ### Inference shards are lists, not re-joined text
 `split_corpus` used to join N lines into a `StringIO`, which was then split again on `\n`. A JSONL text containing newlines would be cut apart, and texts without a final newline would be glued together. Shards are now lists of example strings.
 
@@ -80,6 +98,7 @@ sacrebleu treats newlines as whitespace, so BLEU and chrF on paragraph output ne
 ## Compatibility
 
 - **Existing tokenizers and checkpoints** load and run unchanged. The only difference: `translate.py` on `.txt` input no longer passes the trailing `\n`, so these models see `▁today.` instead of `▁today.\n`. That is a small mismatch for models trained before this branch, and the same one the HF and Android paths already had.
+- **Tokenizers trained on escaped document-level text** (`\n` inside lines) need `tools/add_newline_shim.py` once; without it they get real newlines they never saw.
 - **New tokenizers** built with `mammoth_build_vocab` differ from old ones: they have newline tokens, 256 byte tokens and a new decoder. Do not mix an old tokenizer with a model trained on a new one.
 - **`translate.py` output** stays plain text, one translation per line, unless `-jsonl` is given. The format is not inferred from the `-output` extension; a `.jsonl` output path without `-jsonl` gets plain text and a warning.
 - **The `Translator` API** has a new `out_jsonl` argument (default `False`). `Translator.from_opts` sets it from the `-jsonl` flag.

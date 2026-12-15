@@ -116,6 +116,17 @@ def test_multiple_mixed_format_files(tmp_path):
     assert _vocab(train_tokenizer(files, VOCAB_SIZE)) == _vocab(train_tokenizer_from_texts(TEXTS, VOCAB_SIZE))
 
 
+def test_escaped_plain_text_trains_like_jsonl_with_real_newlines(tmp_path):
+    """Document-level plain text writes in-document newlines as the two characters \\n.
+    The tokenizer must learn real newlines from it, never a backslash-n token."""
+    corpus = _paragraph_corpus(n=200)
+    escaped = [t.replace('\n', '\\n') for t in corpus]
+    plain_vocab = _vocab(train_tokenizer([_write_plain(tmp_path / 'docs.txt.gz', escaped, gz=True)], VOCAB_SIZE))
+    assert '\\' not in plain_vocab and not any('\\n' in tok for tok in plain_vocab)
+    assert '\n\n' in plain_vocab
+    assert plain_vocab == _vocab(train_tokenizer([_write_jsonl(tmp_path / 'docs.jsonl', corpus)], VOCAB_SIZE))
+
+
 def test_invalid_utf8_is_replaced_without_writing_a_cleaned_copy(tmp_path):
     path = tmp_path / 'bad.txt'
     path.write_bytes(b'good line\nbad \xff byte\n')

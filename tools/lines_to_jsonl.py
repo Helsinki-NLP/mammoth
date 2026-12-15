@@ -1,6 +1,8 @@
 """Group line-based parallel corpora into paragraph-level JSONL mock data.
 
-Each input file has one sentence per line (plain or .gz). Every N consecutive
+Each input file has one example per line (plain or .gz): a sentence, or a
+document whose newlines and tabs are escaped as \\n and \\t (and backslashes as
+\\\\), as in MultiSynth. Escapes become real characters in the JSONL. Every N consecutive
 lines are joined into one {"text": ...} record. Several input files (e.g. src
 and tgt) are read in lockstep, so record i of every output covers the same
 line numbers and the files stay aligned.
@@ -22,6 +24,8 @@ import argparse
 import gzip
 import json
 import random
+
+from mammoth.inputters.corpus_io import unescape_text
 
 
 def _open(path, mode):
@@ -61,7 +65,7 @@ def convert(args):
                     break
                 n_lines += 1
                 for group, line in zip(groups, lines):
-                    group.append(line.rstrip('\r\n'))
+                    group.append(unescape_text(line.rstrip('\r\n')))
             if not groups[0]:
                 break
             seps = [rng.choice(args.sep) for _ in range(len(groups[0]) - 1)]

@@ -5,16 +5,37 @@ The format is chosen by file extension:
     anything else            -> each line is an example
 A trailing `.gz` means gzip-compressed in both cases.
 
-In both formats the line ending only separates examples and is not part of them,
-so "text" values may contain newlines (paragraph-level data) while a plain-text
-example never does (sentence-level data).
+In both formats the line ending only separates examples and is not part of them.
+A JSONL "text" value can hold newlines directly (JSON escapes them itself). A
+plain-text example must fit on one line, so in-document newlines and tabs are
+written as the two characters \\n and \\t, and a literal backslash as \\\\.
+The reader turns these back into real characters (`unescape_text`) and plain-text
+output escapes them again (`escape_text`), so both formats give the same examples.
 """
 
 import gzip
 import json
+import re
 
 JSONL_TEXT_KEY = 'text'
 JSONL_EXTENSIONS = ('.jsonl', '.jsonl.gz')
+
+
+_UNESCAPES = {'n': '\n', 't': '\t', '\\': '\\'}
+_UNESCAPE_RE = re.compile(r'\\([nt\\])')
+_ESCAPES = {'\n': '\\n', '\t': '\\t', '\\': '\\\\'}
+_ESCAPE_RE = re.compile(r'[\n\t\\]')
+
+
+def unescape_text(text):
+    """Turn the escapes of a plain-text example into real characters, in one pass:
+    \\n -> newline, \\t -> tab, \\\\ -> backslash. Any other backslash is kept as is."""
+    return _UNESCAPE_RE.sub(lambda m: _UNESCAPES[m.group(1)], text)
+
+
+def escape_text(text):
+    """Inverse of `unescape_text`: write newlines, tabs and backslashes so the text fits on one line."""
+    return _ESCAPE_RE.sub(lambda m: _ESCAPES[m.group(0)], text)
 
 
 def is_jsonl_path(path):
@@ -46,7 +67,8 @@ def _parse_jsonl_line(line, path, line_no):
 def open_corpus_lines(path, errors='strict'):
     """Yield one example string per line of `path`.
 
-    Plain-text lines are yielded without their line ending (`\n` or `\r\n`).
+    Plain-text lines are yielded without their line ending (`\n` or `\r\n`),
+    with escaped newlines, tabs and backslashes turned into real ones (`unescape_text`).
     JSONL records yield their "text" value verbatim; other keys are ignored.
     `errors` is the UTF-8 decoding error policy (see `open()`), e.g. 'replace'.
     Calling `.close()` on the returned generator closes the underlying file.
@@ -55,7 +77,7 @@ def open_corpus_lines(path, errors='strict'):
         if not is_jsonl_path(path):
             # text mode already turned \r\n into \n
             for line in f:
-                yield line[:-1] if line.endswith('\n') else line
+                yield unescape_text(line[:-1] if line.endswith('\n') else line)
             return
         for line_no, line in enumerate(f, start=1):
             yield _parse_jsonl_line(line, path, line_no)
@@ -73,9 +95,9 @@ def format_output_line(text, jsonl):
     """Format one translation as a line of an output corpus.
 
     JSONL keeps the text intact, newlines included. Plain text must stay one
-    example per line to remain aligned with the input, so whitespace runs
-    (including newlines) are collapsed to single spaces.
+    example per line to remain aligned with the input, so newlines, tabs and
+    backslashes are escaped (`escape_text`); reading the file back restores them.
     """
     if jsonl:
         return json.dumps({JSONL_TEXT_KEY: text}, ensure_ascii=False) + '\n'
-    return ' '.join(text.split()) + '\n'
+    return escape_text(text) + '\n'

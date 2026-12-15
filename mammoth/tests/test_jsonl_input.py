@@ -13,7 +13,14 @@ from io import StringIO
 
 import pytest
 
-from mammoth.inputters.corpus_io import format_output_line, is_jsonl_path, open_corpus_lines, open_corpus_output
+from mammoth.inputters.corpus_io import (
+    escape_text,
+    format_output_line,
+    is_jsonl_path,
+    open_corpus_lines,
+    open_corpus_output,
+    unescape_text,
+)
 from mammoth.inputters.dataset import _get_indexed_path, read_examples_from_files
 from mammoth.utils.misc import split_corpus
 
@@ -103,6 +110,54 @@ def test_plain_text_and_jsonl_give_identical_examples(tmp_path):
     plain = tmp_path / 'a.txt'
     plain.write_text(''.join(t + '\n' for t in texts), encoding='utf-8')
     jsonl = _write_jsonl(tmp_path / 'a.jsonl.gz', [{"text": t} for t in texts], gz=True)
+    assert list(open_corpus_lines(str(plain))) == list(open_corpus_lines(jsonl)) == texts
+
+
+@pytest.mark.parametrize('escaped, expected', [
+    (r'para one.\npara two.', 'para one.\npara two.'),
+    (r'a\n\nb', 'a\n\nb'),                # paragraph break
+    (r'col1\tcol2', 'col1\tcol2'),
+    (r'C:\\new', 'C:\\new'),              # escaped backslash stays a backslash, not a newline
+    (r'a\\\nb', 'a\\\nb'),                # backslash followed by a newline
+    (r'odd \x and \u00e9 and trailing \\', 'odd \\x and \\u00e9 and trailing \\'),  # unknown escapes kept
+    (r'lone trailing \ ', 'lone trailing \\ '),
+    ('no escapes here', 'no escapes here'),
+])
+def test_unescape_text(escaped, expected):
+    assert unescape_text(escaped) == expected
+
+
+@pytest.mark.parametrize('text', [
+    'para one.\n\npara two.', 'col1\tcol2', 'C:\\new', 'a\\\nb', 'trailing \\', 'plain', '',
+])
+def test_escape_text_round_trips_and_stays_on_one_line(text):
+    escaped = escape_text(text)
+    assert '\n' not in escaped and '\t' not in escaped
+    assert unescape_text(escaped) == text
+
+
+@pytest.mark.parametrize('suffix', ['.txt', '.txt.gz'])
+def test_open_corpus_lines_plain_text_unescapes_newlines_and_tabs(tmp_path, suffix):
+    """Document-level plain text stores in-document newlines/tabs as the two characters \\n / \\t."""
+    path = tmp_path / ('doc' + suffix)
+    content = 'Title\\nFirst para.\\n\\nSecond\\tpara.\nC:\\\\new\n'
+    opener = gzip.open if suffix.endswith('.gz') else open
+    with opener(path, 'wt', encoding='utf-8') as f:
+        f.write(content)
+    assert list(open_corpus_lines(str(path))) == ['Title\nFirst para.\n\nSecond\tpara.', 'C:\\new']
+
+
+def test_open_corpus_lines_jsonl_is_not_unescaped(tmp_path):
+    """JSON has its own escaping: a literal backslash-n in a JSONL text stays two characters."""
+    path = _write_jsonl(tmp_path / 'doc.jsonl', [{"text": "real\nnewline, literal \\n and C:\\new"}], gz=False)
+    assert list(open_corpus_lines(path)) == ["real\nnewline, literal \\n and C:\\new"]
+
+
+def test_plain_text_escaped_and_jsonl_give_identical_examples(tmp_path):
+    texts = ['para one.\n\npara two.', 'col1\tcol2', 'C:\\new']
+    plain = tmp_path / 'a.txt'
+    plain.write_text(''.join(escape_text(t) + '\n' for t in texts), encoding='utf-8')
+    jsonl = _write_jsonl(tmp_path / 'a.jsonl', [{"text": t} for t in texts], gz=False)
     assert list(open_corpus_lines(str(plain))) == list(open_corpus_lines(jsonl)) == texts
 
 
@@ -262,8 +317,9 @@ def test_format_output_line_jsonl_keeps_paragraph_intact():
 
 
 def test_format_output_line_plain_text_stays_one_line():
-    """Plain-text output must stay line-aligned with the input, so newlines become spaces."""
-    assert format_output_line('first para.\n\nsecond  para.', jsonl=False) == 'first para. second para.\n'
+    """Plain-text output stays line-aligned with the input; newlines and tabs are escaped, not lost."""
+    assert format_output_line('first para.\n\nsecond  para.', jsonl=False) == 'first para.\\n\\nsecond  para.\n'
+    assert format_output_line('a\tb C:\\new', jsonl=False) == 'a\\tb C:\\\\new\n'
     assert format_output_line('a sentence.', jsonl=False) == 'a sentence.\n'
 
 
@@ -271,13 +327,12 @@ def test_format_output_line_plain_text_stays_one_line():
 def test_output_round_trips_through_reader(tmp_path, name):
     """What translate.py writes can be read back as a corpus (e.g. for back-translation)."""
     path = str(tmp_path / name)
-    texts = ['one paragraph.\nsecond line.', 'überall grüße']
+    texts = ['one paragraph.\n\nsecond line.', 'tab\there', 'C:\\new', 'überall grüße']
     jsonl = is_jsonl_path(path)  # i.e. translate.py run with -jsonl and a matching output name
     with open_corpus_output(path) as f:
         for t in texts:
             f.write(format_output_line(t, jsonl=jsonl))
-    expected = texts if jsonl else ['one paragraph. second line.', 'überall grüße']
-    assert list(open_corpus_lines(path)) == expected
+    assert list(open_corpus_lines(path)) == texts  # lossless in both formats
 
 
 def test_translate_output_format_defaults_to_plain_text():
@@ -288,3 +343,30 @@ def test_translate_output_format_defaults_to_plain_text():
     base = required + ['-model', 'm', '-src', 's.jsonl', '-output', 'pred.jsonl']
     assert _get_parser().parse_args(base).jsonl is False
     assert _get_parser().parse_args(base + ['-jsonl']).jsonl is True
+
+
+# --- tools/lines_to_jsonl.py --------------------------------------------------------
+
+def _load_lines_to_jsonl():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / 'tools' / 'lines_to_jsonl.py'
+    spec = importlib.util.spec_from_file_location('lines_to_jsonl', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_lines_to_jsonl_turns_escaped_newlines_into_real_ones(tmp_path):
+    """Doc-level line files (e.g. MultiSynth) write in-document newlines as \\n; JSONL must get real ones."""
+    from argparse import Namespace
+
+    src = tmp_path / 'docs.eng.gz'
+    with gzip.open(src, 'wt', encoding='utf-8') as f:
+        f.write('Title\\nFirst para.\\n\\nSecond\\tpara.\nC:\\\\new\n')
+    out = tmp_path / 'docs.eng.jsonl'
+    args = Namespace(inputs=[str(src)], outputs=[str(out)], group_size=1, min_group=None, max_group=None,
+                     sep=['\n'], max_records=None, seed=0)
+    _load_lines_to_jsonl().convert(args)
+    assert list(open_corpus_lines(str(out))) == ['Title\nFirst para.\n\nSecond\tpara.', 'C:\\new']

@@ -16,6 +16,7 @@ MAMMOTH can now read JSONL corpora, optionally gzipped, for tokenizer training, 
 |---|---|---|
 | Corpus files (`path_src`, `path_tgt`, `path_valid_*`, `translate.py -src/-tgt`) | Plain text, optionally `.gz` | Also `.jsonl` / `.jsonl.gz`; only `"text"` is used, other keys are ignored |
 | Plain-text examples | Included the trailing `\n` of the line | The line ending is dropped; it separates examples and is not part of them |
+| Escapes in plain text | `\n` / `\t` inside a line (how doc-level data stores line breaks) were read as two ordinary characters | Turned into a real newline / tab; `\\` into one backslash (issue #32). JSONL is not unescaped |
 | Indexed datasets (`data_type: indexed`) | Plain uncompressed text only | Any supported format, including `.gz` and JSONL; `train.jsonl.gz` → `train.bin` / `train.idx` |
 | `mammoth_build_vocab` input | Raw files given to the tokenizer library: no `.gz`, no JSONL (JSON syntax was learned as text, and gzip bytes were "cleaned" into garbage) | Read like training data, so all formats work |
 | `mammoth_build_vocab` invalid UTF-8 | First 10M characters checked, a `.utf8_cleaned` copy written; bad bytes later in the file crashed training | Bad bytes anywhere are replaced with `�` while reading; no extra file |
@@ -23,7 +24,7 @@ MAMMOTH can now read JSONL corpora, optionally gzipped, for tokenizer training, 
 | Tokenizer: rare characters | `byte_fallback=True` but no byte tokens in the vocab, so emoji and rare characters became `<unk>` | 256 byte tokens (`<0x00>`…`<0xFF>`) are regular vocabulary; no `<unk>`; decoding reproduces the input exactly |
 | `--vocab_size` | Learned tokens + specials | Total size, including the 256 byte tokens |
 | Translations | All whitespace (including newlines) collapsed to single spaces | Newlines kept |
-| `translate.py` output | One line per translation | Default unchanged: one line per translation, newlines turned into spaces (stays line-aligned with the input). New `-jsonl` flag → one `{"text": ...}` record per translation, newlines kept. `.gz` output paths are gzip-compressed |
+| `translate.py` output | One line per translation | Default: one line per translation (stays line-aligned with the input); newlines, tabs and backslashes escaped as `\n`, `\t`, `\\`, so reading the file back restores them. New `-jsonl` flag → one `{"text": ...}` record per translation, newlines kept. `.gz` output paths are gzip-compressed |
 
 ## Design decisions
 
@@ -38,6 +39,11 @@ MAMMOTH can now read JSONL corpora, optionally gzipped, for tokenizer training, 
 As a result, the tokenizer is trained on exactly the strings the model later sees.
 
 Malformed records stop loading with the file name and line number: invalid JSON, a missing `"text"` key, or a non-string `"text"`. Blank lines count as malformed, because skipping them silently would misalign source and target.
+
+### Plain text escapes newlines (issue #32)
+Document-level line files (e.g. MultiSynth, made by `multisynt_to_docbitext.py`) store a line break inside a document as the two characters `\n` and a tab as `\t`, so that one document fits on one line. Read verbatim, the tokenizer learned tokens such as `.\nThe` built from a backslash, and the model never saw a real line break. `open_corpus_lines` now unescapes plain text in one regex pass (`unescape_text`): `\n` -> newline, `\t` -> tab, `\\` -> backslash; any other backslash is kept. A single pass matters: chained `str.replace` calls would turn an escaped backslash followed by `n` into a newline. Plain-text output is escaped again (`escape_text`), so a write/read round trip is lossless. JSONL is left alone, since JSON already escapes newlines and backslashes.
+
+Limitation: `multisynt_to_docbitext.py` does not escape backslashes, so a literal `\n` in the original text (e.g. code) is read as a line break. Rare in web text; escaping `\` first in that script would remove the ambiguity.
 
 ### Inference shards are lists, not re-joined text
 `split_corpus` used to join N lines into a `StringIO`, which was then split again on `\n`. A JSONL text containing newlines would be cut apart, and texts without a final newline would be glued together. Shards are now lists of example strings.

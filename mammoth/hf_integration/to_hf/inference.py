@@ -35,6 +35,11 @@ Use from Python (inference.py must be in the current directory or on sys.path):
                                          encoder=["deu", "all"], decoder=["fra", "all"])
     print(translate(src_tok, tgt_tok, model, ["Hello!"], num_beams=4, max_new_tokens=128))
 
+Paragraphs: a segment may hold line breaks, which are translated and kept. In an
+--input-file of plain text, one segment per line, write them as \\n (a tab as \\t, a
+backslash as \\\\); a .jsonl file holds one {"text": ...} record per segment. The
+--output-file is escaped the same way, one translation per line, or JSONL with --jsonl.
+
 load_model returns a standard MammothForConditionalGeneration, so model.generate()
 works as usual if you need more control.
 
@@ -48,8 +53,10 @@ sibling .py files in the model directory rather than upstream in
 """
 
 import argparse
+import gzip
 import json
 import os
+import re
 
 import torch
 from transformers import AutoConfig, AutoModelForSeq2SeqLM, PreTrainedTokenizerFast
@@ -160,6 +167,42 @@ def load_model(model_dir: str, task: str | None = None, src: str | None = None,
                        encoder=encoder, decoder=decoder)
 
 
+# Corpus conventions, kept identical to mammoth/inputters/corpus_io.py (this file runs
+# without the mammoth package): a plain-text segment fits on one line, so line breaks,
+# tabs and backslashes inside it are escaped; JSONL keeps the "text" value as is.
+_UNESCAPES = {"n": "\n", "t": "\t", "\\": "\\"}
+_ESCAPES = {"\n": "\\n", "\t": "\\t", "\\": "\\\\"}
+
+
+def unescape_text(text: str) -> str:
+    """\\n -> line break, \\t -> tab, \\\\ -> backslash, in one pass; other backslashes stay."""
+    return re.sub(r"\\([nt\\])", lambda m: _UNESCAPES[m.group(1)], text)
+
+
+def escape_text(text: str) -> str:
+    """Inverse of unescape_text: the text on one line."""
+    return re.sub(r"[\n\t\\]", lambda m: _ESCAPES[m.group(0)], text)
+
+
+def _is_jsonl(path: str) -> bool:
+    return path.lower().endswith((".jsonl", ".jsonl.gz"))
+
+
+def read_inputs(path: str) -> list[str]:
+    """Segments of a plain-text (unescaped) or .jsonl ("text" values) file, optionally .gz."""
+    opener = gzip.open if path.endswith(".gz") else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        if _is_jsonl(path):
+            return [json.loads(line)["text"] for line in f]
+        return [unescape_text(line.rstrip("\r\n")) for line in f]
+
+
+def format_output_line(text: str, jsonl: bool) -> str:
+    if jsonl:
+        return json.dumps({"text": text}, ensure_ascii=False) + "\n"
+    return escape_text(text) + "\n"
+
+
 @torch.inference_mode()
 def translate(src_tokenizer, tgt_tokenizer, model, sentences: list[str],
               num_beams: int = 4, max_new_tokens: int = 128) -> list[str]:
@@ -170,10 +213,11 @@ def translate(src_tokenizer, tgt_tokenizer, model, sentences: list[str],
     if num_beams > 1:
         gen_kwargs["early_stopping"] = True
     output_ids = model.generate(**inputs, **gen_kwargs)
-    return tgt_tokenizer.batch_decode(output_ids, skip_special_tokens=True)
+    # Strip only the outer whitespace: line breaks inside a translation are kept.
+    return [h.strip() for h in tgt_tokenizer.batch_decode(output_ids, skip_special_tokens=True)]
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -196,16 +240,20 @@ def main():
     parser.add_argument("--sentences", nargs="+", default=None,
                         help="Sentences to translate (default: built-in examples)")
     parser.add_argument("--input-file", default=None,
-                        help="Path to a text file with one source sentence per line")
+                        help="Plain-text file with one segment per line (line breaks inside written "
+                             "as \\n), or a .jsonl file of {\"text\": ...} records; .gz is read as gzip")
     parser.add_argument("--batch-size", type=int, default=32,
                         help="Number of sentences per batch (default: 32)")
     parser.add_argument("--output-file", default=None,
-                        help="Path to write translations (one per line); defaults to stdout")
-    args = parser.parse_args()
+                        help="Path to write translations, one per line with line breaks escaped as "
+                             "\\n (or JSONL with --jsonl); defaults to stdout")
+    parser.add_argument("--jsonl", action="store_true",
+                        help="Write the --output-file as JSONL {\"text\": ...} records, keeping line breaks")
+    args = parser.parse_args(argv)
 
     if args.input_file:
-        with open(args.input_file) as f:
-            sentences = [line.rstrip("\n") for line in f if line.strip()]
+        # Empty segments are not translated and give empty lines, so the output stays aligned.
+        sentences = read_inputs(args.input_file)
     else:
         sentences = args.sentences or DEFAULT_SENTENCES
 
@@ -216,21 +264,23 @@ def main():
     except ValueError as e:
         parser.error(str(e))
 
-    out = open(args.output_file, "w") if args.output_file else None
+    out = open(args.output_file, "w", encoding="utf-8") if args.output_file else None
     try:
         for i in range(0, len(sentences), args.batch_size):
             batch = sentences[i : i + args.batch_size]
-            translations = translate(
+            todo = [s for s in batch if s.strip()]
+            translated = iter(translate(
                 src_tokenizer=src_tokenizer,
                 tgt_tokenizer=tgt_tokenizer,
                 model=model,
-                sentences=batch,
+                sentences=todo,
                 num_beams=args.num_beams,
                 max_new_tokens=args.max_new_tokens,
-            )
+            ) if todo else [])
+            translations = [next(translated) if s.strip() else "" for s in batch]
             for src, hyp in zip(batch, translations):
                 if out:
-                    out.write(hyp + "\n")
+                    out.write(format_output_line(hyp, args.jsonl))
                 else:
                     print(f"SRC: {src}")
                     print(f"HYP: {hyp}")

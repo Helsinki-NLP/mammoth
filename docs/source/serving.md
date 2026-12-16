@@ -77,13 +77,15 @@ Run `mammoth_serve --help` for the full list.
 
 ## Translate a file
 
-With `--src-file`, `mammoth_serve` translates a file and exits instead of starting the server. The file has one segment per line, like training data; the output has exactly one translation per input line, in the same order, and empty lines stay empty, so it lines up with a reference for evaluation. Name exactly one direction with `--tasks`:
+With `--src-file`, `mammoth_serve` translates a file and exits instead of starting the server. The file is read like training data: plain text has one segment per line, and a `.jsonl` / `.jsonl.gz` file has one `{"text": ...}` record per segment. The output has exactly one translation per input segment, in the same order, and empty lines stay empty, so it lines up with a reference for evaluation. Name exactly one direction with `--tasks`:
 
 ```bash
 mammoth_serve --model path/to/checkpoint_dir --tasks eng-spa --src-file test.eng.gz --output test.spa
 ```
 
 A `.gz` file is read (or, for `--output`, written) as gzip; `-` means standard input. Without `--output` the translations go to standard output, and progress goes to standard error. The other options (`--device`, `--dtype`, `--num-beams`, …) apply as for the server.
+
+A segment can be a whole paragraph or document. In plain text its line breaks are written as `\n`, tabs as `\t` and a backslash as `\\`, the same convention as training data; the output escapes the translations' line breaks the same way, so it stays one translation per line. With `--jsonl` the output is one `{"text": ...}` record per translation instead, with real line breaks.
 
 ## The web page
 

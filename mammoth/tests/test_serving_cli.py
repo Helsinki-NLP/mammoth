@@ -97,3 +97,64 @@ def test_startup_tasks_downloaded():
     assert serve.startup_tasks("downloaded", AVAILABLE, downloaded) == ["eng-spa"]
     assert serve.startup_tasks("downloaded", AVAILABLE, downloaded, ("deu-fra", "deu-spa")) == ["deu-fra", "eng-spa"]
     assert serve.startup_tasks("downloaded", AVAILABLE) == []
+
+
+class _EchoEngine:
+    """Returns each segment as its translation, so file-mode tests check only reading and writing."""
+
+    def __init__(self):
+        self.seen = []
+
+    def translate(self, task, segments):
+        self.seen.extend(segments)
+        return list(segments)
+
+
+@pytest.fixture
+def echo_engine(monkeypatch):
+    engine = _EchoEngine()
+    monkeypatch.setattr(serve, "build_engine", lambda args: engine)
+    return engine
+
+
+def _file_mode(src, out, *flags):
+    serve.main(["--model", "unused", "--tasks", "deu-fra", "--src-file", str(src), "--output", str(out), *flags])
+
+
+def test_file_mode_unescapes_plain_text_and_escapes_the_output(echo_engine, tmp_path):
+    """Plain text holds one document per line with \\n, \\t and \\\\ escaped, as in training data:
+    the engine gets real characters, and the output is escaped again to stay line-aligned."""
+    src = tmp_path / "in.txt"
+    src.write_text("para one.\\n\\npara\\ttwo\nback\\\\slash\n\nlast", encoding="utf-8")
+    out = tmp_path / "out.txt"
+    _file_mode(src, out)
+    assert echo_engine.seen == ["para one.\n\npara\ttwo", "back\\slash", "", "last"]
+    assert out.read_text(encoding="utf-8") == "para one.\\n\\npara\\ttwo\nback\\\\slash\n\nlast\n"
+
+
+def test_file_mode_reads_jsonl(echo_engine, tmp_path):
+    src = tmp_path / "in.jsonl.gz"
+    with gzip.open(src, "wt", encoding="utf-8") as f:
+        f.write('{"text": "a.\\nb.", "id": 1}\n{"text": "c\\\\n"}\n')
+    out = tmp_path / "out.txt"
+    _file_mode(src, out)
+    assert echo_engine.seen == ["a.\nb.", "c\\n"]  # JSONL is not unescaped
+    assert out.read_text(encoding="utf-8") == "a.\\nb.\nc\\\\n\n"
+
+
+def test_file_mode_jsonl_output(echo_engine, tmp_path):
+    src = tmp_path / "in.txt"
+    src.write_text("a.\\nb.\nc\n", encoding="utf-8")
+    out = tmp_path / "out.jsonl"
+    _file_mode(src, out, "--jsonl")
+    assert out.read_text(encoding="utf-8") == '{"text": "a.\\nb."}\n{"text": "c"}\n'
+
+
+def test_file_mode_stdin_is_plain_text(echo_engine, tmp_path, monkeypatch):
+    stdin = tmp_path / "stdin.txt"
+    stdin.write_text("a.\\nb.\r\n", encoding="utf-8")
+    with open(stdin, encoding="utf-8") as f:  # a real file: open_text reopens stdin by fileno
+        monkeypatch.setattr("sys.stdin", f)
+        _file_mode("-", out := tmp_path / "out.txt")
+    assert echo_engine.seen == ["a.\nb."]
+    assert out.read_text(encoding="utf-8") == "a.\\nb.\n"

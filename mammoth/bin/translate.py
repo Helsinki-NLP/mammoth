@@ -173,6 +173,7 @@ def translate_task(opts, logger):
             attn_debug=opts.attn_debug,
             align_debug=opts.align_debug,
         )
+    # gzip output is only complete once closed
     translator.out_file.close()
     # Free this task's model before the next task loads its own.
     del translator

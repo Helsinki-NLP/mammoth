@@ -29,13 +29,14 @@ def pool(checkpoint):
 
 
 def _reference(loaded, segment, num_beams, max_new_tokens):
-    """One segment through model.generate directly, without the engine: the input as a corpus
-    line (with its newline) and no length penalty, as in training and mammoth_translate."""
-    inputs = loaded.src_tokenizer([segment + "\n"], return_tensors="pt")
+    """One segment through model.generate directly, without the engine: the input as the
+    training reader yields it (no line ending), no length penalty, and only the outer
+    whitespace stripped from the output, as in mammoth_translate."""
+    inputs = loaded.src_tokenizer([segment], return_tensors="pt")
     out = loaded.model.generate(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"],
                                 num_beams=num_beams, max_new_tokens=max_new_tokens,
                                 early_stopping=num_beams > 1, length_penalty=0.0)
-    return " ".join(loaded.tgt_tokenizer.decode(out[0], skip_special_tokens=True).split())
+    return loaded.tgt_tokenizer.decode(out[0], skip_special_tokens=True).strip()
 
 
 @pytest.mark.parametrize("num_beams", [1, 3])
@@ -135,3 +136,38 @@ def test_make_batches():
     assert batches == [[1], [3, 4], [0, 5, 2]]
     assert make_batches([20], 32, 14) == [[0]]
     assert make_batches([], 32, 14) == []
+
+
+class _SpyTokenizer:
+    """Wraps a tokenizer and records the texts it is called with."""
+
+    def __init__(self, tokenizer):
+        self.tokenizer = tokenizer
+        self.calls = []
+
+    def __call__(self, texts, **kwargs):
+        self.calls.append(list(texts))
+        return self.tokenizer(texts, **kwargs)
+
+    def __getattr__(self, name):
+        return getattr(self.tokenizer, name)
+
+
+def test_segment_is_tokenized_without_an_added_line_ending(pool, monkeypatch):
+    """The training reader drops line endings, so the engine must not add one: with a
+    paragraph-level tokenizer a trailing newline is a real "line break" token."""
+    loaded = pool.tasks["eng-spa"]
+    spy = _SpyTokenizer(loaded.src_tokenizer)
+    monkeypatch.setattr(loaded, "src_tokenizer", spy)
+    TranslationEngine(pool, GenerationSettings(max_new_tokens=3)).translate(
+        "eng-spa", ["eng5 eng6", "eng7\neng8"])
+    assert spy.calls == [["eng5 eng6", "eng7\neng8"]]
+
+
+def test_newlines_inside_a_translation_are_kept(pool, monkeypatch):
+    """Paragraph-level models generate line breaks on purpose; only the outer whitespace goes."""
+    loaded = pool.tasks["eng-spa"]
+    monkeypatch.setattr(loaded.tgt_tokenizer, "batch_decode",
+                        lambda ids, **kw: [" spa5.\n\nspa6\tspa7 \n"] * len(ids))
+    engine = TranslationEngine(pool, GenerationSettings(max_new_tokens=3))
+    assert engine.translate("eng-spa", "eng5.\n\neng6") == "spa5.\n\nspa6\tspa7"

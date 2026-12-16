@@ -5,6 +5,9 @@ Mammoth finds its markers by name: start "<s>", end "</s>", padding "<pad>", unk
 document, also used as padding), and it has no start marker. So:
 
 - "<|endoftext|>" is renamed "</s>": the end marker keeps Qwen's id.
+- Tokens that only tokenizer_config.json lists (its added_tokens_decoder: audio and TTS markers, and on
+  older Hub versions <think>/<tool_response>) are added to the copy under their own names, so Mammoth
+  reads them as transformers does and no marker takes their rows.
 - "<s>", "<pad>", "<unk>" get embedding rows that no Qwen token uses (the embedding has more rows than
   the tokenizer has tokens). They must be separate ids: padding is ignored in the loss, so it can't be
   the end marker, and one id can only have one name. The converter copies the "<|endoftext|>" input
@@ -39,6 +42,34 @@ def _added_token(token_id, content):
     }
 
 
+def _add_config_only_tokens(hf_model_path, data):
+    """Add to ``data`` (tokenizer.json) the tokens that only tokenizer_config.json defines.
+
+    transformers' tokenizer includes them (added_tokens_decoder), the tokenizers library reading
+    tokenizer.json alone does not; without them a marker could take a row Qwen gives to a real token.
+    """
+    config_path = os.path.join(hf_model_path, "tokenizer_config.json")
+    if not os.path.exists(config_path):
+        return
+    with open(config_path, encoding="utf-8") as f:
+        config_tokens = json.load(f).get("added_tokens_decoder", {})
+    vocab = data["model"]["vocab"]
+    by_id = {t["id"]: t["content"] for t in data["added_tokens"]}
+    by_id.update({token_id: name for name, token_id in vocab.items() if token_id not in by_id})
+    for key, token in sorted(config_tokens.items(), key=lambda kv: int(kv[0])):
+        token_id, content = int(key), token["content"]
+        if token_id in by_id:
+            if by_id[token_id] != content:
+                raise ValueError(
+                    f"Token id {token_id} is {by_id[token_id]!r} in tokenizer.json but {content!r} in "
+                    "tokenizer_config.json."
+                )
+            continue
+        entry = {k: token.get(k, False) for k in ("single_word", "lstrip", "rstrip", "normalized", "special")}
+        data["added_tokens"].append({"id": token_id, "content": content, **entry})
+        by_id[token_id] = content
+
+
 def prepare_tokenizer(hf_model_path, vocab_size):
     """Write a Mammoth-ready copy of the model's tokenizer.json to a temp file.
 
@@ -48,6 +79,7 @@ def prepare_tokenizer(hf_model_path, vocab_size):
         data = json.load(f)
 
     added = data["added_tokens"]
+    _add_config_only_tokens(hf_model_path, data)
     used_ids = set(data["model"]["vocab"].values()) | {t["id"] for t in added}
     if max(used_ids) >= vocab_size:
         raise ValueError(f"Tokenizer has ids up to {max(used_ids)}, but the model has only {vocab_size} rows.")

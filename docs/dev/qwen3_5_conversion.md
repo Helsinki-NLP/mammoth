@@ -46,10 +46,18 @@ Sources: `config.json` and `tokenizer.json` of `Qwen/Qwen3.5-0.8B-Base`, and
 
 ### Tokenizer
 
-- BPE, 248044 base tokens + 22 added (ids up to 248065). Embedding has 248320 rows: rows
-  248066–248319 belong to no token.
+- BPE, 248044 base tokens + added tokens. Embedding has 248320 rows. Which ids are used depends on
+  the Hub version (found on LUMI, 2026-12-16):
+  - `tokenizer.json` lists 22 added tokens (ids up to 248065) in the version first downloaded, and 26
+    (up to 248069: `<tool_response>`, `</tool_response>`, `<think>`, `</think>`) in the current one.
+  - `tokenizer_config.json`'s `added_tokens_decoder` lists ids up to **248076** in both versions (the
+    audio and TTS markers, e.g. `<|audio_start|>` = 248070). transformers' tokenizer includes them; the
+    `tokenizers` library reading `tokenizer.json` alone does not.
+  - So rows 248077–248319 belong to no token.
 - **No `<s>`, `</s>`, `<pad>`, `<unk>`, no BOS** (`bos_token: null`, `add_bos_token: false`).
-  `eos_token` = `pad_token` = `<|endoftext|>` (248044). The post-processor adds nothing.
+  `pad_token` = `<|endoftext|>` (248044). `eos_token` is `<|endoftext|>` in the first version and
+  `<|im_end|>` (248046, the chat end marker) in the current one; Mammoth's `</s>` is `<|endoftext|>` in
+  both. The post-processor adds nothing.
 - Mammoth's `HFTokenizerVocab` looks up `<s>`, `</s>`, `<pad>`, `<unk>` by name, so all of them come
   back `None` today.
 
@@ -98,8 +106,12 @@ LiteRT.
    **Decided (2026-12-04): (a), implemented in `from_hf/qwen3_5/tokenizer.py`.** One id can have only
    one name, and padding must differ from the end marker (padding is ignored in the loss, so a shared
    id would stop the model from learning to end). So: `</s>` = `<|endoftext|>` (248044); `<s>`,
-   `<pad>`, `<unk>` = the first unused rows (248066–248068); the other unused rows get placeholder
-   names, so the vocabulary has exactly 248320 entries. The converter (step 6) must copy the
+   `<pad>`, `<unk>` = the first unused rows (248077–248079); the other unused rows get placeholder
+   names, so the vocabulary has exactly 248320 entries. Tokens only `tokenizer_config.json` lists are
+   added to the copy under their own names, so they tokenize as in transformers and keep their rows.
+   (Until 2026-12-16 only `tokenizer.json` was read, so the markers took rows 248066–248068 or
+   248070–248072, which belong to `<tool_response>`… or `<|audio_start|>`…, depending on the Hub
+   version. Checkpoints converted before then have those marker ids.) The converter (step 6) must copy the
    `<|endoftext|>` *input* embedding into the `<s>` row and keep HF's output rows unchanged: the model
    then sees the same start as with (a), and never predicts `<s>` more than HF would.
    Tested in `mammoth/tests/test_qwen3_5_tokenizer.py`.

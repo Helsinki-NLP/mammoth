@@ -123,7 +123,10 @@ def test_start_marker_embedding_is_endoftext(converted):
     task = tqm.get_my_tasks()[0]
     vocab = task.tgt_vocab
     bos, eos = vocab["<s>"], vocab["</s>"]
-    assert eos == 248044 and bos >= 248066
+    assert eos == 248044
+    from transformers import AutoTokenizer
+    hf_tok = AutoTokenizer.from_pretrained(HF_MODEL_PATH, local_files_only=True)
+    assert bos not in set(hf_tok.get_vocab().values()), "<s> must use a row no Qwen token uses"
     assert len(vocab) == hf_model.config.vocab_size
 
     emb = mammoth_model.decoder.get_embedding_by_lang(task.tgt_lang).weight

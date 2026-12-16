@@ -51,7 +51,7 @@ For Gemma3:
 For Qwen3.5, which has an end marker (`<|endoftext|>`) but no start marker:
 
 - `<|endoftext|>` (id 248044) is renamed `</s>`, so Mammoth ends sentences with Qwen's own marker.
-- `<s>`, `<pad>` and `<unk>` are given embedding rows that no Qwen token uses (the embedding has 248,320 rows, the tokenizer 248,066 tokens). The converter copies the input embedding of `<|endoftext|>` into the `<s>` row, so every sentence starts the way Qwen saw documents start in pretraining: right after `<|endoftext|>`.
+- `<s>`, `<pad>` and `<unk>` are given embedding rows that no Qwen token uses (the embedding has 248,320 rows, the tokenizer 248,077 tokens, counting those only `tokenizer_config.json` lists). The converter copies the input embedding of `<|endoftext|>` into the `<s>` row, so every sentence starts the way Qwen saw documents start in pretraining: right after `<|endoftext|>`.
 - The remaining unused rows get placeholder names, so the vocabulary has exactly one entry per embedding row.
 
 ### Options

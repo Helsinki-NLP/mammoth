@@ -91,6 +91,9 @@ def read_examples_from_files(
     def _make_example_dict(packed):
         """Helper function to convert lines to dicts"""
         src_str, tgt_str = packed
+        # Drop the line ending: byte-level HF tokenizers would turn "\n" into a real token.
+        src_str = src_str.rstrip('\r\n')
+        tgt_str = tgt_str.rstrip('\r\n') if tgt_str is not None else None
         line_idx = next(line_idx_generator)
 
         # Log first 5 lines of this training session for dataset continuation testing

@@ -6,3 +6,4 @@ sacrebleu
 tabulate
 ai-edge-litert
 ai-edge-litert-sdk-qualcomm
+flash-linear-attention

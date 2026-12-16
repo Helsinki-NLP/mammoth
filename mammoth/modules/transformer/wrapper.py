@@ -75,9 +75,7 @@ class NativeTransformerWrapper(nn.Module):
         h = self.emb_dropout(self._post_emb_norm(tok_emb))
         # With a populated cache, h holds only the new tokens, so their
         # rotary positions start after the cached prefix.
-        past_len = 0
-        if cache is not None and cache.layers and cache.layers[0].self_k is not None:
-            past_len = cache.layers[0].self_k.size(2)
+        past_len = cache.past_len if cache is not None else 0
         rotary = (
             self._rotary_emb(h.size(1), h.device, offset=past_len)
             if self._rotary_emb is not None else None

@@ -23,7 +23,10 @@ class MultiHeadAttention(nn.Module):
         qk_norm: bool = False,
         qk_norm_eps: float = 1e-6,
         attn_scale: Optional[float] = None,
+        output_gate: bool = False,
     ):
+        """output_gate: multiply the attention output by sigmoid(to_gate(x)) before to_out, per
+        channel (Qwen3.5 gated attention). Adds the `to_gate` projection; off by default."""
         super().__init__()
         self.heads = heads
         self.kv_heads = kv_heads if kv_heads is not None else heads
@@ -43,6 +46,9 @@ class MultiHeadAttention(nn.Module):
         self.to_k = nn.Linear(kv_input_dim, kv_inner, bias=False)
         self.to_v = nn.Linear(kv_input_dim, kv_inner, bias=False)
         self.to_out = nn.Linear(inner, dim, bias=False)
+        self.output_gate = output_gate
+        if output_gate:
+            self.to_gate = nn.Linear(dim, inner, bias=False)
 
         self.qk_norm = qk_norm
         if qk_norm:
@@ -123,4 +129,6 @@ class MultiHeadAttention(nn.Module):
         )
 
         out = self._merge_heads(out)
+        if self.output_gate:
+            out = out * torch.sigmoid(self.to_gate(x))
         return self.to_out(out), cache

@@ -4,16 +4,26 @@ from torch import Tensor
 
 
 class RotaryEmbedding(nn.Module):
-    def __init__(self, dim_head: int, base: int = 10000):
+    """Rotary position embedding.
+
+    rotary_dim: rotate only the first `rotary_dim` dims of each head and leave the rest unchanged
+    (partial RoPE, e.g. Qwen3.5: 64 of 256). None (default) rotates the whole head.
+    """
+
+    def __init__(self, dim_head: int, base: int = 10000, rotary_dim: int | None = None):
         super().__init__()
+        if rotary_dim is not None and not (0 < rotary_dim <= dim_head and rotary_dim % 2 == 0):
+            raise ValueError(f"rotary_dim must be even and in (0, {dim_head}], got {rotary_dim}")
         self.dim_head = dim_head
+        self.rotary_dim = rotary_dim if rotary_dim is not None else dim_head
         self.base = base
         self._seq_len_cached = 0
         self._cos_cached: Tensor | None = None
         self._sin_cached: Tensor | None = None
 
     def _build_cache(self, seq_len: int, device: torch.device) -> None:
-        inv_freq = 1.0 / (self.base ** (torch.arange(0, self.dim_head, 2, device=device).float() / self.dim_head))
+        dim = self.rotary_dim
+        inv_freq = 1.0 / (self.base ** (torch.arange(0, dim, 2, device=device).float() / dim))
         positions = torch.arange(seq_len, device=device).float()
         freqs = torch.outer(positions, inv_freq)
         emb = torch.cat([freqs, freqs], dim=-1)
@@ -39,7 +49,12 @@ def apply_rotary(
     q: Tensor, k: Tensor, cos: Tensor, sin: Tensor
 ) -> tuple[Tensor, Tensor]:
     # q, k: (batch, heads, seq, dim_head)
-    # cos, sin: (seq, dim_head)
+    # cos, sin: (seq, rotary_dim); rotary_dim < dim_head rotates only the first rotary_dim dims
+    rotary_dim = cos.shape[-1]
+    if rotary_dim < q.shape[-1]:
+        q_rot, k_rot = apply_rotary(q[..., :rotary_dim], k[..., :rotary_dim], cos, sin)
+        return (torch.cat([q_rot, q[..., rotary_dim:]], dim=-1),
+                torch.cat([k_rot, k[..., rotary_dim:]], dim=-1))
     cos = cos.unsqueeze(0).unsqueeze(0).to(dtype=q.dtype)  # (1, 1, seq, dim_head)
     sin = sin.unsqueeze(0).unsqueeze(0).to(dtype=q.dtype)
     q_rot = q * cos + _rotate_half(q) * sin

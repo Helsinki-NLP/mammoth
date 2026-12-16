@@ -24,6 +24,8 @@ MAMMOTH can now read JSONL corpora, optionally gzipped, for tokenizer training, 
 | Tokenizer: rare characters | `byte_fallback=True` but no byte tokens in the vocab, so emoji and rare characters became `<unk>` | 256 byte tokens (`<0x00>`…`<0xFF>`) are regular vocabulary; no `<unk>`; decoding reproduces the input exactly |
 | `--vocab_size` | Learned tokens + specials | Total size, including the 256 byte tokens |
 | Translations | All whitespace (including newlines) collapsed to single spaces | Newlines kept |
+| `mammoth_serve` | Each segment tokenized with an added trailing `\n`; whitespace in translations collapsed; `--src` read lines verbatim | No `\n` added (as in training); newlines in translations kept; `--src` reads like training data (escaped plain text or JSONL) and writes escaped plain text, or JSONL with new `--jsonl` |
+| HF `inference.py` | `--input-file` read verbatim, blank lines skipped; translations written as decoded | Same reading and writing as `mammoth_serve --src` (own copy of the escaping, since it runs without Mammoth); blank lines give empty translations, so the output stays aligned; new `--jsonl` |
 | `translate.py` output | One line per translation | Default: one line per translation (stays line-aligned with the input); newlines, tabs and backslashes escaped as `\n`, `\t`, `\\`, so reading the file back restores them. New `-jsonl` flag → one `{"text": ...}` record per translation, newlines kept. `.gz` output paths are gzip-compressed |
 
 ## Design decisions
@@ -41,12 +43,12 @@ As a result, the tokenizer is trained on exactly the strings the model later see
 Malformed records stop loading with the file name and line number: invalid JSON, a missing `"text"` key, or a non-string `"text"`. Blank lines count as malformed, because skipping them silently would misalign source and target.
 
 ### Plain text escapes newlines (issue #32)
-Document-level line files (e.g. MultiSynth, made by `multisynt_to_docbitext.py`) store a line break inside a document as the two characters `\n` and a tab as `\t`, so that one document fits on one line. Read verbatim, the tokenizer learned tokens such as `.\nThe` built from a backslash, and the model never saw a real line break. `open_corpus_lines` now unescapes plain text in one regex pass (`unescape_text`): `\n` -> newline, `\t` -> tab, `\\` -> backslash; any other backslash is kept. A single pass matters: chained `str.replace` calls would turn an escaped backslash followed by `n` into a newline. Plain-text output is escaped again (`escape_text`), so a write/read round trip is lossless. JSONL is left alone, since JSON already escapes newlines and backslashes.
+Document-level line files (e.g. MultiSynth, made by `multisynt_to_docbitext.py`) store a line break inside a document as the two characters `\n` and a tab as `\t`, so that one document fits on one line. Read verbatim, the tokenizer learned tokens such as `.\nThe` built from a backslash, and the model never saw a real line break inside a text. `open_corpus_lines` now unescapes plain text in one regex pass (`unescape_text`): `\n` -> newline, `\t` -> tab, `\\` -> backslash; any other backslash is kept. A single pass matters: chained `str.replace` calls would turn an escaped backslash followed by `n` into a newline. Plain-text output is escaped again (`escape_text`), so a write/read round trip is lossless. JSONL is left alone, since JSON already escapes newlines and backslashes.
 
 Limitation: `multisynt_to_docbitext.py` does not escape backslashes, so a literal `\n` in the original text (e.g. code) is read as a line break. Rare in web text; escaping `\` first in that script would remove the ambiguity.
 
 ### Old tokenizers get a shim, not a new vocabulary (issue #32, item 4)
-A tokenizer trained on escaped plain text knows `\n` only as two characters (`.\nThe`, `\n`, `\`), and a model trained with it saw only those. Now that Mammoth unescapes plain text, such a tokenizer would get real newlines it never saw. `tools/add_newline_shim.py` adds two steps to its `tokenizer.json`:
+A tokenizer trained on escaped plain text knows a line break inside a document only as the two characters `\n` (`.\nThe`, `\n`, `\`), and a model trained with it saw only those. It may also have real-newline tokens (`.\n`, `"\n`, a lone newline), but the old `mammoth_build_vocab` learned those from the line ending of every training line, so they mean "end of example", never "line break". Jörg's `sent_doc/eng/32704` has 1705 tokens with a real newline and 105 with an escaped one. Now that Mammoth unescapes plain text, such a tokenizer would get real newlines in the middle of a text, where it never saw them. `tools/add_newline_shim.py` adds two steps to its `tokenizer.json`:
 
 ```
 normalizer: newline -> \n, tab -> \t   (before any existing normalizer)
@@ -97,7 +99,7 @@ sacrebleu treats newlines as whitespace, so BLEU and chrF on paragraph output ne
 
 ## Compatibility
 
-- **Existing tokenizers and checkpoints** load and run unchanged. The only difference: `translate.py` on `.txt` input no longer passes the trailing `\n`, so these models see `▁today.` instead of `▁today.\n`. That is a small mismatch for models trained before this branch, and the same one the HF and Android paths already had.
+- **Existing tokenizers and checkpoints** load and run unchanged. The only difference: `translate.py` on `.txt` input no longer passes the trailing `\n`, and `mammoth_serve` no longer adds one, so these models see `▁today.` instead of `▁today.\n`. That is a small mismatch for models trained before this branch, and the same one the HF and Android paths already had.
 - **Tokenizers trained on escaped document-level text** (`\n` inside lines) need `tools/add_newline_shim.py` once; without it they get real newlines they never saw.
 - **New tokenizers** built with `mammoth_build_vocab` differ from old ones: they have newline tokens, 256 byte tokens and a new decoder. Do not mix an old tokenizer with a model trained on a new one.
 - **`translate.py` output** stays plain text, one translation per line, unless `-jsonl` is given. The format is not inferred from the `-output` extension; a `.jsonl` output path without `-jsonl` gets plain text and a warning.
@@ -125,5 +127,6 @@ The full suite gives 346 passed, 9 skipped on macOS (`pytorch_backend`: 272 pass
 ## Not covered yet
 
 - A real paragraph-level training run and a `translate.py` run on LUMI.
-- The HF `inference.py` and the Android `MammothTranslator.kt` may clean up whitespace in a way that removes newlines from the output. Not checked.
+- The Android `MammothTranslator.kt` may clean up whitespace in a way that removes newlines from the output. Not checked.
+- The server web page sends each line of the text box as its own segment, so it cannot send a multi-paragraph document as one segment.
 - Paragraphs are longer than sentences: check `max_length` / `filtertoolong`, and re-convert LiteRT models with larger `--enc-max-len` / `--dec-max-len`.

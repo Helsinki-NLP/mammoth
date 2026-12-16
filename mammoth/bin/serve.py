@@ -13,8 +13,11 @@ downloaded into it, and nothing is downloaded at start. Other directions can be 
 API: see mammoth/serving/app.py.
 
 With --src the server does not start: the file is translated with the one direction in
---tasks and the command exits. One segment per line, as in training data; the output has
-exactly one line per input line, in order (empty lines stay empty).
+--tasks and the command exits. The input is read like training data: plain text has one
+segment per line, with line breaks and tabs inside a segment written as \\n and \\t
+(and a backslash as \\\\); a .jsonl(.gz) file has one {"text": ...} record per segment.
+The output has exactly one translation per input segment, in order (empty lines stay
+empty): plain text escaped the same way, or JSONL records with --jsonl.
 """
 
 import argparse
@@ -25,6 +28,7 @@ from itertools import islice
 
 import torch
 
+from mammoth.inputters.corpus_io import format_output_line, open_corpus_lines, unescape_text
 from mammoth.serving import ComponentPool, GenerationSettings, TranslationEngine, open_source
 
 logger = logging.getLogger("mammoth_serve")
@@ -59,7 +63,10 @@ def get_parser() -> argparse.ArgumentParser:
                    help="Input file, one segment per line; .gz is read as gzip, '-' is stdin. "
                         "Needs exactly one direction in --tasks")
     f.add_argument("--output", default="-",
-                   help="Output file, one translation per line; .gz is written as gzip (default: stdout)")
+                   help="Output file, one translation per line (line breaks inside escaped as \\n); "
+                        ".gz is written as gzip (default: stdout)")
+    f.add_argument("--jsonl", action="store_true",
+                   help='Write each translation as a JSONL record {"text": ...}, keeping its line breaks')
     g = p.add_argument_group("generation defaults (requests may lower max_new_tokens or change num_beams)")
     g.add_argument("--num-beams", type=int, default=defaults.num_beams)
     g.add_argument("--max-new-tokens", type=int, default=defaults.max_new_tokens)
@@ -106,17 +113,29 @@ def open_text(path: str, mode: str):
     return opener(path, mode + "t", encoding="utf-8")
 
 
-def translate_file(engine: TranslationEngine, task: str, src: str, output: str) -> int:
-    """Translate src line by line into output; returns the number of lines.
+def read_segments(src: str):
+    """Segments of src as the training reader gives them (see corpus_io.open_corpus_lines);
+    '-' is stdin, read as plain text."""
+    if src != "-":
+        yield from open_corpus_lines(src)
+        return
+    with open_text(src, "r") as fin:
+        for line in fin:
+            yield unescape_text(line.rstrip("\r\n"))
+
+
+def translate_file(engine: TranslationEngine, task: str, src: str, output: str, jsonl: bool = False) -> int:
+    """Translate src segment by segment into output; returns the number of segments.
 
     Read in chunks, so a large file neither has to fit in memory nor shows no progress for
     hours; within a chunk the engine sorts segments by length for batching.
     """
     n = 0
-    with open_text(src, "r") as fin, open_text(output, "w") as fout:
-        while chunk := [line.rstrip("\r\n") for line in islice(fin, CHUNK_LINES)]:
-            for hyp in engine.translate(task, chunk):  # one line each: no line breaks inside
-                fout.write(hyp + "\n")
+    segments = read_segments(src)
+    with open_text(output, "w") as fout:
+        while chunk := list(islice(segments, CHUNK_LINES)):
+            for hyp in engine.translate(task, chunk):
+                fout.write(format_output_line(hyp, jsonl))
             fout.flush()
             n += len(chunk)
             logger.info("Translated %d lines", n)
@@ -160,7 +179,7 @@ def main(argv=None):
             engine = build_engine(args)
         except (ValueError, FileNotFoundError) as e:
             parser.error(str(e))
-        translate_file(engine, args.tasks.strip(), args.src, args.output)
+        translate_file(engine, args.tasks.strip(), args.src, args.output, jsonl=args.jsonl)
         return
     try:
         import uvicorn

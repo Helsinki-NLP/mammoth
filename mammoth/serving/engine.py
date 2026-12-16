@@ -6,9 +6,10 @@ holds segments of similar length and little padding), generated with beam search
 with the task's target tokenizer and returned in the input order.
 
 Pre- and post-processing follow training and mammoth_translate, so both give the same
-translations: each segment is tokenized as the line it would be in a corpus file (with
-its trailing newline), beams are ranked by summed log-probability (no length penalty),
-and whitespace in the output is collapsed to single spaces.
+translations: each segment is tokenized as the training reader yields an example (without
+a line ending), beams are ranked by summed log-probability (no length penalty), and only
+the whitespace around a translation is stripped. A segment may be a whole paragraph or
+document: line breaks inside it are given to the model, and those it generates are kept.
 
 Generation runs one call at a time: on a laptop CPU, parallel calls only compete for the
 same cores. Unloading a task while it translates is safe, since a running call holds its
@@ -99,11 +100,9 @@ class TranslationEngine:
         todo = [i for i, s in enumerate(segments) if s.strip()]
         if not todo:
             return out
-        # Training reads corpus lines with their newline and the tokenizer may keep it (e.g.
-        # "house.\n" -> "▁house.\n"); without it the model sees an ending it was never
-        # trained on, and tends to add tokens such as a second period.
-        lines = [s if s.endswith("\n") else s + "\n" for s in (segments[i] for i in todo)]
-        ids = loaded.src_tokenizer(lines, add_special_tokens=True)["input_ids"]
+        # No line ending is added: the training reader drops it, and for a paragraph-level
+        # tokenizer a trailing newline is a real line break.
+        ids = loaded.src_tokenizer([segments[i] for i in todo], add_special_tokens=True)["input_ids"]
         for batch in make_batches([len(x) for x in ids], settings.max_batch_size, settings.max_batch_tokens):
             hyps = self._generate(loaded, [ids[j] for j in batch], settings)
             for j, hyp in zip(batch, hyps):
@@ -128,6 +127,6 @@ class TranslationEngine:
         with self._generate_lock, torch.inference_mode():
             output_ids = model.generate(input_ids=input_ids.to(model.device),
                                         attention_mask=attention_mask.to(model.device), **gen_kwargs)
-        # Models trained on raw lines generate the line break before EOS; collapse all
-        # whitespace, as mammoth_translate does, so a translation is always one line.
-        return [" ".join(h.split()) for h in loaded.tgt_tokenizer.batch_decode(output_ids, skip_special_tokens=True)]
+        # Strip only the outer whitespace, as mammoth_translate does: older models end with a
+        # line-ending token, while paragraph-level models put line breaks inside on purpose.
+        return [h.strip() for h in loaded.tgt_tokenizer.batch_decode(output_ids, skip_special_tokens=True)]

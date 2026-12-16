@@ -197,3 +197,8 @@ TRAIN_INFERENCE_MISMATCH_ISSUE.md
 mammoth/hf_integration/to_hf/hf_*
 mammoth/hf_integration/to_hf/mammoth_*
 mammoth/hf_integration/to_hf/single_*
+
+# Local, not for the repo
+docs/dev/handoff_qwen3_5_import.md
+tools/analyze_train_log.py
+mammoth/tests/test_analyze_train_log.py
